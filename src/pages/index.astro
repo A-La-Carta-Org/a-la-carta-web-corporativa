@@ -353,7 +353,8 @@ const jsonLd = [
       <a href="/por-que-alacarta" class="link-arrow home-why__link">
         Por qué alaCarta, con detalle
         <Icon name="arrow-right" size={14} />
-      </a>      <!-- «Legible con poca luz», enseñado: la pantalla de cocina en modo noche -->
+      </a>{' '}
+      <!-- «Legible con poca luz», enseñado: la pantalla de cocina en modo noche -->
       <div class="home-why__night reveal">
         <Mockup kind="kds" />
       </div>
@@ -403,7 +404,6 @@ const jsonLd = [
   section[id] {
     scroll-margin-top: var(--header-h);
   }
-
 
   /* Cabecera de sección con enlace a la derecha */
   .home-head {
@@ -896,12 +896,7 @@ const jsonLd = [
     }
   }
 
- /* ── Identidad visual (docs/auditoria/14): hero animado {
-    padding-top: clamp(3rem, 2rem + 4vw, 6rem);
-    /* Margen inferior para que la sombra de los dispositivos no se corte */
-    padding-bottom: var(--space-12);
-    overflow: hidden;
-  }
+  /* ── Identidad visual (docs/auditoria/14): banda oscura y confianza ── */
   /* Sección oscura con calidez: un halo de pimentón casi imperceptible y grano */
   .home-why-wrap {
     position: relative;
@@ -1008,7 +1003,6 @@ const jsonLd = [
       box-shadow: 0 0 0 7px rgb(200 71 26 / 0);
     }
   }
-
 
   /* Sectores: el acento aparece al pasar por encima */
   .home .sector-link__name {

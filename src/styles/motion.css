@@ -13,7 +13,18 @@
  */
 
 /* ── 1. Transiciones por defecto ─────────────────────────────────── */
-:where(button, summary, label, input, select, textarea, [role='button'], [role='tab'], .card, .chip) {
+:where(
+  button,
+  summary,
+  label,
+  input,
+  select,
+  textarea,
+  [role='button'],
+  [role='tab'],
+  .card,
+  .chip
+) {
   transition-property: color, background-color, border-color, box-shadow, opacity;
   transition-duration: var(--dur);
   transition-timing-function: var(--ease);
@@ -69,7 +80,15 @@ html.has-cursor * {
 }
 html.has-cursor
   :is(
-    input:not([type='checkbox'], [type='radio'], [type='range'], [type='submit'], [type='button'], [type='color'], [type='file']),
+    input:not(
+      [type='checkbox'],
+      [type='radio'],
+      [type='range'],
+      [type='submit'],
+      [type='button'],
+      [type='color'],
+      [type='file']
+    ),
     textarea,
     [contenteditable='true']
   ) {

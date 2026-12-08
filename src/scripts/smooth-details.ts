@@ -48,7 +48,10 @@ function animate(d: HTMLDetailsElement, open: boolean) {
   }
 
   d.classList.add('is-animating');
-  const anim = d.animate({ height: [`${start}px`, `${end}px`] }, { duration: DURATION, easing: EASING });
+  const anim = d.animate(
+    { height: [`${start}px`, `${end}px`] },
+    { duration: DURATION, easing: EASING }
+  );
   running.set(d, anim);
   const done = () => {
     if (!open) d.open = false;

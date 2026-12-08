@@ -72,7 +72,9 @@ const tables = [1, 2, 3, 4, 5, 6, 7, 8];
       <h1 id="hs-title" class="fade-up" style="--delay: 60ms">
         {hero.titleLead} <em>{hero.titleAccent}</em>
       </h1>
-      <p class="lead fade-up" style="--delay: 120ms">{hero.text}</p>
+      <p class="lead fade-up" style="--delay: 120ms">
+        {hero.text}
+      </p>
       <div class="hs__actions fade-up" style="--delay: 180ms">
         <a href={hero.primary.href} class="btn is-primary is-lg">
           {hero.primary.label}
@@ -83,7 +85,9 @@ const tables = [1, 2, 3, 4, 5, 6, 7, 8];
           {hero.secondary.label}
         </a>
       </div>
-      <p class="hs__note muted fade-up" style="--delay: 240ms">{hero.note}</p>
+      <p class="hs__note muted fade-up" style="--delay: 240ms">
+        {hero.note}
+      </p>
     </div>
 
     <!-- El mostrador -->
@@ -94,9 +98,16 @@ const tables = [1, 2, 3, 4, 5, 6, 7, 8];
         <!-- Cajón portamonedas -->
         <div class="hs-hw hs-drawer">
           <div class="hs-drawer__tray">
-            <span class="hs-bill is-a"></span><span class="hs-bill is-b"></span><span
-              class="hs-bill is-c"></span>
-            <span class="hs-coins"><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="hs-bill is-a"></span>
+            <span class="hs-bill is-b"></span>
+            <span class="hs-bill is-c"></span>
+            <span class="hs-coins">
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+              <i></i>
+            </span>
           </div>
           <div class="hs-drawer__front">
             <span class="hs-drawer__slot"></span>
@@ -111,7 +122,12 @@ const tables = [1, 2, 3, 4, 5, 6, 7, 8];
         <div class="hs-hw hs-terminal">
           <div class="hs-screen">
             <div class="hs-app__bar">
-              <span class="hs-app__logo"><i></i><i></i><i></i><i></i></span>
+              <span class="hs-app__logo">
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+              </span>
               <span class="hs-app__tab is-on">Sala</span>
               <span class="hs-app__tab">Barra</span>
               <span class="hs-app__tab">Pedidos</span>
@@ -122,13 +138,13 @@ const tables = [1, 2, 3, 4, 5, 6, 7, 8];
             <div class="hs-view is-sala">
               <p class="hs-view__title">Sala · Terraza</p>
               <div class="hs-tables">
-                {
-                  tables.map((t) => (
-                    <span class:list={['hs-table', { 'is-busy': [2, 6].includes(t), 'is-new': t === 4 }]}>
-                      Mesa {t}
-                    </span>
-                  ))
-                }
+                {tables.map((t) => (
+                  <span
+                    class:list={['hs-table', { 'is-busy': [2, 6].includes(t), 'is-new': t === 4 }]}
+                  >
+                    Mesa {t}
+                  </span>
+                ))}
               </div>
             </div>
 
@@ -139,18 +155,16 @@ const tables = [1, 2, 3, 4, 5, 6, 7, 8];
                 <span class="hs-chip is-kitchen">En cocina</span>
               </div>
               <ul role="list" class="hs-lines">
-                {
-                  order.map((l) => (
-                    <li>
-                      <span class="hs-lines__qty">{l.qty}</span>
-                      <span class="hs-lines__name">
-                        {l.name}
-                        {l.note && <small>{l.note}</small>}
-                      </span>
-                      <span class="hs-lines__price">{eur(l.price)}</span>
-                    </li>
-                  ))
-                }
+                {order.map((l) => (
+                  <li>
+                    <span class="hs-lines__qty">{l.qty}</span>
+                    <span class="hs-lines__name">
+                      {l.name}
+                      {l.note && <small>{l.note}</small>}
+                    </span>
+                    <span class="hs-lines__price">{eur(l.price)}</span>
+                  </li>
+                ))}
               </ul>
               <div class="hs-total">
                 <span>Total</span>
@@ -171,8 +185,12 @@ const tables = [1, 2, 3, 4, 5, 6, 7, 8];
                 <span class="hs-pay__m">Dividir</span>
               </div>
               <div class="hs-pay__cash">
-                <span>Entregado <b>70,00 €</b></span>
-                <span>Cambio <b>{eur(70 - total)} €</b></span>
+                <span>
+                  Entregado <b>70,00 €</b>
+                </span>
+                <span>
+                  Cambio <b>{eur(70 - total)} €</b>
+                </span>
               </div>
             </div>
 
@@ -180,17 +198,31 @@ const tables = [1, 2, 3, 4, 5, 6, 7, 8];
             <div class="hs-view is-cierre">
               <p class="hs-view__title">Hoy · cierre en directo</p>
               <div class="hs-kpis">
-                <span><small>Ventas</small><b>1.284,60 €</b></span>
-                <span><small>Tickets</small><b>38</b></span>
-                <span><small>Ticket medio</small><b>33,80 €</b></span>
+                <span>
+                  <small>Ventas</small>
+                  <b>1.284,60 €</b>
+                </span>
+                <span>
+                  <small>Tickets</small>
+                  <b>38</b>
+                </span>
+                <span>
+                  <small>Ticket medio</small>
+                  <b>33,80 €</b>
+                </span>
               </div>
               <div class="hs-bars">
-                <i style="--h: 30%"></i><i style="--h: 52%"></i><i style="--h: 88%"></i><i
-                  style="--h: 64%"></i><i style="--h: 40%"></i><i style="--h: 72%"></i><i
-                  class="is-now"
-                  style="--h: 96%"></i>
+                <i style="--h: 30%"></i>
+                <i style="--h: 52%"></i>
+                <i style="--h: 88%"></i>
+                <i style="--h: 64%"></i>
+                <i style="--h: 40%"></i>
+                <i style="--h: 72%"></i>
+                <i class="is-now" style="--h: 96%"></i>
               </div>
-              <p class="hs-last">Mesa 4 · cobrada · <b>{eur(total)} €</b></p>
+              <p class="hs-last">
+                Mesa 4 · cobrada · <b>{eur(total)} €</b>
+              </p>
             </div>
           </div>
         </div>
@@ -199,18 +231,20 @@ const tables = [1, 2, 3, 4, 5, 6, 7, 8];
         <div class="hs-paper-clip">
           <div class="hs-paper">
             <p class="hs-paper__head">COCINA</p>
-            <p class="hs-paper__meta">Mesa 4 · 3 pax<br />Marcos · 21:38</p>
+            <p class="hs-paper__meta">
+              Mesa 4 · 3 pax
+              <br />
+              Marcos · 21:38
+            </p>
             <ul role="list">
-              {
-                order
-                  .filter((l) => !l.name.startsWith('Copa'))
-                  .map((l) => (
-                    <li>
-                      <b>{l.qty}</b> {l.name}
-                      {l.note && <small>&gt; {l.note}</small>}
-                    </li>
-                  ))
-              }
+              {order
+                .filter((l) => !l.name.startsWith('Copa'))
+                .map((l) => (
+                  <li>
+                    <b>{l.qty}</b> {l.name}
+                    {l.note && <small>&gt; {l.note}</small>}
+                  </li>
+                ))}
             </ul>
             <p class="hs-paper__foot">— alaCarta —</p>
           </div>
@@ -218,22 +252,25 @@ const tables = [1, 2, 3, 4, 5, 6, 7, 8];
         <div class="hs-hw hs-printer">
           <span class="hs-printer__slot"></span>
           <span class="hs-printer__led"></span>
-          <span class="hs-printer__window"><i></i><i></i></span>
+          <span class="hs-printer__window">
+            <i></i>
+            <i></i>
+          </span>
         </div>
 
         <!-- Comandero (móvil) -->
         <div class="hs-hw hs-phone">
           <div class="hs-phone__screen">
-            <p class="hs-phone__title">Mesa 4 <small>3 pax</small></p>
+            <p class="hs-phone__title">
+              Mesa 4 <small>3 pax</small>
+            </p>
             <ul role="list" class="hs-menu">
-              {
-                order.map((l) => (
-                  <li>
-                    <span>{l.name}</span>
-                    <b class="hs-menu__qty">{l.qty}</b>
-                  </li>
-                ))
-              }
+              {order.map((l) => (
+                <li>
+                  <span>{l.name}</span>
+                  <b class="hs-menu__qty">{l.qty}</b>
+                </li>
+              ))}
             </ul>
             <span class="hs-send">
               <span class="hs-send__a">Enviar a cocina</span>
@@ -246,19 +283,19 @@ const tables = [1, 2, 3, 4, 5, 6, 7, 8];
 
     <!-- Los pasos: uno a uno al hacer scroll; lista normal sin JS -->
     <ol class="hs-steps" role="list">
-      {
-        steps.map((s, i) => (
-          <li class="hs-step" data-n={i + 1}>
-            <span class="hs-step__n">{i + 1}/5</span>
-            <span class="hs-step__body">
-              <strong>{s.title}</strong>
-              <span>{s.text}</span>
-            </span>
-          </li>
-        ))
-      }
+      {steps.map((s, i) => (
+        <li class="hs-step" data-n={i + 1}>
+          <span class="hs-step__n">{i + 1}/5</span>
+          <span class="hs-step__body">
+            <strong>{s.title}</strong>
+            <span>{s.text}</span>
+          </span>
+        </li>
+      ))}
     </ol>
-    <div class="hs-progress" aria-hidden="true"><i></i></div>
+    <div class="hs-progress" aria-hidden="true">
+      <i></i>
+    </div>
   </div>
 </section>
 

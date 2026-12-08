@@ -11,7 +11,8 @@ import { ref, watch, onBeforeUnmount, type Ref, type WatchSource } from 'vue';
 const easeOutQuint = (t: number) => 1 - Math.pow(1 - t, 5);
 
 export function useTweened(source: WatchSource<number>, duration = 480): Ref<number> {
-  const read = () => (typeof source === 'function' ? (source as () => number)() : (source as Ref<number>).value);
+  const read = () =>
+    typeof source === 'function' ? (source as () => number)() : (source as Ref<number>).value;
   const shown = ref(read());
   let raf = 0;
 
