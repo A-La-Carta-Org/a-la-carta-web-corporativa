@@ -1,7 +1,10 @@
 # Despliegue
 
-Pasos futuros para publicar `alacarta.com`. **Nada de esto se ha ejecutado**: no hay repositorio
-remoto, ni aplicación en Coolify, ni DNS tocado. Todo está preparado para hacerlo en orden.
+Pasos para publicar `alacarta.com`. **Hoy** (08/12/2026) la web está en GitHub
+(`A-La-Carta-Org/a-la-carta-web-corporativa`) y se publica en **Vercel**
+(`a-la-carta-web-corporativa.vercel.app`), sin dominio propio. Se publica **con un tag**:
+[PUBLICAR.md](PUBLICAR.md) (cómo publicar y cómo volver atrás). Lo de Coolify, el dominio y el DNS
+de abajo sigue sin hacer: queda como plan si se sale de Vercel.
 
 ## 1. Repositorio en GitHub
 
@@ -19,8 +22,9 @@ remoto, ni aplicación en Coolify, ni DNS tocado. Todo está preparado para hace
 
 ## 2. Integración continua
 
-`.github/workflows/ci.yml` ya existe: en cada push y PR ejecuta tipos, lint, formato, build y
-comprobación de enlaces, y sube `dist/` como artefacto. No despliega.
+`.github/workflows/ci.yml`: en cada push y PR ejecuta tipos, lint, formato, las pruebas de
+`publicar.mjs`, build y comprobación de enlaces, y sube `dist/` como artefacto. No despliega:
+publica `.github/workflows/publicar.yml` al empujar un tag `v*` ([PUBLICAR.md](PUBLICAR.md)).
 
 Opcional más adelante: previsualización por PR (Coolify soporta "preview deployments" desde PR).
 
@@ -32,7 +36,9 @@ Opcional más adelante: previsualización por PR (Coolify soporta "preview deplo
    - `PUBLIC_FORM_ENDPOINT`
    - `PUBLIC_ANALYTICS_PROVIDER` y `PUBLIC_ANALYTICS_ID` (vacías si no hay analítica)
 4. Dominio: `alacarta.com` y `www.alacarta.com` (redirigir `www` al apex en Coolify o en nginx).
-5. Despliegue automático desde `main` (webhook de GitHub).
+5. Sin despliegue automático desde `main`: rama `produccion`, que mueve `publicar.yml` al empujar
+   un tag (adaptar `publicar.yml` al webhook de Coolify, como `gestitec-web-corporativa`), y
+   **Include Source Commit in Build** activado para que `/version.json` diga el commit.
 6. Healthcheck: el Dockerfile ya lo define (`wget` a `/`).
 7. Recursos: la web estática necesita muy poco (128 MB de RAM sobran).
 
@@ -93,10 +99,11 @@ Contrato que ya usa la web (fase 6, `docs/auditoria/11`):
 
 ## 7. Build y release
 
-- Versionado semántico en `package.json` y etiquetas `vX.Y.Z` en Git para cada publicación.
-- `npm test` antes de etiquetar.
-- Coolify despliega al hacer push a `main`; una etiqueta documenta qué se publicó.
-- Rollback: redeploy de la imagen anterior desde Coolify.
+- Cada publicación es un tag `vMAYOR.MENOR` (`v1.0`, `v1.1`…; `v1.1.1` para lo urgente). El nombre
+  del tag es la versión: `package.json` no la repite.
+- `publicar.yml` solo publica un commit de `main` con el CI en verde.
+- Volver atrás: relanzar la tirada de `publicar` del tag anterior, o Instant Rollback en Vercel.
+  Todo en [PUBLICAR.md](PUBLICAR.md).
 
 ## 8. Checklist de publicación
 
@@ -112,7 +119,7 @@ Antes del primer despliegue público:
 - [ ] Open Graph comprobado en un validador de previsualizaciones.
 - [ ] Search Console verificada y sitemap enviado.
 - [ ] Monitorización de disponibilidad activada.
-- [ ] Copia de seguridad del repositorio (GitHub ya lo es; etiqueta `v1.0.0`).
+- [ ] Copia de seguridad del repositorio (GitHub ya lo es; tag `v1.0`).
 
 Después del despliegue:
 

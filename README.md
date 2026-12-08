@@ -32,7 +32,7 @@ aparte: su diseño conceptual está en [`docs/ARQUITECTURA.md`](docs/ARQUITECTUR
 | QR          | `qrcode` en build                               | Los QR son SVG generados al compilar, sin JS en el navegador             |
 | Fuentes     | Manrope + Inter, autoalojadas                   | Sin peticiones a terceros; subconjuntos latin/latin-ext                  |
 | Calidad     | `astro check`, ESLint, Prettier, comprobadores  | `npm test` lo ejecuta todo                                               |
-| Despliegue  | Dockerfile (Node build → nginx)                 | Preparado para Coolify; ver `docs/DESPLIEGUE.md`                         |
+| Despliegue  | Vercel, por tags (`publicar.yml`)               | Un tag `v1.x` publica; ver `docs/PUBLICAR.md`. Dockerfile listo para Coolify |
 
 ## Requisitos
 
@@ -60,7 +60,7 @@ Scripts de `npm`:
 | `npm run dev`          | Servidor de desarrollo                                                       |
 | `npm run build`        | Compila la web estática en `dist/`                                           |
 | `npm run preview`      | Sirve `dist/` en local                                                       |
-| `npm test`             | `check` + `lint` + `check:quote` + `check:lead` + `build` + `check:links`    |
+| `npm test`             | `check` + `lint` + `check:quote` + `check:lead` + `check:publicar` + `build` + `check:links` |
 | `npm run check`        | Comprobación de tipos de Astro, TS y Vue                                     |
 | `npm run lint`         | ESLint (Astro, Vue, TS); `lint:fix` corrige lo automático                    |
 | `npm run format`       | Prettier sobre el código (`docs/` y este README quedan fuera)                |
@@ -68,6 +68,7 @@ Scripts de `npm`:
 | `npm run check:links`  | Enlaces internos de `dist/` y anclas (`/precios#monta`…) contra los `id`     |
 | `npm run check:quote`  | 17 casos del configurador de precios (`src/lib/quote.ts`)                    |
 | `npm run check:lead`   | 10 casos de lectura de parámetros del formulario (`src/lib/lead.ts`)         |
+| `npm run check:publicar` | Pruebas de `scripts/publicar.mjs` (formato del tag y `/version.json`)      |
 | `npm run build:brand`  | Regenera favicon, iconos, Open Graph y logotipos PNG desde SVG               |
 | `npm run sync:fonts`   | Copia las fuentes desde `node_modules` a `public/fonts`                      |
 
@@ -165,6 +166,7 @@ cabecera). Tabla completa por chunk y por plantilla en `docs/ARQUITECTURA.md`.
 | [`docs/ROADMAP.md`](docs/ROADMAP.md)                 | Qué está en camino y qué hace falta para cada cosa              |
 | [`docs/TODO.md`](docs/TODO.md)                       | Pendientes consolidados y decisiones para Jordi                 |
 | [`docs/DESPLIEGUE.md`](docs/DESPLIEGUE.md)           | GitHub, CI/CD, Coolify, dominio, SSL, variables, endpoint       |
+| [`docs/PUBLICAR.md`](docs/PUBLICAR.md)               | Publicar con un tag, qué hay en producción y volver atrás       |
 | [`docs/INVESTIGACION.md`](docs/INVESTIGACION.md)     | Competencia, mercado, problemas del sector, SEO (síntesis)      |
 | [`docs/investigacion/`](docs/investigacion/)         | Informes completos con fuentes y fechas                         |
 | [`docs/ANALISIS_OFASTY.md`](docs/ANALISIS_OFASTY.md) | Análisis del proyecto de referencia y qué no replicar           |

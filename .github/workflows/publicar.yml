@@ -1,0 +1,68 @@
+# Publicar en producción: un tag `v*` (vMAYOR.MENOR, o vMAYOR.MENOR.PARCHE para lo urgente) sobre
+# un commit de main (INF-64). Cómo se publica y cómo se vuelve atrás: docs/PUBLICAR.md.
+#
+#   1. comprueba el tag (scripts/publicar.mjs comprobar): formato, commit en main y su tirada
+#      de ci.yml en el push a main en verde;
+#   2. si Vercel publica la rama `produccion` (variable VERCEL_RAMA), la mueve al commit del tag
+#      y Vercel la construye y la publica;
+#   3. espera a que /version.json de la web dé ese commit.
+#
+# Verde quiere decir publicado y comprobado. No hay secrets: el despliegue lo hace la GitHub App
+# de Vercel al recibir el push de la rama.
+#
+# Volver atrás: Re-run de la tirada del tag anterior (con VERCEL_RAMA=produccion), o Vercel →
+# Deployments → el anterior → Instant Rollback. Nunca se mueve ni se borra un tag.
+
+name: publicar
+
+on:
+  push:
+    tags: ['v*']
+
+# Una publicación detrás de otra, sin cancelar ninguna a medias.
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+permissions:
+  # Para mover la rama `produccion` al commit del tag.
+  contents: write
+  # Para buscar la tirada de ci.yml del commit.
+  actions: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    # La espera es de hasta 20 min (un build de Vercel tarda 1 o 2).
+    timeout-minutes: 30
+    env:
+      TAG: ${{ github.ref_name }}
+      VERCEL_RAMA: ${{ vars.VERCEL_RAMA }}
+      PUBLICAR_WEB: ${{ vars.PUBLICAR_WEB }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Comprobar el tag
+        id: tag
+        run: node scripts/publicar.mjs comprobar "$TAG"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: La rama de producción de Vercel, al commit del tag
+        id: rama
+        env:
+          SHA: ${{ steps.tag.outputs.sha }}
+        run: |
+          echo "desde=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+          if [ -n "$VERCEL_RAMA" ] && [ "$VERCEL_RAMA" != main ]; then
+            git push --force origin "$SHA:refs/heads/$VERCEL_RAMA"
+          else
+            echo "::notice::Vercel aún publica main: el tag es la cabeza de main y ya está construida."
+          fi
+      - name: Esperar a la web
+        env:
+          DESDE: ${{ steps.rama.outputs.desde }}
+        run: node scripts/publicar.mjs web "$TAG" "$DESDE"
