@@ -6,3 +6,7 @@ package-lock.json
 # La documentación se escribe a mano: no se reformatea
 docs
 README.md
+# Las tareas las escribe Backlog.md y las instrucciones de agentes van a mano: no se reformatean (INF-143)
+backlog
+AGENTS.md
+CLAUDE.md
