@@ -4,8 +4,17 @@ name: CI
 
 on:
   push:
-    branches: [main, develop]
+    # Se sube directo a main (INF-142); develop no existe.
+    branches: [main]
+    # Mover una tarea o tocar documentación no lanza el CI (INF-144). Las guías de src/content/ son .md
+    # y se construyen, así que solo se ignora el README de la raíz.
+    paths-ignore: ['backlog/**', 'docs/**', 'README.md']
   pull_request:
+
+# Un push nuevo cancela la tirada anterior: este CI no despliega (Coolify tira de main por su cuenta).
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   verify:
