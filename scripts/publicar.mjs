@@ -15,7 +15,11 @@
 // 1. El tag es un número de versión: vMAYOR.MENOR por subida (v1.0 → v1.1), o
 //    vMAYOR.MENOR.PARCHE para lo urgente que sale suelto (v1.1.1). Nunca la fecha (INF-124).
 // 2. El commit está en `main`: lo que se publica ha pasado por la rama de integración.
-// 3. La tirada de `ci.yml` de ese commit, en el push a `main`, está en verde.
+// 3. El CI de ese código, en un push a `main`, está en verde. `ci.yml` no corre en un push que
+//    solo toca tareas, docs o el README de la raíz (RUTAS_SIN_CI): vale entonces la última tirada
+//    en verde de un commit anterior desde el que solo ha cambiado eso, porque el build sería el
+//    mismo (INF-144, INF-414). La del commit se pide por `head_sha`: también la encuentra para un
+//    tag antiguo.
 // 4. Vercel publica en producción la cabeza de su «Production Branch», no un commit. Si esa
 //    rama es `main` (`VERCEL_RAMA` sin poner), el tag tiene que ser la cabeza de `main`: Vercel
 //    ya la publicó al recibir el push. Con `VERCEL_RAMA=produccion`, el workflow mueve esa rama
@@ -35,6 +39,12 @@ import { setTimeout as esperar } from 'node:timers/promises';
 // MAYOR, como mucho de 3 cifras: así un tag con la fecha (v2026.12.15, que si no encajaría
 // como MAYOR.MENOR.PARCHE) no pasa.
 export const FORMATO_TAG = /^v(0|[1-9]\d{0,2})\.(0|[1-9]\d*)(\.[1-9]\d*)?$/;
+
+/**
+ * Las de `on.push.paths-ignore` de ci.yml: lo que solo toca esto no lanza el CI. Solo el README de
+ * la raíz: las guías de src/content/ son .md y se construyen.
+ */
+export const RUTAS_SIN_CI = ['backlog/**', 'docs/**', 'README.md'];
 
 const WEB = process.env.PUBLICAR_WEB || 'https://a-la-carta-web-corporativa.vercel.app';
 const PLAZO_MIN = Number(process.env.PUBLICAR_PLAZO_MIN ?? 20);
@@ -59,7 +69,78 @@ export function esDelCommit(respuesta, sha, desde) {
   return Number.isFinite(cuando) && cuando >= Math.floor(Date.parse(desde) / 1000) * 1000;
 }
 
-async function ciEnVerde(sha) {
+/**
+ * ¿El fichero es de los que no lanzan el CI (RUTAS_SIN_CI)?
+ * @param {string} fichero
+ */
+export const sinCi = (fichero) =>
+  fichero.startsWith('backlog/') || fichero.startsWith('docs/') || fichero === 'README.md';
+
+/** ¿`a` es antecesor de `b` (o el mismo)? */
+const esAncestro = (a, b) => {
+  try {
+    git('merge-base', '--is-ancestor', a, b);
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * ¿De `a` a `b` solo cambian ficheros que no lanzan el CI? Con `-z`: sin él, git entrecomilla las
+ * rutas con acentos o «–» (`"backlog/milestones/m-1 - sprint-0712\342\200\223…"`, los hitos de
+ * Backlog) y ya no empiezan por `backlog/`. `cwd`: el repo (las pruebas).
+ */
+export const soloSinCi = (a, b, cwd = process.cwd()) => {
+  try {
+    return execFileSync('git', ['diff', '--name-only', '-z', a, b], { cwd, encoding: 'utf8' })
+      .split('\0')
+      .filter(Boolean)
+      .every(sinCi);
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * De las tiradas en verde (la más nueva primero), la que prueba el código de `sha`: la suya o la
+ * de un commit anterior desde el que solo han cambiado tareas, docs o el README. Sin ninguna, `null`.
+ */
+export function tiradaQueLoPrueba(
+  tiradas,
+  sha,
+  { esAncestro: ancestro = esAncestro, soloSinCi: solo = (a, b) => soloSinCi(a, b) } = {}
+) {
+  return (
+    tiradas.find(
+      (t) => t.head_sha === sha || (ancestro(t.head_sha, sha) && solo(t.head_sha, sha))
+    ) ?? null
+  );
+}
+
+/** Páginas de tiradas que recorre como mucho: GitHub no da más de 1000 resultados con filtros. */
+export const PAGINAS_MAX = 10;
+
+/**
+ * La tirada en verde que prueba el código de `sha` (`tiradaQueLoPrueba`), o `null`.
+ * Primero pregunta por la del propio commit (`head_sha`), que GitHub encuentra aunque sea antigua
+ * (volver a un tag de hace meses). Si no la hay, porque el commit solo tocó tareas o docs, recorre
+ * las tiradas página a página, la más nueva primero, hasta dar con la de un commit anterior.
+ * `pagina(filtro)` devuelve las tiradas en verde de ci.yml en un push a main con ese filtro extra.
+ */
+export async function buscarTirada(sha, pagina, opciones) {
+  const propia = await pagina({ head_sha: sha, per_page: '1' });
+  if (propia.length) return propia[0];
+  for (let n = 1; n <= PAGINAS_MAX; n++) {
+    const tiradas = await pagina({ per_page: '100', page: String(n) });
+    const tirada = tiradaQueLoPrueba(tiradas, sha, opciones);
+    if (tirada || tiradas.length < 100) return tirada;
+  }
+  return null;
+}
+
+/** Una página de tiradas en verde de ci.yml en un push a main, la más nueva primero. */
+async function paginaDeTiradas(extra) {
   const {
     GITHUB_API_URL = 'https://api.github.com',
     GITHUB_REPOSITORY,
@@ -68,18 +149,17 @@ async function ciEnVerde(sha) {
   if (!GITHUB_REPOSITORY || !GITHUB_TOKEN)
     fallar('Faltan GITHUB_REPOSITORY y GITHUB_TOKEN para mirar el CI.');
   const filtro = new URLSearchParams({
-    head_sha: sha,
     event: 'push',
     branch: 'main',
     status: 'success',
+    ...extra,
   });
   const r = await fetch(
     `${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}/actions/workflows/ci.yml/runs?${filtro}`,
     { headers: { authorization: `Bearer ${GITHUB_TOKEN}`, accept: 'application/vnd.github+json' } }
   );
-  if (!r.ok) fallar(`GitHub responde ${r.status} al buscar la tirada de ci.yml de ${sha}.`);
-  const { total_count } = await r.json();
-  return total_count > 0;
+  if (!r.ok) fallar(`GitHub responde ${r.status} al buscar las tiradas de ci.yml.`);
+  return (await r.json()).workflow_runs ?? [];
 }
 
 async function comprobar(tag) {
@@ -95,9 +175,11 @@ async function comprobar(tag) {
     fallar(`${tag} (${sha}) no está en main. Solo se publica lo que ha entrado en main.`);
   }
 
-  if (!(await ciEnVerde(sha)))
+  const tirada = await buscarTirada(sha, paginaDeTiradas);
+  if (!tirada)
     fallar(
-      `La tirada de ci.yml del push a main en ${sha} no está en verde (o aún no ha acabado). Espera y relanza.`
+      `No hay una tirada de ci.yml en verde, en un push a main, que pruebe el código de ${sha} ` +
+        '(o aún no ha acabado). Espera y relanza.'
     );
 
   const rama = process.env.VERCEL_RAMA || 'main';
@@ -107,7 +189,7 @@ async function comprobar(tag) {
         'o pon a Vercel a publicar la rama produccion (docs/PUBLICAR.md).'
     );
 
-  console.log(`✓ ${tag}: ${sha}, CI en verde, Vercel publica ${rama}.`);
+  console.log(`✓ ${tag}: ${sha}, CI en verde (${tirada.html_url}), Vercel publica ${rama}.`);
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `sha=${sha}\n`);
 }
 

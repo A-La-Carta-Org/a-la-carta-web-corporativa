@@ -23,8 +23,10 @@ fichero del repo la repite.
 ## Qué hace `publicar.yml`
 
 1. **Comprueba el tag** (`node scripts/publicar.mjs comprobar <tag>`): el formato, que el commit
-   esté en `main` y que la tirada de `ci.yml` del push a `main` de ese commit esté en verde. Si
-   Vercel aún publica `main` (ver abajo), el commit tiene que ser además la cabeza de `main`. Si
+   esté en `main` y que el CI de ese código, en un push a `main`, esté en verde. Si el commit solo
+   toca tareas, docs o el `README.md` de la raíz (el `paths-ignore` de `ci.yml`), no tiene tirada
+   propia: vale la del último commit anterior con código, porque el build es el mismo (INF-414).
+   Si Vercel aún publica `main` (ver abajo), el commit tiene que ser además la cabeza de `main`. Si
    algo no cuadra, para **sin tocar producción**.
 2. **Mueve la rama `produccion`** al commit del tag (`git push --force`), si Vercel publica esa
    rama (variable `VERCEL_RAMA=produccion`). Vercel la recibe, la construye y la publica.

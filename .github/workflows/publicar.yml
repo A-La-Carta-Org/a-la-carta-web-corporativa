@@ -1,8 +1,9 @@
 # Publicar en producción: un tag `v*` (vMAYOR.MENOR, o vMAYOR.MENOR.PARCHE para lo urgente) sobre
 # un commit de main (INF-64). Cómo se publica y cómo se vuelve atrás: docs/PUBLICAR.md.
 #
-#   1. comprueba el tag (scripts/publicar.mjs comprobar): formato, commit en main y su tirada
-#      de ci.yml en el push a main en verde;
+#   1. comprueba el tag (scripts/publicar.mjs comprobar): formato, commit en main y el CI de su
+#      código en el push a main en verde (la tirada del commit, o la del último antecesor con
+#      código si solo toca backlog/, docs/ o el README.md);
 #   2. si Vercel publica la rama `produccion` (variable VERCEL_RAMA), la mueve al commit del tag
 #      y Vercel la construye y la publica;
 #   3. espera a que /version.json de la web dé ese commit.
