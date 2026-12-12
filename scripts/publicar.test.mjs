@@ -151,6 +151,10 @@ test('soloSinCi con git de verdad, también con rutas con acentos o «–» (los
     assert.equal(soloSinCi(b, c, repo), true);
     assert.equal(soloSinCi(a, d, repo), false);
     assert.equal(soloSinCi(c, e, repo), false);
+    // Mover código a docs/: sin `--no-renames`, git solo enseña la ruta nueva y parecería «sin CI».
+    git('mv', 'src/pages/index.astro', 'docs/index.astro');
+    git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'mover');
+    assert.equal(soloSinCi(d, git('rev-parse', 'HEAD'), repo), false);
   } finally {
     rmSync(repo, { recursive: true, force: true });
   }

@@ -89,11 +89,16 @@ const esAncestro = (a, b) => {
 /**
  * ¿De `a` a `b` solo cambian ficheros que no lanzan el CI? Con `-z`: sin él, git entrecomilla las
  * rutas con acentos o «–» (`"backlog/milestones/m-1 - sprint-0712\342\200\223…"`, los hitos de
- * Backlog) y ya no empiezan por `backlog/`. `cwd`: el repo (las pruebas).
+ * Backlog) y ya no empiezan por `backlog/`. Con `--no-renames`: un fichero movido de código a docs/
+ * sale con sus dos rutas; sin él, solo con la nueva, y parecería «sin CI». `cwd`: el repo (las
+ * pruebas).
  */
 export const soloSinCi = (a, b, cwd = process.cwd()) => {
   try {
-    return execFileSync('git', ['diff', '--name-only', '-z', a, b], { cwd, encoding: 'utf8' })
+    return execFileSync('git', ['diff', '--name-only', '--no-renames', '-z', a, b], {
+      cwd,
+      encoding: 'utf8',
+    })
       .split('\0')
       .filter(Boolean)
       .every(sinCi);
