@@ -34,6 +34,11 @@ fichero del repo la repite.
 
 Verde quiere decir **publicado y comprobado**.
 
+Si se acaba el plazo y `/version.json` sigue con lo construido antes de mover la rama, el error lo
+dice con «la web sigue con la imagen de antes»: producción no ha cambiado (el build de Vercel falló
+o va lento; míralo en Vercel → **Deployments**). `subidas.py` busca esa frase para apuntar la web
+como no publicada sin parar las demás de la noche (INF-538, INF-544).
+
 ## Publicar
 
 Con el CI de `main` en verde sobre el commit que se va a publicar:

@@ -9,8 +9,10 @@ import {
   FORMATO_TAG,
   PAGINAS_MAX,
   RUTAS_SIN_CI,
+  MARCA_WEB_IGUAL,
   buscarTirada,
   esDelCommit,
+  sigueIgual,
   sinCi,
   soloSinCi,
   tiradaQueLoPrueba,
@@ -56,6 +58,20 @@ test('sin commit, vale lo construido tras mover la rama', () => {
 test('sin respuesta (la web caída, el 404 de antes de /version.json) no vale', () => {
   assert.equal(esDelCommit(null, SHA, DESDE), false);
   assert.equal(esDelCommit('<html>', SHA, DESDE), false);
+});
+
+test('sigueIgual: responde, pero con lo construido antes de mover la rama (INF-544)', () => {
+  const igual = (r) => sigueIgual(r, SHA, DESDE);
+  // El build de Vercel falló o va lento: sigue la web de antes.
+  assert.equal(igual({ commit: null, construida: '2026-12-08T23:39:06Z' }), true);
+  assert.equal(igual({ commit: 'otro', construida: '2026-12-08T23:39:06Z' }), true);
+  // Una nueva que no es la del tag, la del tag, o caída o sin fecha: no es «igual que antes».
+  assert.equal(igual({ commit: 'otro', construida: '2026-12-09T01:00:05Z' }), false);
+  assert.equal(igual({ commit: SHA, construida: '2026-12-08T23:39:06Z' }), false);
+  assert.equal(igual({ commit: null }), false);
+  assert.equal(igual(null), false);
+  // subidas.py busca esta frase en el log: si cambia aquí, cambia allí (MARCA_WEB_IGUAL).
+  assert.equal(MARCA_WEB_IGUAL, 'la web sigue con la imagen de antes');
 });
 
 test('RUTAS_SIN_CI son las de paths-ignore del push de ci.yml (INF-144)', () => {

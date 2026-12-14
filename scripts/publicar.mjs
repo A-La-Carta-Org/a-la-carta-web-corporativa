@@ -70,6 +70,25 @@ export function esDelCommit(respuesta, sha, desde) {
 }
 
 /**
+ * Lo que dice el error de «Esperar a la web» cuando se acaba el plazo y la web sigue con lo de
+ * antes de mover la rama: producción no ha cambiado (el build de Vercel falló o va lento).
+ * subidas.py busca esta frase en el log para no parar las demás publicaciones de la noche
+ * (infraestructura/servidor/subidas/subidas.py, MARCA_WEB_IGUAL; INF-538, INF-544).
+ */
+export const MARCA_WEB_IGUAL = 'la web sigue con la imagen de antes';
+
+/**
+ * ¿`/version.json` responde, pero con lo construido antes de `desde` (y, si dice su commit, no el
+ * del tag)? Es la web de antes: no ha cambiado.
+ * @param {unknown} respuesta lo último que dio `/version.json`
+ */
+export const sigueIgual = (respuesta, sha, desde) =>
+  !!respuesta &&
+  typeof respuesta === 'object' &&
+  !esDelCommit(respuesta, sha, desde) &&
+  Date.parse(respuesta.construida) < Math.floor(Date.parse(desde) / 1000) * 1000;
+
+/**
  * ¿El fichero es de los que no lanzan el CI (RUTAS_SIN_CI)?
  * @param {string} fichero
  */
@@ -225,6 +244,12 @@ async function web(tag, desde) {
     }
     await esperar(CADA_S * 1000);
   }
+  if (sigueIgual(ultimo, sha, desde))
+    fallar(
+      `${PLAZO_MIN} min y ${MARCA_WEB_IGUAL} (${JSON.stringify(ultimo)}, construida antes de ` +
+        `${desde}): producción no ha cambiado, pero no es ${sha}. Mira en Vercel → Deployments si el ` +
+        'build falló o sigue en marcha (docs/PUBLICAR.md).'
+    );
   fallar(
     `${PLAZO_MIN} min y la web no es ${sha} (lo último: ${JSON.stringify(ultimo)}). ` +
       'Mira Vercel → Deployments (docs/PUBLICAR.md).'
