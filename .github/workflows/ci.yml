@@ -35,6 +35,7 @@ jobs:
       - run: npm run check:quote
       - run: npm run check:lead
       - run: npm run check:publicar
+      - run: npm run check:headers
       - run: npm run build
       - run: npm run check:links
       - uses: actions/upload-artifact@v4
