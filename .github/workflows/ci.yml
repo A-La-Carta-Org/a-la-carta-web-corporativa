@@ -1,4 +1,5 @@
-# Integración continua: comprueba tipos, lint, build y enlaces en cada push y PR.
+# Integración continua: comprueba tipos, lint, formato, la lógica de precios y formularios, build y
+# enlaces en cada push y PR (lo mismo que `npm test`, más el formato).
 # No despliega nada: publica un tag v* con publicar.yml (docs/PUBLICAR.md).
 name: CI
 
@@ -31,6 +32,8 @@ jobs:
       - run: npm run check
       - run: npm run lint
       - run: npm run format:check
+      - run: npm run check:quote
+      - run: npm run check:lead
       - run: npm run check:publicar
       - run: npm run build
       - run: npm run check:links
