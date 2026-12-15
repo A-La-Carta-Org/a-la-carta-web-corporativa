@@ -56,8 +56,18 @@ Primer despliegue: **staging** en `staging.alacarta.com` con `robots` bloqueado 
    - Correo: `MX`, `SPF`, `DKIM`, `DMARC` del proveedor de correo elegido.
 3. SSL: Coolify emite y renueva certificados Let's Encrypt automáticamente al asignar el dominio.
    Forzar HTTPS en el proxy.
-4. Cabeceras de seguridad: ya en `nginx.conf` (nosniff, frame options, referrer, permissions).
-   Añadir `Strict-Transport-Security` en el proxy cuando HTTPS esté estable.
+4. Cabeceras de seguridad (CSP, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` y
+   `Permissions-Policy`), las mismas en los dos sitios donde se puede servir la web:
+   - **Vercel** (hoy): `vercel.json`, regla `"source": "/(.*)"`.
+   - **nginx** (repuesto, Coolify): `nginx-cabeceras.conf`, que el `Dockerfile` copia a
+     `/etc/nginx/snippets/cabeceras-seguridad.conf`. `nginx.conf` lo incluye en el `server` y en
+     cada `location` con su propio `add_header` (si no, nginx quita las del `server`).
+
+   `npm run check:headers` (en `npm test` y en el CI) falla si falta alguna, si los valores de
+   `vercel.json` y `nginx-cabeceras.conf` no coinciden o si un `location` con `add_header` no
+   incluye el fichero. Al añadir analítica o un servicio externo (scripts, fuentes, iframes), su
+   origen se añade a la CSP en los dos ficheros. `Strict-Transport-Security` ya la pone Vercel; en
+   nginx, añadirla en el proxy cuando HTTPS esté estable.
 
 ## 5. Variables de entorno
 
