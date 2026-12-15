@@ -11,6 +11,7 @@ import {
   comprobarVercel,
   comprobarNginx,
   comprobarDockerfile,
+  comprobarRutas,
   leerCabecerasNginx,
 } from './check-headers.mjs';
 
@@ -126,4 +127,42 @@ test('Dockerfile: copia el fichero a la ruta que incluye nginx.conf', () => {
     comprobarDockerfile('COPY nginx.conf /etc/nginx/conf.d/default.conf\n', [ruta]).length,
     1
   );
+});
+
+test('rutas: vercel.json sirve sin .html ni barra final y redirige como nginx.conf (INF-770)', () => {
+  const nginx = `server {
+    location = /soluciones/pedidos { return 301 /soluciones/pedidos-online; }
+    location ~ ^(.+)/$ { return 301 $1; }
+  }`;
+  const redireccion = {
+    source: '/soluciones/pedidos',
+    destination: '/soluciones/pedidos-online',
+    statusCode: 301,
+  };
+  const bien = { cleanUrls: true, trailingSlash: false, redirects: [redireccion] };
+  assert.deepEqual(comprobarRutas(bien, nginx), []);
+
+  assert.deepEqual(comprobarRutas({ ...bien, cleanUrls: undefined }, nginx), [
+    'vercel.json: falta "cleanUrls": true (sin él, /precios da 404)',
+  ]);
+  assert.equal(comprobarRutas({ ...bien, trailingSlash: true }, nginx).length, 1);
+  assert.deepEqual(comprobarRutas({ ...bien, redirects: [] }, nginx), [
+    'vercel.json: falta la redirección /soluciones/pedidos → /soluciones/pedidos-online',
+  ]);
+  const otroDestino = { ...bien, redirects: [{ ...redireccion, destination: '/' }] };
+  assert.equal(comprobarRutas(otroDestino, nginx).length, 1);
+  const temporal = { ...bien, redirects: [{ ...redireccion, statusCode: 302 }] };
+  assert.equal(comprobarRutas(temporal, nginx).length, 1);
+  const permanent = {
+    ...bien,
+    redirects: [{ ...redireccion, statusCode: undefined, permanent: true }],
+  };
+  assert.deepEqual(comprobarRutas(permanent, nginx), []);
+  const soloEnVercel = {
+    ...bien,
+    redirects: [redireccion, { source: '/a', destination: '/b', statusCode: 301 }],
+  };
+  assert.deepEqual(comprobarRutas(soloEnVercel, nginx), [
+    'nginx.conf: falta la redirección /a → /b (está en vercel.json)',
+  ]);
 });

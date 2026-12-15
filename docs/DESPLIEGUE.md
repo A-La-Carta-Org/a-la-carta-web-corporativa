@@ -69,6 +69,12 @@ Primer despliegue: **staging** en `staging.alacarta.com` con `robots` bloqueado 
    origen se añade a la CSP en los dos ficheros. `Strict-Transport-Security` ya la pone Vercel; en
    nginx, añadirla en el proxy cuando HTTPS esté estable.
 
+5. Rutas: Astro genera `/precios.html` y los enlaces van a `/precios`, sin barra final. nginx lo
+   resuelve con `try_files $uri.html` y quita la barra; Vercel, con `"cleanUrls": true` y
+   `"trailingSlash": false` en `vercel.json` (sin ellos, todo menos la portada da 404). Las
+   redirecciones de slugs antiguos (`location = … { return 301 …; }` en `nginx.conf`) van también en
+   `redirects` de `vercel.json`, y `npm run check:headers` falla si los dos ficheros no coinciden.
+
 ## 5. Variables de entorno
 
 | Variable                    | Dónde     | Qué hace                                               |

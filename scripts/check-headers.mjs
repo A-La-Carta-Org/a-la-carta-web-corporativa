@@ -4,7 +4,8 @@
  * La lista y los valores salen de nginx-cabeceras.conf. Falla si falta alguna de las obligatorias,
  * si vercel.json no las pone en todas las rutas con el mismo valor, si nginx.conf no las incluye en
  * el `server` o en un `location` con su propio `add_header` (nginx quitaría las del `server`), o si
- * el Dockerfile no copia el fichero a la ruta que incluye nginx.conf.
+ * el Dockerfile no copia el fichero a la ruta que incluye nginx.conf. También, que Vercel sirve las
+ * rutas como nginx: URL sin `.html` ni barra final y las mismas redirecciones (INF-770).
  *
  * Se lanza con `npm run check:headers` (en `npm test` y en el CI), que pasa también las pruebas de
  * check-headers.test.mjs.
@@ -166,14 +167,56 @@ export function comprobarDockerfile(texto, rutas) {
     .map((ruta) => `Dockerfile: no copia nginx-cabeceras.conf a ${ruta} (la incluye nginx.conf)`);
 }
 
+/**
+ * Las rutas (INF-770): Astro genera `/precios.html` (`build.format: 'file'`) y los enlaces van sin
+ * `.html` ni barra final. nginx lo resuelve con `try_files $uri.html` y quita la barra; Vercel, con
+ * `cleanUrls` y `trailingSlash: false` (sin ellos, todo menos la portada da 404). Las redirecciones
+ * `location = /viejo { return 301 /nuevo; }` de nginx.conf, las mismas en `redirects` de vercel.json.
+ */
+export function comprobarRutas(vercel, textoNginx) {
+  const errores = [];
+  if (vercel.cleanUrls !== true)
+    errores.push('vercel.json: falta "cleanUrls": true (sin él, /precios da 404)');
+  if (vercel.trailingSlash !== false)
+    errores.push('vercel.json: falta "trailingSlash": false (la URL canónica no lleva barra)');
+
+  const enNginx = new Map();
+  for (const bloque of leerBloquesNginx(textoNginx)) {
+    const origen = bloque.cabecera.match(/^location\s+=\s+(\S+)$/)?.[1];
+    const destino = bloque.lineas.map((l) => l.match(/^return\s+301\s+(\S+);$/)?.[1]).find(Boolean);
+    if (origen && destino) enNginx.set(origen, destino);
+  }
+  const enVercel = new Map();
+  for (const r of vercel.redirects ?? []) {
+    if (r.statusCode !== 301 && !(r.permanent === true && r.statusCode === undefined)) {
+      errores.push(`vercel.json: la redirección de ${r.source} no es permanente (301)`);
+    }
+    enVercel.set(r.source, r.destination);
+  }
+  for (const [origen, destino] of enNginx) {
+    if (!enVercel.has(origen))
+      errores.push(`vercel.json: falta la redirección ${origen} → ${destino}`);
+    else if (enVercel.get(origen) !== destino)
+      errores.push(`vercel.json: ${origen} no lleva al mismo sitio que en nginx.conf (${destino})`);
+  }
+  for (const [origen, destino] of enVercel) {
+    if (!enNginx.has(origen))
+      errores.push(`nginx.conf: falta la redirección ${origen} → ${destino} (está en vercel.json)`);
+  }
+  return errores;
+}
+
 /** Todas las comprobaciones sobre los ficheros del repo. */
 export function comprobarRepo(raiz = fileURLToPath(new URL('..', import.meta.url))) {
   const leer = (f) => readFileSync(`${raiz}/${f}`, 'utf8');
   const cabeceras = leerCabecerasNginx(sinComentarios(leer('nginx-cabeceras.conf')));
-  const nginx = comprobarNginx(leer('nginx.conf'), cabeceras);
+  const textoNginx = leer('nginx.conf');
+  const vercel = JSON.parse(leer('vercel.json'));
+  const nginx = comprobarNginx(textoNginx, cabeceras);
   return [
     ...comprobarFicheroCabeceras(cabeceras),
-    ...comprobarVercel(JSON.parse(leer('vercel.json')), cabeceras),
+    ...comprobarVercel(vercel, cabeceras),
+    ...comprobarRutas(vercel, textoNginx),
     ...nginx.errores,
     ...comprobarDockerfile(leer('Dockerfile'), nginx.rutas),
   ];
@@ -185,5 +228,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     for (const e of errores) console.error(`✗ ${e}`);
     process.exit(1);
   }
-  console.log(`✓ Cabeceras de seguridad en vercel.json y nginx.conf (${OBLIGATORIAS.length})`);
+  console.log(
+    `✓ Cabeceras de seguridad (${OBLIGATORIAS.length}) y rutas iguales en vercel.json y nginx.conf`
+  );
 }
