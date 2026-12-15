@@ -5,7 +5,7 @@
  * los tipos; un gancho resuelve el alias `@/`). Se lanza con `npm run check:lead` (en `npm test`).
  */
 import { registerHooks } from 'node:module';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 
@@ -24,7 +24,8 @@ registerHooks({
   },
 });
 
-const { parseLeadParams, leadKind, thanksHref, phoneOk, emailOk } = await import('@/lib/lead');
+const { parseLeadParams, leadKind, thanksHref, thanksHeads, phoneOk, emailOk } =
+  await import('@/lib/lead');
 const { encodeConfig, describeConfig, decodeConfig } = await import('@/lib/quote');
 const { ecosystem } = await import('@/data/solutions');
 const { sectors } = await import('@/data/sectors');
@@ -147,6 +148,26 @@ check('Validación de correo y teléfono', () => {
   assert.ok(phoneOk('600 12 34 56'));
   assert.ok(phoneOk('+34 600-123-456'));
   assert.ok(!phoneOk('12345'));
+});
+
+check('/gracias con via=correo: falta enviar el correo, sin título de éxito (INF-760)', () => {
+  const kinds = ['demo', 'llamada', 'propuesta', 'fundador', 'contacto'];
+  assert.deepEqual(Object.keys(thanksHeads).sort(), [...kinds].sort());
+  const exito = /recibid|tenemos|hecho|gracias|te llamamos|nos ponemos/i;
+  for (const kind of kinds) {
+    const { title, lead } = thanksHeads[kind].correo;
+    assert.match(title, /falta enviar el correo/i, `${kind}: título`);
+    assert.doesNotMatch(title, exito, `${kind}: título de éxito`);
+    assert.match(lead, /dale a enviar/i, `${kind}: entradilla`);
+    assert.notEqual(thanksHeads[kind].enviado.title, title, `${kind}: mismo título`);
+  }
+  assert.equal(thanksHref('contacto', { via: 'correo' }), '/gracias?tipo=contacto&via=correo');
+  // La página pinta las dos vías y el CSS esconde la que no toca
+  const page = readFileSync(`${root}src/pages/gracias.astro`, 'utf8');
+  assert.match(page, /thanksHeads/);
+  assert.match(page, /\.thanks\[data-via='correo'\] \[data-envio='enviado'\]/);
+  assert.match(page, /\.thanks:not\(\[data-via='correo'\]\) \[data-envio='correo'\]/);
+  assert.match(page, /setAttribute\('data-via', 'correo'\)/);
 });
 
 if (process.exitCode) {

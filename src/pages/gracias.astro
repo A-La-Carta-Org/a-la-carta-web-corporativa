@@ -16,38 +16,15 @@ import type { IconName } from '@/components/ui/icons';
 import { CONTACT_EMAIL, DEMO_MINUTES, REPLY_HOURS, SUPPORT_EMAIL } from '@/data/site';
 import { TRIAL_DAYS, ONSITE_TRAINING_FROM } from '@/data/pricing';
 import { ctaHref } from '@/lib/cta';
+import { thanksHeads, type LeadKind } from '@/lib/lead';
 
-type V = 'demo' | 'llamada' | 'propuesta' | 'fundador' | 'contacto';
 const ALL = 'demo llamada propuesta fundador contacto';
 const SALES = 'demo llamada propuesta fundador';
 
-const heads: { v: V; title: string; lead: string }[] = [
-  {
-    v: 'demo',
-    title: 'Gracias. Ya lo tenemos.',
-    lead: `Te escribimos a {email} en menos de ${REPLY_HOURS} horas laborables para buscar un hueco para la videollamada.`,
-  },
-  {
-    v: 'llamada',
-    title: 'Hecho. Te llamamos.',
-    lead: `Te llamamos en menos de ${REPLY_HOURS} horas laborables, {franja}.`,
-  },
-  {
-    v: 'propuesta',
-    title: 'Gracias. Nos ponemos con tu propuesta.',
-    lead: `Te escribimos a {email} en menos de ${REPLY_HOURS} horas laborables para confirmar lo que has montado y mandarte la propuesta por escrito.`,
-  },
-  {
-    v: 'fundador',
-    title: 'Gracias por querer ser de los primeros.',
-    lead: `Revisamos tu solicitud y te escribimos a {email} en menos de ${REPLY_HOURS} horas laborables con las condiciones de local fundador por escrito.`,
-  },
-  {
-    v: 'contacto',
-    title: 'Mensaje recibido.',
-    lead: `Lo lee una persona del equipo y te contestamos a {email} en menos de ${REPLY_HOURS} horas laborables.`,
-  },
-];
+// Una cabecera por tipo y vía: con `via=correo` sale la de «falta enviar el correo» (INF-760)
+const heads = (Object.keys(thanksHeads) as LeadKind[]).flatMap((v) =>
+  (['enviado', 'correo'] as const).map((via) => ({ v, via, ...thanksHeads[v][via] }))
+);
 
 const steps: { v: string; title: string; text: string }[] = [
   {
@@ -222,7 +199,10 @@ const meanwhile: Link[] = [
           'data-momento',
           momentos.indexOf(q.get('momento')) >= 0 ? q.get('momento') : 'none'
         );
-        if (q.get('via') === 'correo') el.setAttribute('data-via', 'correo');
+        if (q.get('via') === 'correo') {
+          el.setAttribute('data-via', 'correo');
+          document.title = document.title.replace(/^[^|]*/, 'Solo falta enviar el correo ');
+        }
         if (tipo === 'contacto' && q.get('motivo') === 'soporte')
           el.setAttribute('data-soporte', '');
       })();
@@ -230,18 +210,23 @@ const meanwhile: Link[] = [
 
     <section class="section thanks__hero">
       <div class="container is-narrow thanks__inner">
-        <span class="thanks__icon">
+        <span class="thanks__icon" data-envio="enviado">
           <Icon name="check" size={24} />
+        </span>
+        <span class="thanks__icon" data-envio="correo">
+          <Icon name="mail" size={24} />
         </span>
         <div class="thanks__head">
           {/* Un solo h1 en el HTML: las variantes son spans y el CSS deja visible la activa */}
           <h1>
             {heads.map((h) => (
-              <span data-v={h.v}>{h.title}</span>
+              <span data-v={h.v} data-envio={h.via}>
+                {h.title}
+              </span>
             ))}
           </h1>
           {heads.map((h) => (
-            <p data-v={h.v} class="lead">
+            <p data-v={h.v} data-envio={h.via} class="lead">
               {h.lead
                 .split(/(\{email\}|\{franja\})/)
                 .map((part) =>
@@ -256,14 +241,13 @@ const meanwhile: Link[] = [
             </p>
           ))}
         </div>
-        <p class="thanks__mail muted" data-v={ALL}>
+        <p class="thanks__mail muted" data-v={ALL} data-envio="enviado">
           ¿No te llega nada? Mira en la carpeta de correo no deseado o escríbenos a{' '}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
         <p class="notice thanks__via">
-          Si se te ha abierto el correo con tu solicitud, solo queda darle a enviar. Si no se ha
-          abierto, escríbenos a <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> y lo vemos
-          igual.
+          ¿No se te ha abierto el correo? Escríbenos a{' '}
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> y lo vemos igual.
         </p>
         <p class="notice thanks__support">
           Si es urgente y ya trabajas con alaCarta, el soporte está en{' '}
@@ -356,18 +340,16 @@ const meanwhile: Link[] = [
         }
         const name = last.nombre;
         if (name) {
-          root.querySelectorAll<HTMLElement>('.thanks__head h1 > span').forEach((h) => {
-            h.textContent = h.textContent!.replace(/^(Gracias|Hecho|Mensaje recibido)/, (m) =>
-              m === 'Mensaje recibido' ? m : `${m}, ${name}`
-            );
-          });
+          root
+            .querySelectorAll<HTMLElement>('.thanks__head h1 > [data-envio="enviado"]')
+            .forEach((h) => {
+              h.textContent = h
+                .textContent!.trim()
+                .replace(/^(Gracias|Hecho|Mensaje recibido)/, (m) =>
+                  m === 'Mensaje recibido' ? m : `${m}, ${name}`
+                );
+            });
         }
-      }
-      // Enviado por correo (sin endpoint): aún no lo tenemos, falta darle a enviar
-      if (root?.dataset.via === 'correo') {
-        root.querySelectorAll<HTMLElement>('.thanks__head h1 > span').forEach((h) => {
-          h.textContent = h.textContent!.replace('Ya lo tenemos.', 'Solo falta enviar el correo.');
-        });
       }
       // Evento de conversión: aquí, al llegar a /gracias, no en el clic (docs/auditoria/11 §5)
       window.dispatchEvent(new CustomEvent('alacarta:conversion', { detail: { tipo } }));
@@ -390,6 +372,11 @@ const meanwhile: Link[] = [
   .thanks[data-momento='cambiar'] [data-m]:not([data-m='cambiar']),
   .thanks[data-momento='anadir'] [data-m]:not([data-m='anadir']),
   .thanks[data-momento='mirar'] [data-m]:not([data-m='mirar']) {
+    display: none;
+  }
+  /* Vía: con `via=correo` aún no nos ha llegado nada; sin ella, el envío ya está hecho (INF-760) */
+  .thanks[data-via='correo'] [data-envio='enviado'],
+  .thanks:not([data-via='correo']) [data-envio='correo'] {
     display: none;
   }
   .thanks__via,

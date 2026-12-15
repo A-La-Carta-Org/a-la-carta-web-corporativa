@@ -14,6 +14,7 @@
 import { checkerQuestions, plateFormats, plateMaterials, verdictLabels } from '@/data/hardware';
 import type { CheckVerdict } from '@/data/hardware';
 import { fmtPrice, plans, type PlanId } from '@/data/pricing';
+import { REPLY_HOURS } from '@/data/site';
 import { decodeConfig, describeConfig, encodeConfig, quote } from '@/lib/quote';
 
 /* ── Opciones ──────────────────────────────────────────────────────── */
@@ -369,6 +370,67 @@ export const thanksHref = (kind: LeadKind, extra: { momento?: string; via?: 'cor
   if (extra.momento) p.set('momento', extra.momento);
   if (extra.via) p.set('via', extra.via);
   return `/gracias?${p.toString()}`;
+};
+
+/** Cómo llegó la solicitud a `/gracias`: por el endpoint (ya la tenemos) o por correo (falta enviarlo) */
+export type ThanksVia = 'enviado' | 'correo';
+
+/**
+ * Título y entradilla de `/gracias` por tipo y vía. `{email}` y `{franja}` los rellena la página.
+ * Con `via=correo` el visitante solo ha abierto su correo con la solicitud escrita: aún no nos ha
+ * llegado nada, así que no hay título de éxito, sino lo que le falta hacer (INF-760).
+ */
+export const thanksHeads: Record<LeadKind, Record<ThanksVia, { title: string; lead: string }>> = {
+  demo: {
+    enviado: {
+      title: 'Gracias. Ya lo tenemos.',
+      lead: `Te escribimos a {email} en menos de ${REPLY_HOURS} horas laborables para buscar un hueco para la videollamada.`,
+    },
+    correo: {
+      title: 'Solo falta enviar el correo.',
+      lead: `Se te ha abierto un correo con tu solicitud de demo. Dale a enviar y te escribimos en menos de ${REPLY_HOURS} horas laborables para buscar un hueco para la videollamada.`,
+    },
+  },
+  llamada: {
+    enviado: {
+      title: 'Hecho. Te llamamos.',
+      lead: `Te llamamos en menos de ${REPLY_HOURS} horas laborables, {franja}.`,
+    },
+    correo: {
+      title: 'Solo falta enviar el correo.',
+      lead: `Se te ha abierto un correo con tu teléfono y la franja. Dale a enviar y te llamamos en menos de ${REPLY_HOURS} horas laborables, {franja}.`,
+    },
+  },
+  propuesta: {
+    enviado: {
+      title: 'Gracias. Nos ponemos con tu propuesta.',
+      lead: `Te escribimos a {email} en menos de ${REPLY_HOURS} horas laborables para confirmar lo que has montado y mandarte la propuesta por escrito.`,
+    },
+    correo: {
+      title: 'Solo falta enviar el correo.',
+      lead: `Se te ha abierto un correo con lo que has montado. Dale a enviar y te escribimos en menos de ${REPLY_HOURS} horas laborables para mandarte la propuesta por escrito.`,
+    },
+  },
+  fundador: {
+    enviado: {
+      title: 'Gracias por querer ser de los primeros.',
+      lead: `Revisamos tu solicitud y te escribimos a {email} en menos de ${REPLY_HOURS} horas laborables con las condiciones de local fundador por escrito.`,
+    },
+    correo: {
+      title: 'Solo falta enviar el correo.',
+      lead: `Se te ha abierto un correo con tu solicitud de local fundador. Dale a enviar y te escribimos en menos de ${REPLY_HOURS} horas laborables con las condiciones por escrito.`,
+    },
+  },
+  contacto: {
+    enviado: {
+      title: 'Mensaje recibido.',
+      lead: `Lo lee una persona del equipo y te contestamos a {email} en menos de ${REPLY_HOURS} horas laborables.`,
+    },
+    correo: {
+      title: 'Solo falta enviar el correo.',
+      lead: `Se te ha abierto un correo con tu mensaje. Dale a enviar y te contestamos en menos de ${REPLY_HOURS} horas laborables.`,
+    },
+  },
 };
 
 /** Correo con la solicitud en texto plano (alternativa sin endpoint o si falla el envío) */
