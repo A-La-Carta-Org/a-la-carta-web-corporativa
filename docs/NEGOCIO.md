@@ -83,9 +83,9 @@ Precios orientativos sin IVA, por local y mes. Detalle y justificación en `docs
 | Anual | −15 % sobre la cuota del plan | Esencial 42 €, Completo 84 €, Total 135 € |
 
 **Complementos** con precio público sobre cualquier plan: app propia 19 €/local · llamadas con IA
-29 €/local con 200 minutos y 0,12 €/minuto extra · Equipo y RRHH 24 €/local hasta 20 personas y
-1 €/persona más · ERP 29 €/empresa · web y presencia en Google 24 €/mes + 390 € de alta. Los
-cuatro primeros van dentro del Total.
+29 €/local con 200 minutos (en el piloto, el exceso no se factura) · Equipo y RRHH 24 €/local hasta
+20 personas y 1 €/persona más · ERP 29 €/empresa · web y presencia en Google 24 €/mes + 390 € de
+alta. Los cuatro primeros van dentro del Total.
 
 **Módulos sueltos** sobre el Esencial (comandero, cocina, reservas, pedidos online, clientes) y
 **dispositivos adicionales** (terminal 12 €, comandero 8 €, pantalla 12 €).

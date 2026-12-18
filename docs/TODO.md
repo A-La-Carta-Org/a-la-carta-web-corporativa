@@ -22,8 +22,10 @@ propuesta», «en camino», `[pendiente]` en los legales).
 
 ### Precios (`src/data/pricing.ts`, `docs/PRECIOS.md`)
 
-- [!] Confirmar cifras: Esencial 49 €, Completo 99 €, Total 159 €, complementos, módulos sueltos,
-      dispositivos, presencial desde 290 €, web 390 € de alta.
+- [x] Cifras del piloto confirmadas (18-12-2026, INF-969): Esencial 49 €, Completo 99 €, Total
+      159 € por local al mes; 200 minutos de IA donde se incluya y exceso sin facturar en el piloto.
+      Twilio queda en prueba interna, fuera de la oferta. Queda validar complementos, módulos
+      sueltos, dispositivos, presencial desde 290 € y web 390 € de alta.
 - [!] ¿El **descuento anual** se aplica también a los complementos? Hoy solo a la cuota del plan.
 - [!] Validar los **presets por sector** (son precio público orientativo en cada página de sector).
 - [!] La comparativa «por piezas» de `/precios` cita competidores (Ágora, Qamarero, Last.app,

@@ -6,7 +6,6 @@ import {
   ANNUAL_DISCOUNT,
   MIN_LOCATIONS_GROUP,
   IA_MINUTES_INCLUDED,
-  IA_EXTRA_MINUTE,
   RRHH_PEOPLE_INCLUDED,
   RRHH_EXTRA_PERSON,
   FOUNDER_SPOTS,
@@ -155,7 +154,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: '¿Qué pasa si me paso de minutos con la IA?',
-        a: `Cada minuto de más se cobra a ${fmtPrice(IA_EXTRA_MINUTE)}, sin cambiar de cuota. Nunca se cobra por reserva ni por pedido: pagas minutos de llamada, acabe la llamada en lo que acabe.`,
+        a: `Durante el piloto, los minutos que pasen de ${IA_MINUTES_INCLUDED} al mes no se facturan; se anotan y el precio del exceso se fijará después de revisar el margen. Nunca se cobra por reserva ni por pedido.`,
       },
       {
         q: '¿El ERP va por local o por empresa?',

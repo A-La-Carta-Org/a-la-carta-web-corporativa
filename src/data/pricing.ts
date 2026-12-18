@@ -1,9 +1,10 @@
 /**
  * Fuente única de los precios de la web. Ninguna cifra de precio se escribe en otro sitio.
  *
- * ESTADO: propuesta orientativa (noviembre de 2026). La justificación está en
+ * ESTADO: oferta del piloto confirmada el 18-12-2026 (INF-969). La justificación está en
  * docs/PRECIOS.md y docs/auditoria/09. Son precios sin IVA, por local y mes salvo que se diga
- * otra cosa. Antes de la salida comercial hay que confirmarlos (ver docs/TODO.md).
+ * otra cosa: 49/99/159 €, 200 minutos de IA donde se incluya y exceso sin facturar durante el
+ * piloto (el precio del exceso se decidirá tras revisar el margen).
  *
  * Modelo (decisión de Jordi, 16-11-2026, con las cifras por defecto de la auditoría 09):
  * - Suscripción por local. Tres planes públicos (Esencial, Completo, Total) y Grupos a medida.
@@ -57,9 +58,8 @@ export interface Plan {
 
 /* ── Complementos (sobre cualquier plan; los cuatro primeros, dentro del Total) ── */
 
-/** Llamadas con IA: minutos incluidos al mes por local y precio del minuto extra */
+/** Llamadas con IA: minutos incluidos al mes por local. Durante el piloto, los de más no se facturan. */
 export const IA_MINUTES_INCLUDED = 200;
-export const IA_EXTRA_MINUTE = 0.12;
 /** Equipo y RRHH: personas incluidas por local y precio de cada persona más */
 export const RRHH_PEOPLE_INCLUDED = 20;
 export const RRHH_EXTRA_PERSON = 1;
@@ -79,7 +79,7 @@ export interface Addon {
   period: string;
   /** Lo que lleva la cuota («200 minutos al mes») */
   includes: string;
-  /** Lo que se paga aparte del uso («minuto extra a 0,12 €») */
+  /** Lo que se paga aparte del uso, si algo se paga */
   extra?: string;
   /** Pago único al empezar */
   setup?: number;
@@ -109,7 +109,7 @@ export const addons: Addon[] = [
     per: 'local',
     period: '/mes por local',
     includes: `${IA_MINUTES_INCLUDED} minutos al mes`,
-    extra: `minuto extra a ${fmtCents(IA_EXTRA_MINUTE)} ${CURRENCY}`,
+    extra: 'Exceso de minutos sin facturar durante el piloto',
     inTotal: true,
     text: 'Pagas minutos, no reservas ni pedidos.',
   },
@@ -417,7 +417,7 @@ export interface SolutionPricing {
  */
 export const addonUnits: Partial<Record<SolutionSlug, string>> = {
   'app-propia': 'Cuota fija por local, sin comisión por pedido ni por reserva.',
-  'llamadas-ia': `Cuota con ${IA_MINUTES_INCLUDED} minutos al mes; el minuto extra, a ${fmtCents(IA_EXTRA_MINUTE)} ${CURRENCY}. Nunca por reserva ni por pedido.`,
+  'llamadas-ia': `Cuota con ${IA_MINUTES_INCLUDED} minutos al mes; durante el piloto, los minutos de más no se facturan. Nunca por reserva ni por pedido.`,
   'web-para-restaurantes': `${WEB_SETUP} ${CURRENCY} de alta, una sola vez, y cuota mensual con el mantenimiento incluido.`,
   erp: 'Cuota mensual por empresa o sociedad, tengas los locales que tengas.',
   rrhh: `Cuota por local hasta ${RRHH_PEOPLE_INCLUDED} personas; +${RRHH_EXTRA_PERSON} ${CURRENCY}/mes por cada persona más.`,

@@ -13,7 +13,6 @@
  */
 import {
   ANNUAL_DISCOUNT,
-  IA_EXTRA_MINUTE,
   IA_MINUTES_INCLUDED,
   MIN_LOCATIONS_GROUP,
   NO_PRICE_LABEL,
@@ -341,8 +340,8 @@ const pathFor = (c: QuoteConfig, plan: QuotePlan): PathResult => {
       lines.push({
         id: 'use-ia',
         label: 'Minutos de IA de más',
-        detail: `${mins} min × ${fmtPrice(IA_EXTRA_MINUTE)}`,
-        amount: round2(mins * IA_EXTRA_MINUTE),
+        detail: `${mins} min sin facturar durante el piloto`,
+        amount: 0,
       });
     }
     if (a.module === 'rrhh' && c.personas > RRHH_PEOPLE_INCLUDED) {

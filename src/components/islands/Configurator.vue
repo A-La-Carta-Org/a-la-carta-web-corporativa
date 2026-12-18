@@ -177,7 +177,7 @@ const courses: Course[] = [
         name: 'Llamadas con IA',
         module: 'llamadas-ia',
         slug: 'llamadas-ia',
-        desc: `Coge el teléfono y apunta reservas y pedidos para recoger. ${IA_MINUTES_INCLUDED} minutos al mes; el extra, ${add('llamadas-ia').extra?.replace('minuto extra a ', '')}/min.`,
+        desc: `Coge el teléfono y apunta reservas y pedidos para recoger. ${IA_MINUTES_INCLUDED} minutos al mes; durante el piloto, los minutos de más no se facturan.`,
         price: fmtPrice(add('llamadas-ia').monthly),
         unit: '/local',
         qty: { key: 'minutos', label: 'Minutos al mes por local', help: 'Una estimación' },

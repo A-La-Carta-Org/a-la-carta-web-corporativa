@@ -80,7 +80,7 @@ número de locales).
 | Complemento               | Precio                         | Uso extra                 | En el Total | Sin plan |
 | ------------------------- | ------------------------------ | ------------------------- | ----------- | -------- |
 | App propia                | 19 €/mes por local             | —                         | Sí          | No       |
-| Llamadas con IA           | 29 €/mes por local, 200 min    | 0,12 €/minuto de más      | Sí          | No       |
+| Llamadas con IA           | 29 €/mes por local, 200 min    | Sin facturar en el piloto | Sí          | No       |
 | Equipo y RRHH             | 24 €/mes por local, 20 personas | +1 €/mes por persona más | Sí          | Sí       |
 | ERP                       | 29 €/mes por empresa           | —                         | 1 empresa   | Sí       |
 | Web y presencia en Google | 24 €/mes + 390 € de alta       | —                         | No          | Sí       |
@@ -89,6 +89,11 @@ Referencias de mercado (ver `auditoria/09` y `investigacion/`): agentes de voz 4
 minutos, Zenchef 99 €/mes; fichaje gratis hasta 5 personas y 3,50 € por persona más (Square);
 control de costes y finanzas 149-299 €/mes (Haddock); web desde 250 € de pago único (Qamarero).
 El coste del minuto de IA **depende del proveedor de voz**, todavía sin decidir.
+
+**Oferta del piloto (18-12-2026, INF-969)**: Esencial 49 €, Completo 99 € y Total 159 € por local
+al mes. 200 minutos de voz incluidos donde se incluya (Total o complemento de Llamadas con IA).
+Durante el piloto no se factura el exceso de minutos; se revisa el margen antes de fijar su precio.
+Twilio (voz y SMS) queda solo en pruebas internas, fuera de la oferta que se hace a los restaurantes.
 
 ### Módulos sueltos sobre Esencial
 

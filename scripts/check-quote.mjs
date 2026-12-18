@@ -82,11 +82,19 @@ check('Completo + los cuatro complementos del Total: recomienda Total', () => {
   assert.equal(q.better?.saving, 200 - 159);
 });
 
-check('Uso por encima de lo incluido: minutos y personas', () => {
-  const q = quote({ modules: ['llamadas-ia', 'rrhh'], minutos: 300, personas: 25 });
-  // Esencial 49 + IA 29 + 100 min × 0,12 + RRHH 24 + 5 personas × 1
-  assert.equal(q.monthly, 49 + 29 + 12 + 24 + 5);
-});
+check(
+  'Uso por encima de lo incluido: los minutos de más no se cobran en el piloto; las personas sí',
+  () => {
+    const enBolsa = quote({ modules: ['llamadas-ia'], minutos: 200 });
+    const unoDeMas = quote({ modules: ['llamadas-ia'], minutos: 201 });
+    assert.equal(unoDeMas.monthly, enBolsa.monthly, 'el minuto 201 no cambia la cuota');
+    assert.equal(unoDeMas.lines.find((l) => l.id === 'use-ia')?.amount, 0);
+    const q = quote({ modules: ['llamadas-ia', 'rrhh'], minutos: 300, personas: 25 });
+    // Esencial 49 + IA 29 + 100 min de más sin facturar en el piloto + RRHH 24 + 5 personas × 1
+    assert.equal(q.monthly, 49 + 29 + 24 + 5);
+    assert.equal(q.lines.find((l) => l.id === 'use-ia')?.amount, 0);
+  }
+);
 
 check('ERP por empresa: el Total incluye una', () => {
   const all = ['comandero', 'cocina', 'reservas', 'app-propia', 'llamadas-ia', 'erp', 'rrhh'];
