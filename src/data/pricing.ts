@@ -89,8 +89,6 @@ export interface Addon {
   text: string;
 }
 
-const fmtCents = (n: number) => n.toFixed(2).replace('.', ',');
-
 export const addons: Addon[] = [
   {
     module: 'app-propia',
