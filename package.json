@@ -50,5 +50,11 @@
     "typescript-eslint": "^8.73.0"
   },
   "description": "Web corporativa de alaCarta, plataforma integral de gestión para hostelería",
-  "private": true
+  "private": true,
+  "overrides": {
+    "svgo": {
+      "css-select": "7.0.0",
+      "css-what": "8.1.0"
+    }
+  }
 }
