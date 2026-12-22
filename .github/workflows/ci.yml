@@ -12,10 +12,10 @@ on:
     paths-ignore: ['backlog/**', 'docs/**', 'README.md']
   pull_request:
 
-# Un push nuevo cancela la tirada anterior: este CI no despliega (Coolify tira de main por su cuenta).
+# Un push nuevo cancela la tirada anterior en ramas y PR (en main no, INF-1318): este CI no despliega (Coolify tira de main por su cuenta).
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   verify:
