@@ -1,7 +1,7 @@
 /**
  * Pasa un SVG por svgo (INF-1158). package.json le impone css-select 7 y css-what 8.1, unas
  * versiones mayores que las que svgo declara: esto avisa si dejan de entenderse. La web aún no
- * optimiza SVG y svgo llega con Astro. Se lanza con `npm run check:svgo`; sobra cuando se quite el
+ * optimiza SVG; svgo está en devDependencies para que la prueba no dependa de Astro. Se lanza con `npm run check:svgo`; sobra cuando se quite el
  * override.
  */
 import { test } from 'node:test';
