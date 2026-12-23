@@ -23,3 +23,5 @@ npm-debug.log*
 !.vscode/extensions.json
 !.vscode/settings.json
 docs/auditoria/capturas/
+test-results/
+playwright-report/

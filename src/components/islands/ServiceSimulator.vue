@@ -1258,8 +1258,12 @@ const panelAttrs = (s: Screen) =>
 .sim__menu .mk-row {
   min-height: 3rem;
 }
-.sim__menu .is-off {
-  opacity: 0.55;
+.sim__menu .is-off > .grow {
+  opacity: 0.85;
+}
+/* gray-500 con opacidad no llega a AA (INF-1359) */
+.sim__menu .is-off .sub {
+  color: var(--gray-600);
 }
 .sim__add {
   width: 2.25rem;
