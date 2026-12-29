@@ -1,90 +1,43 @@
 <script setup lang="ts">
 /**
- * Los cuatro planes con el selector mensual/anual. Sin JavaScript se ven con el precio mensual.
+ * Los cuatro planes. El que todavía no se puede contratar (Total) va con su chip y «Avísame».
  * En móvil van en carrusel horizontal, con el recomendado (Completo) primero.
  */
-import { ref, computed } from 'vue';
-import { useTweened } from '@/lib/tween';
 import {
   plans,
-  billingOptions,
-  planMonthly,
-  planYearly,
   fmtPrice,
   VAT_NOTE,
   TRIAL_DAYS,
+  PRICE_LOCK_MONTHS,
   totalAsSeparate,
-  type Billing,
 } from '@/data/pricing';
-
-const billing = ref<Billing>('mensual');
-
-const cards = computed(() =>
-  plans.map((p) => {
-    const monthly = planMonthly(p, billing.value);
-    const yearly = planYearly(p);
-    return { ...p, monthlyNow: monthly, yearly };
-  })
-);
-
-/* Movimiento: el precio de cada plan corre hasta la cifra nueva al cambiar mensual/anual */
-const tweened = Object.fromEntries(
-  plans.map((p) => [p.id, useTweened(() => planMonthly(p, billing.value) ?? 0)])
-);
-/** Mientras corre, se redondea como la cifra final (sin decimales si es entera, si no a céntimos) */
-const shownPrice = (id: string, target: number) => {
-  const n = tweened[id]?.value ?? target;
-  return fmtPrice(Number.isInteger(target) ? Math.round(n) : Math.round(n * 100) / 100);
-};
-/** La línea de debajo del precio se sustituye sin hueco: la vieja sale al momento, la nueva funde */
-const swapLeave = (_el: Element, done: () => void) => done();
 </script>
 
 <template>
   <div class="pricing">
-    <div class="pricing__toggle" role="radiogroup" aria-label="Forma de pago">
-      <button
-        v-for="opt in billingOptions"
-        :key="opt.id"
-        type="button"
-        role="radio"
-        :aria-checked="billing === opt.id"
-        class="pricing__opt"
-        :class="{ 'is-on': billing === opt.id }"
-        @click="billing = opt.id"
-      >
-        {{ opt.label }}
-        <span v-if="opt.note" class="pricing__opt-note">{{ opt.note }}</span>
-      </button>
-    </div>
-
     <ul role="list" class="pricing__grid">
-      <li v-for="p in cards" :key="p.id" class="plan" :class="{ 'is-featured': p.featured }">
+      <li v-for="p in plans" :key="p.id" class="plan" :class="{ 'is-featured': p.featured }">
         <div class="plan__head">
           <div class="plan__name-row">
             <h3>{{ p.name }}</h3>
             <span v-if="p.featured" class="chip is-dark">Recomendado</span>
+            <span v-else-if="!p.available" class="chip is-status">En camino</span>
           </div>
           <p class="plan__claim">{{ p.claim }}</p>
         </div>
 
         <div class="plan__price">
-          <template v-if="p.monthlyNow !== null">
-            <span class="plan__amount">{{ shownPrice(p.id, p.monthlyNow) }}</span>
+          <template v-if="p.monthly !== null">
+            <span class="plan__amount">{{ fmtPrice(p.monthly) }}</span>
             <span class="plan__unit"
               >/mes por local <small>{{ VAT_NOTE }}</small></span
             >
-            <Transition name="t-fade" @leave="swapLeave">
-              <span v-if="billing === 'anual' && p.yearly" key="anual" class="plan__yearly">
-                {{ fmtPrice(p.yearly) }} al año, en un pago
-              </span>
-              <span v-else-if="p.id === 'total'" key="total" class="plan__yearly">
-                Por separado saldría a {{ fmtPrice(totalAsSeparate) }}/mes
-              </span>
-              <span v-else key="mensual" class="plan__yearly"
-                >Sin permanencia · {{ TRIAL_DAYS }} días de prueba</span
-              >
-            </Transition>
+            <span v-if="!p.available" class="plan__yearly">
+              Precio previsto; por separado, {{ fmtPrice(totalAsSeparate) }}
+            </span>
+            <span v-else class="plan__yearly">
+              {{ TRIAL_DAYS }} días de prueba · precio garantizado {{ PRICE_LOCK_MONTHS }} meses
+            </span>
           </template>
           <template v-else>
             <span class="plan__amount is-text">A medida</span>
@@ -110,37 +63,6 @@ const swapLeave = (_el: Element, done: () => void) => done();
 .pricing {
   display: grid;
   gap: var(--space-10);
-}
-.pricing__toggle {
-  display: inline-flex;
-  gap: 2px;
-  padding: 3px;
-  border-radius: var(--radius-md);
-  background: var(--color-bg-muted);
-  margin-inline: auto;
-}
-.pricing__opt {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 0.5rem 1rem;
-  border-radius: calc(var(--radius-md) - 3px);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  color: var(--color-text-muted);
-  transition:
-    background-color var(--dur) var(--ease),
-    color var(--dur) var(--ease),
-    box-shadow var(--dur) var(--ease);
-}
-.pricing__opt.is-on {
-  background: var(--white);
-  color: var(--color-text-strong);
-  box-shadow: var(--shadow-sm);
-}
-.pricing__opt-note {
-  font-size: var(--text-xs);
-  color: var(--color-text-muted);
 }
 .pricing__grid {
   display: grid;

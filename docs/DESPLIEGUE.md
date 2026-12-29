@@ -129,7 +129,7 @@ Antes del primer despliegue público:
 - [ ] Textos legales con la sociedad titular, NIF y dirección; revisados por asesor.
 - [ ] Correo `hola@` y `soporte@` operativos (y SPF/DKIM/DMARC).
 - [ ] `PUBLIC_FORM_ENDPOINT` funcionando y probado con un envío real.
-- [ ] Cifras de `src/data/pricing.ts` confirmadas o nota "orientativo" mantenida.
+- [x] Cifras de `src/data/pricing.ts` confirmadas (29-12-2026, INF-1308).
 - [ ] `npm test` en verde en CI.
 - [ ] Staging revisado en móvil y escritorio.
 - [ ] Open Graph comprobado en un validador de previsualizaciones.

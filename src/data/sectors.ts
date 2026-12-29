@@ -188,7 +188,7 @@ export const sectors: Sector[] = [
       },
     ],
     recommended: {
-      text: 'Para un restaurante con servicio en mesa: comandero, cocina, reservas y clientes, que es justo lo que lleva el plan Completo.',
+      text: 'Para un restaurante con servicio en mesa: el plan Completo, con reservas, clientes, almacén y todos los comanderos que necesites.',
       kits: ['sala', 'cocina'],
       later: ['rrhh', 'llamadas-ia', 'erp'],
     },
@@ -217,7 +217,7 @@ export const sectors: Sector[] = [
       },
       {
         q: '¿Y las compras a proveedores?',
-        a: 'El stock y los escandallos están en el backoffice. Las compras, las facturas de proveedor y la contabilidad irán en el ERP de alaCarta, que está en camino.',
+        a: 'El stock, los escandallos y las compras van con Almacén y escandallos, dentro del plan Completo o como módulo del Esencial. La tesorería y la contabilidad irán en el ERP de alaCarta, que está en camino.',
       },
     ],
   },
@@ -307,7 +307,7 @@ export const sectors: Sector[] = [
       },
     ],
     recommended: {
-      text: 'Para un bar con terraza: el plan Esencial con el comandero para la terraza y placas QR en las mesas de fuera.',
+      text: 'Para un bar con terraza: el plan Esencial, que ya lleva el comandero para la terraza, y placas QR en las mesas de fuera.',
       kits: ['barra'],
       later: ['rrhh', 'clientes'],
     },
@@ -538,9 +538,9 @@ export const sectors: Sector[] = [
       },
     ],
     recommended: {
-      text: 'Para una pizzería con recogida y reparto: pantalla de cocina, pedidos online propios y llamadas con IA para los pedidos para recoger.',
+      text: 'Para una pizzería con recogida y reparto: el plan Completo, con pedidos online propios, clientes que repiten y el coste de cada pizza a la vista.',
       kits: ['barra', 'cocina'],
-      later: ['app-propia', 'clientes'],
+      later: ['llamadas-ia', 'app-propia'],
     },
     demo: {
       key: 'llamada',
@@ -653,7 +653,7 @@ export const sectors: Sector[] = [
       },
     ],
     recommended: {
-      text: 'Para una hamburguesería: pantalla de cocina y pedidos online sobre el plan Esencial, que ya incluye la carta QR para pedir desde la mesa.',
+      text: 'Para una hamburguesería: el plan Esencial, que ya lleva la pantalla de cocina, y Pedidos online para vender en casa y para que pidan desde la mesa con la carta QR.',
       kits: ['barra', 'cocina'],
       later: ['app-propia', 'clientes'],
     },
@@ -666,7 +666,7 @@ export const sectors: Sector[] = [
     faqs: [
       {
         q: '¿El cliente puede pedir desde la mesa sin camarero?',
-        a: 'Sí. Con la carta QR y el pedido desde la mesa activados, el pedido entra en cocina identificado con el número de mesa.',
+        a: 'Sí. Con la carta QR y el módulo de Pedidos online, el pedido entra en cocina identificado con el número de mesa.',
       },
       {
         q: '¿Puedo avisar al cliente cuando su pedido esté listo?',
@@ -767,7 +767,7 @@ export const sectors: Sector[] = [
       },
     ],
     recommended: {
-      text: 'Para una cervecería con raciones: comanderos para la sala, pantalla de cocina y placas QR en la terraza.',
+      text: 'Para una cervecería con raciones: el plan Esencial, con comanderos y pantalla de cocina, Almacén y escandallos para los barriles y placas QR en la terraza.',
       kits: ['sala', 'cocina'],
       later: ['rrhh', 'clientes'],
     },
@@ -780,7 +780,7 @@ export const sectors: Sector[] = [
     faqs: [
       {
         q: '¿Controla el stock de barriles?',
-        a: 'Sí. Cada formato de venta descuenta su volumen del barril en el inventario del backoffice y el sistema avisa cuando el stock baja del mínimo.',
+        a: 'Sí. Cada formato de venta descuenta su volumen del barril en el almacén (incluido en el Completo o como módulo del Esencial) y el sistema avisa cuando el stock baja del mínimo.',
       },
       {
         q: '¿Sirve también para una taberna con cocina?',
@@ -881,7 +881,7 @@ export const sectors: Sector[] = [
       },
     ],
     recommended: {
-      text: 'Para un pub o una coctelería: el plan Esencial con comanderos para la sala y reservas para los grupos. El modo oscuro va incluido.',
+      text: 'Para un pub o una coctelería: el plan Esencial, con comanderos para la sala, y Reservas para los grupos. El modo oscuro va incluido.',
       kits: ['barra'],
       later: ['rrhh', 'clientes'],
     },
@@ -898,7 +898,7 @@ export const sectors: Sector[] = [
       },
       {
         q: '¿Puedo controlar las dosis de cada botella?',
-        a: 'Con los escandallos del backoffice, cada receta descuenta sus dosis del inventario y el informe de mermas compara lo teórico con lo real.',
+        a: 'Con Almacén y escandallos (incluido en el Completo o como módulo del Esencial), cada receta descuenta sus dosis del inventario y el informe de mermas compara lo teórico con lo real.',
       },
       {
         q: '¿Cómo se controlan las invitaciones?',
@@ -997,9 +997,9 @@ export const sectors: Sector[] = [
       },
     ],
     recommended: {
-      text: 'Para un negocio de take away: cocina, pedidos online, app propia y llamadas con IA sobre el plan Esencial. Sin comisión por pedido.',
+      text: 'Para un negocio de take away: el plan Esencial, con pantalla de cocina, y Pedidos online. Sin comisión por pedido.',
       kits: ['barra', 'cocina'],
-      later: ['clientes', 'web-para-restaurantes'],
+      later: ['clientes', 'app-propia', 'llamadas-ia'],
     },
     demo: {
       key: 'calculadora',
@@ -1110,9 +1110,9 @@ export const sectors: Sector[] = [
       },
     ],
     recommended: {
-      text: 'Para un grupo de tres locales: el plan Completo en cada uno, Equipo y RRHH y el ERP para la sociedad. Con tres locales o más te preparamos precio por volumen.',
+      text: 'Para un grupo de tres locales: el plan Completo en cada uno, con Equipo y RRHH. Con tres locales o más te preparamos precio por volumen.',
       kits: ['completo'],
-      later: ['app-propia', 'llamadas-ia'],
+      later: ['erp', 'app-propia', 'llamadas-ia'],
     },
     demo: {
       key: 'canales',

@@ -1,20 +1,20 @@
 /**
  * Fuente única de los precios de la web. Ninguna cifra de precio se escribe en otro sitio.
  *
- * ESTADO: oferta del piloto confirmada el 18-12-2026 (INF-969). La justificación está en
- * docs/PRECIOS.md y docs/auditoria/09. Son precios sin IVA, por local y mes salvo que se diga
- * otra cosa: 49/99/159 €, 200 minutos de IA donde se incluya y exceso sin facturar durante el
- * piloto (el precio del exceso se decidirá tras revisar el margen).
+ * ESTADO: tarifa de lanzamiento cerrada el 29-12-2026 (INF-1308). La justificación y el mercado
+ * consultado están en docs/PRECIOS.md. Sin IVA, por local y mes salvo que se diga otra cosa. Es
+ * la misma tarifa que factura la API (`lanzamiento` en src/comun/licencias/modulos.ts): si cambia
+ * un precio aquí, allí se añade una tarifa nueva; las usadas no se editan.
  *
- * Modelo (decisión de Jordi, 16-11-2026, con las cifras por defecto de la auditoría 09):
- * - Suscripción por local. Tres planes públicos (Esencial, Completo, Total) y Grupos a medida.
- * - Esencial puede sumar módulos sueltos; Completo los lleva todos los de sala y canales.
- * - Total = Completo + app propia + llamadas con IA (200 min) + Equipo y RRHH (20 personas) +
- *   ERP (1 empresa). Sale más barato que Completo con esos cuatro complementos por separado.
- * - Complementos con precio público sobre cualquier plan (`addons`), con su unidad: local,
- *   empresa, minuto, persona o alta.
- * - Dispositivos adicionales por unidad. Puesta en marcha remota incluida. Sin permanencia.
- * - 0 % de comisión en carta QR, reservas y pedidos online. Los minutos de IA no son comisión.
+ * Modelo:
+ * - Suscripción por local, mes a mes. Planes Esencial, Completo y Total, y Grupos a medida.
+ * - Esencial lleva TPV, comandero, pantalla de cocina, carta QR de consulta y backoffice, con
+ *   hasta 4 dispositivos por local. Puede sumar módulos sueltos.
+ * - Completo los lleva todos y no limita los dispositivos.
+ * - Total = Completo + Equipo y RRHH + app propia + llamadas con IA + ERP. No se contrata hasta
+ *   que estén todas sus piezas (`available: false`).
+ * - Lo que está en camino enseña su precio previsto, pero no se cobra ni suma en ninguna cuenta.
+ * - No se cobra por dispositivo, por usuario ni por comisión. Sin permanencia ni pago anual.
  * - Hardware y placas QR: sin cifra hasta cerrar proveedor («en tu propuesta»).
  *
  * El configurador «Monta tu alaCarta» calcula con estos datos en src/lib/quote.ts.
@@ -22,49 +22,55 @@
 import type { SolutionSlug } from './solutions';
 import { ctaHref } from '@/lib/cta';
 
-export const PRICES_ARE_ESTIMATES = true;
 export const CURRENCY = '€';
 export const VAT_NOTE = '+ IVA';
-export const ANNUAL_DISCOUNT = 15; // %
 export const TRIAL_DAYS = 14;
+/** Meses que se mantiene el precio de alta, aunque la tarifa suba */
+export const PRICE_LOCK_MONTHS = 24;
+/** Dispositivos por local del Esencial: TPV, comanderos y pantallas de cocina, los que sean */
+export const ESENCIAL_DEVICES = 4;
 export const SETUP_REMOTE_PRICE = 0;
 export const ONSITE_TRAINING_FROM = 290;
 export const MIN_LOCATIONS_GROUP = 3;
 
 /** Texto para lo que todavía no tiene precio publicado */
 export const NO_PRICE_LABEL = 'En tu propuesta';
-/** Nota corta que acompaña a toda cifra mientras `PRICES_ARE_ESTIMATES` */
-export const ESTIMATE_NOTE = 'Precios orientativos de lanzamiento, sin IVA.';
+/** Nota corta que acompaña a las cifras */
+export const PRICE_NOTE = `Precios sin IVA, garantizados ${PRICE_LOCK_MONTHS} meses desde el alta.`;
 
-export type Billing = 'mensual' | 'anual';
 export type PlanId = 'esencial' | 'completo' | 'total' | 'grupos';
+
+/** Lo que puede llevar un plan: los productos con página propia y Almacén, que no la tiene */
+export type PlanModule = SolutionSlug | 'almacen';
 
 export interface Plan {
   id: PlanId;
   name: string;
   /** Para quién es, una línea */
   claim: string;
-  /** Precio mensual por local, pagando mes a mes. `null` = a medida */
+  /** Precio mensual por local. `null` = a medida */
   monthly: number | null;
   featured?: boolean;
   /** Qué incluye, en lenguaje de local */
   includes: string[];
   /** Módulos incluidos (para marcar la tabla) */
-  modules: SolutionSlug[];
-  /** Dispositivos incluidos por local */
-  devices: { tpv: number; comandero: number; kds: number };
+  modules: PlanModule[];
+  /** Dispositivos incluidos por local (TPV, comanderos y pantallas). `null` = sin límite */
+  devices: number | null;
+  /** Si se puede contratar hoy. El Total espera a que estén todas sus piezas */
+  available: boolean;
   cta: { label: string; href: string };
 }
 
 /* ── Complementos (sobre cualquier plan; los cuatro primeros, dentro del Total) ── */
 
-/** Llamadas con IA: minutos incluidos al mes por local. Durante el piloto, los de más no se facturan. */
+/** Llamadas con IA: minutos incluidos al mes por local. */
 export const IA_MINUTES_INCLUDED = 200;
 /** Equipo y RRHH: personas incluidas por local y precio de cada persona más */
 export const RRHH_PEOPLE_INCLUDED = 20;
 export const RRHH_EXTRA_PERSON = 1;
 /** Web y presencia en Google: alta, una sola vez */
-export const WEB_SETUP = 390;
+export const WEB_SETUP = 290;
 
 export type AddonSlug = 'app-propia' | 'llamadas-ia' | 'rrhh' | 'erp' | 'web-para-restaurantes';
 
@@ -85,6 +91,8 @@ export interface Addon {
   setup?: number;
   /** Si va dentro del plan Total */
   inTotal: boolean;
+  /** Si se puede contratar hoy. Si no, la cifra es el precio previsto y no se cobra */
+  available: boolean;
   /** Una línea, en lenguaje de local */
   text: string;
 }
@@ -93,33 +101,35 @@ export const addons: Addon[] = [
   {
     module: 'app-propia',
     name: 'App propia',
-    monthly: 19,
+    monthly: 15,
     per: 'local',
     period: '/mes por local',
     includes: 'Reservas, pedidos y puntos con tu marca',
     inTotal: true,
+    available: false,
     text: 'Sin comisión por pedido ni por reserva.',
   },
   {
     module: 'llamadas-ia',
     name: 'Llamadas con IA',
-    monthly: 29,
+    monthly: 39,
     per: 'local',
     period: '/mes por local',
     includes: `${IA_MINUTES_INCLUDED} minutos al mes`,
-    extra: 'Exceso de minutos sin facturar durante el piloto',
     inTotal: true,
+    available: false,
     text: 'Pagas minutos, no reservas ni pedidos.',
   },
   {
     module: 'rrhh',
     name: 'Equipo y RRHH',
-    monthly: 24,
+    monthly: 19,
     per: 'local',
     period: '/mes por local',
     includes: `Hasta ${RRHH_PEOPLE_INCLUDED} personas`,
     extra: `+${RRHH_EXTRA_PERSON} ${CURRENCY}/mes por persona más`,
     inTotal: true,
+    available: true,
     text: 'Fichaje, turnos, vacaciones y variables para la gestoría.',
   },
   {
@@ -130,17 +140,19 @@ export const addons: Addon[] = [
     period: '/mes por empresa',
     includes: 'Una empresa o sociedad',
     inTotal: true,
-    text: 'Compras, stock, facturas, tesorería y contabilidad.',
+    available: false,
+    text: 'Facturas, tesorería y contabilidad.',
   },
   {
     module: 'web-para-restaurantes',
     name: 'Web y presencia en Google',
-    monthly: 24,
+    monthly: 15,
     per: 'web',
     period: '/mes',
     includes: 'Mantenimiento y ficha de Google',
     setup: WEB_SETUP,
     inTotal: false,
+    available: true,
     text: 'Con la carta del sistema siempre al día. El dominio es tuyo.',
   },
 ];
@@ -149,18 +161,16 @@ export const getAddon = (slug: string) => addons.find((a) => a.module === slug);
 
 /* ── Planes ────────────────────────────────────────────────────────── */
 
-const servicioYCanales: SolutionSlug[] = [
-  'tpv',
-  'carta-qr',
-  'backoffice',
-  'comandero',
-  'cocina',
+const esencialModules: PlanModule[] = ['tpv', 'comandero', 'cocina', 'carta-qr', 'backoffice'];
+const completoModules: PlanModule[] = [
+  ...esencialModules,
   'reservas',
   'pedidos-online',
   'clientes',
+  'almacen',
 ];
-const totalModules: SolutionSlug[] = [
-  ...servicioYCanales,
+const totalModules: PlanModule[] = [
+  ...completoModules,
   ...addons.filter((a) => a.inTotal).map((a) => a.module),
 ];
 
@@ -168,19 +178,21 @@ export const plans: Plan[] = [
   {
     id: 'esencial',
     name: 'Esencial',
-    claim: 'Para cobrar bien, tener la carta al día y ver los números.',
-    monthly: 49,
+    claim: 'Sala, barra y cocina conectadas, y los números a la vista.',
+    monthly: 29,
     includes: [
-      'TPV para 1 terminal',
-      'Carta digital QR con pedido desde la mesa',
-      'Backoffice: carta, precios, usuarios',
-      'Informes de ventas y cierre diario',
-      'Hasta 3 usuarios',
+      'TPV con mesas, cobro y cierre de caja',
+      'Comandero en el móvil',
+      'Pantalla de cocina',
+      'Carta digital QR de consulta',
+      'Backoffice, informes y cierre diario',
+      `Hasta ${ESENCIAL_DEVICES} dispositivos, los que tú elijas`,
+      'Usuarios sin límite',
       'Facturación preparada para VeriFactu',
-      'Soporte por correo y chat',
     ],
-    modules: ['tpv', 'carta-qr', 'backoffice'],
-    devices: { tpv: 1, comandero: 0, kds: 0 },
+    modules: esencialModules,
+    devices: ESENCIAL_DEVICES,
+    available: true,
     cta: {
       label: 'Empezar con Esencial',
       href: ctaHref({ to: 'demo', plan: 'esencial', origen: 'precios-plan' }),
@@ -189,22 +201,21 @@ export const plans: Plan[] = [
   {
     id: 'completo',
     name: 'Completo',
-    claim: 'Para locales con servicio en mesa, cocina y canales propios.',
-    monthly: 99,
+    claim: 'Para vender por tus propios canales y controlar el coste.',
+    monthly: 59,
     featured: true,
     includes: [
       'Todo lo del plan Esencial',
-      'Comandero móvil (hasta 3 dispositivos)',
-      'Pantalla de cocina (1 pantalla)',
-      'Reservas sin comisiones',
-      'Pedidos online: take away y reparto propio',
+      'Reservas sin pagar por comensal',
+      'Pedidos online, y pedir y pagar en la mesa',
       'Clientes y fidelización',
-      'Inventario y escandallos',
-      'Usuarios ilimitados',
+      'Almacén, escandallos y compras',
+      'Dispositivos sin límite',
       'Soporte prioritario',
     ],
-    modules: servicioYCanales,
-    devices: { tpv: 1, comandero: 3, kds: 1 },
+    modules: completoModules,
+    devices: null,
+    available: true,
     cta: {
       label: 'Empezar con Completo',
       href: ctaHref({ to: 'demo', plan: 'completo', origen: 'precios-plan' }),
@@ -213,19 +224,20 @@ export const plans: Plan[] = [
   {
     id: 'total',
     name: 'Total',
-    claim: 'Para tener el restaurante entero conectado, también la oficina.',
-    monthly: 159,
+    claim: 'El restaurante entero conectado, también la oficina.',
+    monthly: 99,
     includes: [
       'Todo lo del plan Completo',
+      `Equipo y RRHH: hasta ${RRHH_PEOPLE_INCLUDED} personas`,
       'App propia con tu marca (en camino)',
       `Llamadas con IA: ${IA_MINUTES_INCLUDED} minutos al mes (en camino)`,
-      `Equipo y RRHH: hasta ${RRHH_PEOPLE_INCLUDED} personas`,
       'ERP para 1 empresa (en camino)',
     ],
     modules: totalModules,
-    devices: { tpv: 1, comandero: 3, kds: 1 },
+    devices: null,
+    available: false,
     cta: {
-      label: 'Empezar con Total',
+      label: 'Avísame cuando esté',
       href: ctaHref({ to: 'demo', plan: 'total', origen: 'precios-plan' }),
     },
   },
@@ -235,16 +247,16 @@ export const plans: Plan[] = [
     claim: `Para grupos y cadenas a partir de ${MIN_LOCATIONS_GROUP} locales.`,
     monthly: null,
     includes: [
-      'Todo lo del plan Total en cada local',
+      'Todo lo del plan Completo en cada local',
+      'Equipo y RRHH',
       'Carta maestra con variantes por local',
-      'Multiempresa: varias sociedades (con el ERP, en camino)',
       'Roles y permisos centralizados',
       'Informes comparativos entre locales',
-      'API e integraciones (en camino)',
       'Gestor de cuenta y acuerdo de servicio',
     ],
-    modules: totalModules,
-    devices: { tpv: 1, comandero: 3, kds: 1 },
+    modules: [...completoModules, 'rrhh'],
+    devices: null,
+    available: true,
     cta: {
       label: 'Hablar con nosotros',
       href: ctaHref({ to: 'demo', plan: 'grupos', origen: 'precios-plan' }),
@@ -268,50 +280,25 @@ export const totalAsSeparate =
 
 /** Módulos que el plan Esencial puede añadir por separado (precio por local y mes) */
 export interface AddonModule {
-  module: SolutionSlug;
+  module: 'reservas' | 'pedidos-online' | 'clientes' | 'almacen';
   name: string;
   monthly: number;
   note?: string;
-  /** Dispositivos que incluye el módulo suelto */
-  devices?: number;
 }
 export const addonModules: AddonModule[] = [
-  {
-    module: 'comandero',
-    name: 'Comandero móvil',
-    monthly: 19,
-    note: 'Incluye 2 dispositivos',
-    devices: 2,
-  },
-  {
-    module: 'cocina',
-    name: 'Pantalla de cocina',
-    monthly: 19,
-    note: 'Incluye 1 pantalla',
-    devices: 1,
-  },
-  { module: 'reservas', name: 'Reservas', monthly: 19, note: 'Sin comisión por comensal' },
+  { module: 'reservas', name: 'Reservas', monthly: 15, note: 'Sin comisión por comensal' },
   {
     module: 'pedidos-online',
-    name: 'Pedidos online',
-    monthly: 29,
+    name: 'Pedidos online y en mesa',
+    monthly: 19,
     note: 'Sin comisión por pedido',
   },
-  { module: 'clientes', name: 'Clientes y fidelización', monthly: 19 },
+  { module: 'clientes', name: 'Clientes y fidelización', monthly: 9 },
+  { module: 'almacen', name: 'Almacén y escandallos', monthly: 15 },
 ];
 
-/** Dispositivos adicionales, por unidad y mes, en cualquier plan */
-export interface Device {
-  id: 'tpv' | 'comandero' | 'kds';
-  name: string;
-  monthly: number;
-}
-export const devices: Device[] = [
-  { id: 'tpv', name: 'Terminal TPV adicional', monthly: 12 },
-  { id: 'comandero', name: 'Comandero adicional', monthly: 8 },
-  { id: 'kds', name: 'Pantalla de cocina adicional', monthly: 12 },
-];
-export const getDevicePrice = (id: Device['id']) => devices.find((d) => d.id === id)!.monthly;
+export const looseMonthly = (m: AddonModule['module']) =>
+  addonModules.find((a) => a.module === m)!.monthly;
 
 /** Servicios de puesta en marcha */
 export const services = [
@@ -355,18 +342,7 @@ export const founderPerks: { title: string; text: string }[] = [
 
 export const round2 = (n: number) => Math.round(n * 100) / 100;
 
-/** Cuota del plan con descuento anual, en equivalente al mes (entera, como se publica) */
-export const annualMonthly = (monthly: number) => Math.round(monthly * (1 - ANNUAL_DISCOUNT / 100));
-
-/** Precio mensual según forma de pago. Con el anual, el equivalente al mes */
-export const planMonthly = (plan: Plan, billing: Billing): number | null =>
-  plan.monthly === null ? null : billing === 'anual' ? annualMonthly(plan.monthly) : plan.monthly;
-
-/** Pago real al año con el anual */
-export const planYearly = (plan: Plan): number | null =>
-  plan.monthly === null ? null : (planMonthly(plan, 'anual') as number) * 12;
-
-/** «49 €», «0,12 €», «1.428 €» */
+/** «29 €», «0,12 €», «1.428 €» */
 export const fmtPrice = (n: number) => {
   const s = Number.isInteger(n) ? String(n) : n.toFixed(2).replace('.', ',');
   return `${s.replace(/^(\d+)/, (m) => m.replace(/\B(?=(\d{3})+(?!\d))/g, '.'))} ${CURRENCY}`;
@@ -375,11 +351,6 @@ export const fmtPrice = (n: number) => {
 /** El «desde» de toda la web */
 export const FROM_PRICE = basePlan.monthly as number;
 export const fromLabel = `desde ${fmtPrice(FROM_PRICE)}/mes por local`;
-
-export const billingOptions: { id: Billing; label: string; note?: string }[] = [
-  { id: 'mensual', label: 'Mensual' },
-  { id: 'anual', label: 'Anual', note: `−${ANNUAL_DISCOUNT} %` },
-];
 
 /* ── Precio de cada producto (plantilla de producto y hub) ─────────── */
 
@@ -391,19 +362,21 @@ export const billingOptions: { id: Billing; label: string; note?: string }[] = [
 export interface SolutionPricing {
   /** Línea principal: «Incluido en todos los planes», «Incluido en el plan Total», «Complemento» */
   label: string;
-  /** Cifra principal ya formateada («49 €», «99 €») o `null` si no hay tarifa publicada */
+  /** Cifra principal ya formateada («29 €», «59 €») o `null` si no hay tarifa publicada */
   amount: string | null;
   /** Unidad de la cifra: «/mes por local» */
   period: string;
-  /** Alternativa: «o +19 €/mes por local sobre el Esencial» */
+  /** Alternativa: «o +15 €/mes por local sobre el Esencial» */
   alt?: string;
   /** Cómo se cobra cuando todavía no hay cifra («Cuota mensual más minutos de llamada») */
   unit?: string;
+  /** Todavía no se puede contratar: la cifra es el precio previsto */
+  soon?: boolean;
   /** Planes que lo incluyen, en orden */
   plans: Plan[];
   /** Plan con el que se suele empezar para tenerlo (preselección del formulario) */
   plan?: PlanId;
-  /** Precio mensual orientativo para el JSON-LD (solo si es público) */
+  /** Precio mensual para el JSON-LD (solo si se puede contratar hoy) */
   monthly?: number;
   /** Texto para el JSON-LD (`Offer.description`) */
   offerNote?: string;
@@ -415,7 +388,7 @@ export interface SolutionPricing {
  */
 export const addonUnits: Partial<Record<SolutionSlug, string>> = {
   'app-propia': 'Cuota fija por local, sin comisión por pedido ni por reserva.',
-  'llamadas-ia': `Cuota con ${IA_MINUTES_INCLUDED} minutos al mes; durante el piloto, los minutos de más no se facturan. Nunca por reserva ni por pedido.`,
+  'llamadas-ia': `Cuota con ${IA_MINUTES_INCLUDED} minutos al mes. Nunca por reserva ni por pedido.`,
   'web-para-restaurantes': `${WEB_SETUP} ${CURRENCY} de alta, una sola vez, y cuota mensual con el mantenimiento incluido.`,
   erp: 'Cuota mensual por empresa o sociedad, tengas los locales que tengas.',
   rrhh: `Cuota por local hasta ${RRHH_PEOPLE_INCLUDED} personas; +${RRHH_EXTRA_PERSON} ${CURRENCY}/mes por cada persona más.`,
@@ -428,7 +401,7 @@ export const solutionPricing = (slug: SolutionSlug): SolutionPricing => {
   const loose = addonModules.find((a) => a.module === slug);
   const addon = getAddon(slug);
   const period = '/mes por local';
-  const first = including.find((p) => p.monthly !== null);
+  const first = including.find((p) => p.monthly !== null && p.available);
 
   if (basePlan.modules.includes(slug)) {
     return {
@@ -439,21 +412,18 @@ export const solutionPricing = (slug: SolutionSlug): SolutionPricing => {
       plans: including,
       plan: basePlan.id,
       monthly: FROM_PRICE,
-      offerNote: `Incluido desde el plan ${basePlan.name}. Precio orientativo por local y mes, sin IVA.`,
+      offerNote: `Incluido desde el plan ${basePlan.name}. Precio por local y mes, sin IVA.`,
     };
   }
-  // Complemento que además va dentro del Total: la cifra es la del complemento (lo más barato
-  // para tenerlo) y la alternativa, el plan que lo incluye.
-  if (addon && first) {
+  // En camino: se enseña el precio previsto, pero no se vende ni va al JSON-LD
+  if (addon && !addon.available) {
     return {
-      label: 'Complemento para cualquier plan',
+      label: 'Precio previsto',
       amount: fmtPrice(addon.monthly),
       period: addon.period,
-      alt: `${addonUnits[slug]} Incluido en el plan ${first.name} (${fmtPrice(first.monthly as number)}/mes por local).`,
+      alt: `${addonUnits[slug]} Hoy no se cobra: irá como complemento y dentro del plan ${totalPlan.name}.`,
+      soon: true,
       plans: including,
-      plan: first.id,
-      monthly: addon.monthly,
-      offerNote: `Complemento: ${fmtPrice(addon.monthly)}${addon.period}. Incluido en el plan ${first.name}. Precio orientativo, sin IVA.`,
     };
   }
   if (first) {
@@ -467,7 +437,7 @@ export const solutionPricing = (slug: SolutionSlug): SolutionPricing => {
       plans: including,
       plan: first.id,
       monthly: first.monthly as number,
-      offerNote: `Incluido en el plan ${first.name}. Precio orientativo por local y mes, sin IVA.`,
+      offerNote: `Incluido en el plan ${first.name}. Precio por local y mes, sin IVA.`,
     };
   }
   if (addon) {
@@ -478,7 +448,7 @@ export const solutionPricing = (slug: SolutionSlug): SolutionPricing => {
       alt: addonUnits[slug],
       plans: including,
       monthly: addon.monthly,
-      offerNote: `Complemento: ${fmtPrice(addon.monthly)}${addon.period} y ${fmtPrice(addon.setup ?? 0)} de alta. Precio orientativo, sin IVA.`,
+      offerNote: `Complemento: ${fmtPrice(addon.monthly)}${addon.period}${addon.setup ? ` y ${fmtPrice(addon.setup)} de alta` : ''}. Precio sin IVA.`,
     };
   }
   return {
@@ -491,8 +461,8 @@ export const solutionPricing = (slug: SolutionSlug): SolutionPricing => {
 };
 
 /**
- * «Elige por dónde empezar» (hub de soluciones): tres caminos con precio. El tercero es el
- * ecosistema entero, que es el plan Total.
+ * «Elige por dónde empezar» (hub de soluciones y portada): los dos planes que se pueden contratar
+ * hoy y el Total, marcado como «en camino».
  */
 export interface StartingPath {
   id: string;
@@ -503,6 +473,8 @@ export interface StartingPath {
   includes: string[];
   plan?: PlanId;
   featured?: boolean;
+  /** Todavía no se puede contratar */
+  soon?: boolean;
 }
 
 export const startingPaths = (): StartingPath[] => {
@@ -511,20 +483,24 @@ export const startingPaths = (): StartingPath[] => {
     {
       id: basePlan.id,
       name: basePlan.name,
-      claim: 'Cobrar bien y tener la carta al día.',
+      claim: 'Sala, barra y cocina conectadas.',
       amount: fmtPrice(basePlan.monthly as number),
-      includes: ['TPV', 'Carta digital QR', 'Backoffice e informes'],
+      includes: [
+        'TPV, comandero y pantalla de cocina',
+        'Carta digital QR',
+        'Backoffice e informes',
+      ],
       plan: basePlan.id,
     },
     {
       id: completo.id,
       name: completo.name,
-      claim: 'Sala, cocina y tus propios canales.',
+      claim: 'Tus propios canales y el coste, bajo control.',
       amount: fmtPrice(completo.monthly as number),
       includes: [
         `Todo lo del ${basePlan.name}`,
-        'Comandero y pantalla de cocina',
         'Reservas, pedidos online y clientes',
+        'Almacén y escandallos',
       ],
       plan: completo.id,
       featured: true,
@@ -536,22 +512,22 @@ export const startingPaths = (): StartingPath[] => {
       amount: fmtPrice(totalPlan.monthly as number),
       includes: [
         `Todo lo del ${completo.name}`,
-        'App propia y llamadas con IA',
-        'ERP y gestión del equipo',
+        'Equipo y RRHH',
+        'App propia, llamadas con IA y ERP',
       ],
       plan: totalPlan.id,
+      soon: !totalPlan.available,
     },
   ];
 };
 
-/* ── Comparativa «herramientas sueltas» (docs/investigacion, consultado el 16-11-2026) ── */
+/* ── Comparativa «herramientas sueltas» (consultado el 29-12-2026) ── */
 
 /**
  * Lo que cuesta cada pieza contratada por separado, en RANGOS de precios PÚBLICOS con su
- * fuente. Solo tarifas publicadas; sin valoraciones de nadie. Fuentes y URL en
- * docs/investigacion/competidores-espana.md y ecosistema-y-embudo.md.
+ * fuente. Solo tarifas publicadas; sin valoraciones de nadie. Fuentes y URL en docs/PRECIOS.md.
  */
-export const COMPARISON_CHECKED = '16-11-2026';
+export const COMPARISON_CHECKED = '29-12-2026';
 
 /**
  * Rango habitual de comisión de los agregadores por pedido (calculadora D6). Fuente en
@@ -562,7 +538,7 @@ export const COMPARISON_CHECKED = '16-11-2026';
 export const COMMISSION_RANGE = {
   min: 14,
   max: 30,
-  source: `recopilación publicada por un proveedor de software de hostelería, consultada el ${COMPARISON_CHECKED}; no contrastada con las tarifas oficiales de cada plataforma`,
+  source: `recopilación publicada por un proveedor de software de hostelería, consultada el 16-11-2026; no contrastada con las tarifas oficiales de cada plataforma`,
 };
 export interface ComparisonRow {
   piece: string;
@@ -576,52 +552,44 @@ export interface ComparisonRow {
 export const comparisonRows: ComparisonRow[] = [
   {
     piece: 'TPV y gestión',
-    market: '34–99 €/mes por local',
-    source: 'Tarifas públicas de Ágora (Basic) y Qamarero (Basic)',
+    market: '34–119 €/mes por local',
+    source: 'Tarifas públicas de Ágora, Last.app, Camarero10 y Qamarero',
     alacarta: `Desde ${fmtPrice(FROM_PRICE)}/mes, con carta QR, backoffice e informes`,
   },
   {
     piece: 'Pantalla de cocina, cuando se cobra aparte',
-    market: '35 €/mes por local',
-    source: 'Configurador público de Last.app',
-    alacarta: 'Incluida en Completo y Total',
+    market: '15–35 €/mes',
+    source: 'Tarifas públicas de Square, Camarero10 y Last.app',
+    alacarta: 'Incluida en todos los planes',
   },
   {
     piece: 'Reservas',
-    market: '64–82 €/mes, o comisión por comensal en los portales',
-    source: 'Tarifas públicas de Ágora Bookings; planes de TheFork Manager',
-    alacarta: 'Incluidas en Completo y Total, sin comisión por comensal',
+    market: '59,90–82 €/mes',
+    source: 'Tarifas públicas de Camarero10 y Ágora Bookings',
+    alacarta: `Incluidas en Completo, o ${fmtPrice(looseMonthly('reservas'))}/mes sobre el Esencial. Sin comisión por comensal`,
   },
   {
     piece: 'Pedidos online y pago con QR',
-    market: '4 % + 0,20 € por venta; agregadores, del 14 % al 30 % por pedido',
-    source:
-      'Tabla pública de Last.app; recopilación de comisiones publicada por un proveedor del sector (no contrastada)',
-    alacarta: '0 % de comisión: solo la de tu pasarela de pago',
+    market: 'Hasta 65 €/mes y 4 % + 0,20 € por venta',
+    source: 'Tabla pública de Last.app',
+    alacarta: `Incluidos en Completo, o ${fmtPrice(looseMonthly('pedidos-online'))}/mes. 0 % de comisión: solo la de tu pasarela`,
   },
   {
-    piece: 'Recepcionista telefónica con IA',
-    market: '49–199 €/mes según minutos',
-    source:
-      'Tarifas recopiladas por un proveedor del sector y página pública de Zenchef (99 €/mes); conviene verificarlas',
-    alacarta: `${fmtPrice(getAddon('llamadas-ia')!.monthly)}/mes con ${IA_MINUTES_INCLUDED} minutos, o en el Total`,
+    piece: 'Stock y escandallos',
+    market: '89–149 €/mes',
+    source: 'Tarifas públicas de Square y haddock',
+    alacarta: `Incluidos en Completo, o ${fmtPrice(looseMonthly('almacen'))}/mes sobre el Esencial`,
   },
   {
     piece: 'Fichaje y turnos',
-    market: 'Gratis hasta 5 personas y 3,50 €/mes por persona más',
-    source: 'Tarifa pública de Square Turnos',
-    alacarta: `${fmtPrice(getAddon('rrhh')!.monthly)}/mes por local hasta ${RRHH_PEOPLE_INCLUDED} personas, o en el Total`,
-  },
-  {
-    piece: 'Control de costes y finanzas',
-    market: '149–299 €/mes',
-    source: 'Tarifas públicas de Haddock',
-    alacarta: `ERP: ${fmtPrice(getAddon('erp')!.monthly)}/mes por empresa, o en el Total`,
+    market: '1,99–4,75 €/mes por persona',
+    source: 'Tarifas públicas de Turnozo y Sesame',
+    alacarta: `${fmtPrice(getAddon('rrhh')!.monthly)}/mes por local hasta ${RRHH_PEOPLE_INCLUDED} personas`,
   },
   {
     piece: 'Instalación y puesta en marcha',
-    market: '150–500 € al empezar',
-    source: 'Tarifas públicas de Qamarero y Last.app; Foodeo, según un tercero',
+    market: '275–600 € al empezar',
+    source: 'Tarifas públicas de Camarero10 y Last.app',
     alacarta: `Remota incluida; presencial desde ${fmtPrice(ONSITE_TRAINING_FROM)}`,
   },
 ];

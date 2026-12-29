@@ -165,7 +165,10 @@ const familyMedia: Record<
         {paths.map((p) => (
           <li class:list={['card', 'hub-path', { 'is-featured': p.featured }]}>
             <div class="hub-path__head">
-              <h3>{p.name}</h3>
+              <h3>
+                {p.name}
+                {p.soon && <span class="chip is-status">En camino</span>}
+              </h3>
               {p.featured && <span class="chip is-dark">Recomendado</span>}
             </div>
             <p class="muted">{p.claim}</p>

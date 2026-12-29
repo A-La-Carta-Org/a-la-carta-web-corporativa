@@ -5,7 +5,7 @@
  * preseleccionado. Lee de `solutionPricing()` (src/data/pricing.ts).
  */
 import Icon from '@/components/ui/Icon.astro';
-import { NO_PRICE_LABEL, VAT_NOTE, solutionPricing, plans } from '@/data/pricing';
+import { NO_PRICE_LABEL, PRICE_NOTE, VAT_NOTE, solutionPricing, plans } from '@/data/pricing';
 import type { Solution } from '@/data/solutions';
 import { ctaHref } from '@/lib/cta';
 
@@ -31,10 +31,15 @@ const configHref = ctaHref({ to: 'precios', add: s.slug, origen, hash: 'monta' }
       <div>
         <dt>Se incluye en</dt>
         <dd>
-          {p.plans.length > 0 && isAddon ? (
+          {p.soon ? (
+            <span>Todavía no se puede contratar</span>
+          ) : p.plans.length > 0 && isAddon ? (
             <span class="price-band__plans">
               {p.plans.map((plan) => (
-                <span class="chip is-dark">{plan.name}</span>
+                <span class="chip is-dark">
+                  {plan.name}
+                  {!plan.available && ' (en camino)'}
+                </span>
               ))}
               <span class="price-band__alt">y se añade a cualquier otro plan</span>
             </span>
@@ -48,6 +53,7 @@ const configHref = ctaHref({ to: 'precios', add: s.slug, origen, hash: 'monta' }
                   ]}
                 >
                   {plan.name}
+                  {!plan.available && ' (en camino)'}
                 </span>
               ))}
             </span>
@@ -83,8 +89,7 @@ const configHref = ctaHref({ to: 'precios', add: s.slug, origen, hash: 'monta' }
       </div>
     </dl>
     <p class="price-band__note muted">
-      Precios orientativos por local y mes, sin IVA. Sin permanencia y sin comisión por reserva,
-      pedido o QR.
+      {PRICE_NOTE} Sin permanencia y sin comisión por reserva, pedido o QR.
     </p>
   </div>
 </section>

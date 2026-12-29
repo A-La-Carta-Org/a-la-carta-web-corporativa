@@ -1,180 +1,104 @@
-# Precios: estrategia y propuesta
+# Precios: tarifa de lanzamiento
 
-**Estado**: propuesta orientativa de lanzamiento (16 de noviembre de 2026; ampliada el 17 de
-noviembre con el plan Total, los complementos del ecosistema y el configurador). Las cifras viven
-en `src/data/pricing.ts`, la cuenta del configurador en `src/lib/quote.ts`, y la web las marca como
-orientativas. Deben confirmarse antes de la salida comercial (ver `TODO.md`). Justificación del
-ecosistema en `auditoria/09-precios-y-configurador.md`.
+**Estado**: tarifa cerrada el 29-12-2026 (INF-1308). Sustituye a la oferta del piloto (49/99/159 €,
+INF-969). Las cifras viven en `src/data/pricing.ts`, la cuenta del configurador en
+`src/lib/quote.ts`, y la API factura lo mismo con la tarifa `lanzamiento`
+(`alacarta-api/src/comun/licencias/modulos.ts`).
 
-## 1. Referencias de mercado (hechos recogidos en `investigacion/`)
+## 1. La tarifa (sin IVA, por local y mes)
 
-| Competidor         | Entrada                               | Observaciones                                              |
-| ------------------ | ------------------------------------- | ---------------------------------------------------------- |
-| Ágora              | 34 €/mes/establecimiento (Basic)      | Sin hardware ni servicios; Professional 90 €               |
-| Last.app           | 50 €/mes/local (anual) + 500 € instalación | KDS 35 €/mes aparte; QR/online 4 % + 0,20 €/venta     |
-| Qamarero           | 99-119 €/mes (Basic) hasta 208 € (Total) | Implantación 200-500 €                                  |
-| Haddock            | 149 € / 299 €/mes                      | Backoffice y control de costes                             |
-| Square             | 0 €/mes (+1,25 % + 0,05 € por pago); Plus 59 € | Modelo de comisiones por pago                      |
-| SumUp              | 0 €/mes + terminal 249 €; TPV Plus 49 €/mes | Comisiones 1,49 % / 0,75 %                          |
-| Otter (UE)         | 34 / 49 / 89 €/mes por local           | Agregador convertido en TPV                                |
-| Lightspeed         | 89 / 159 / 249 €/mes + 49 € por caja   | Comisiones y hardware no públicos                          |
-| Ofasty (referencia)| 28,89 €/mes (Beply + TPV)              | Módulos de 3,90 a 8,90 €; comisiones por uso en app        |
+| Plan | Precio | Qué lleva | Dispositivos |
+| --- | --- | --- | --- |
+| Esencial | 29 € | TPV, comandero, pantalla de cocina, carta QR de consulta, backoffice, informes y cierre | 4 por local, los que sean |
+| Completo | 59 € | Esencial + reservas, pedidos online y en mesa, clientes, almacén y escandallos | sin límite |
+| Total (en camino) | 99 € | Completo + Equipo y RRHH, app propia, llamadas con IA (200 min) y ERP (1 empresa) | sin límite |
+| Grupos | a medida, desde 3 locales | Completo + Equipo y RRHH en cada local, carta maestra, roles centrales, gestor de cuenta | sin límite |
 
-Conclusiones:
+| Módulo suelto sobre el Esencial | Precio |
+| --- | --- |
+| Reservas | 15 € |
+| Pedidos online y en mesa | 19 € |
+| Clientes y fidelización | 9 € |
+| Almacén y escandallos | 15 € |
 
-- Hay un **suelo percibido de 34-35 €/mes** y un **tramo medio de 50-120 €** donde se vende la
-  mayoría.
-- El coste real está **fragmentado en todos los casos**: instalación, KDS aparte, comisiones,
-  hardware. Nadie ofrece un precio completo y claro en el tramo de 60-100 €.
-- Las comisiones por reserva/pedido/QR son habituales y generan rechazo.
+Esencial con los cuatro: 87 €. El Completo sale a cuenta desde el segundo o tercer módulo.
 
-## 2. Principios de la propuesta
+| Complemento | Precio | Estado | Sin plan |
+| --- | --- | --- | --- |
+| Equipo y RRHH | 19 € por local hasta 20 personas; +1 € por persona más | disponible | sí |
+| Web y presencia en Google | 15 €/mes + 290 € de alta | disponible | sí |
+| App propia | 15 € (previsto) | en camino | no |
+| Llamadas con IA | 39 € con 200 minutos (previsto) | en camino | no |
+| ERP | 29 € por empresa (previsto) | en camino | sí, cuando esté |
 
-1. **Por local**, no por usuario: el hostelero entiende "cuánto me cuesta este local".
-2. **Tres planes públicos y uno a medida** (Esencial, Completo, Total; Grupos). El Total es el
-   ancla del ecosistema y sale más barato que el Completo con sus complementos por separado.
-3. **El plan base ya es útil**: TPV + carta QR + backoffice + informes. Nada de un "básico" que no
-   sirve para trabajar.
-4. **El plan Completo lleva todo lo de sala y canales**: evita la sensación de "módulos sorpresa"
-   que la investigación detecta en la competencia. Lo nuevo del ecosistema (app, IA, ERP, RRHH,
-   web) son **complementos con precio público** sobre cualquier plan.
-5. **Módulos sueltos sobre el Esencial**, para quien solo necesita una cosa más.
-6. **Dispositivos por unidad**, baratos, sin permanencia, activables por temporada.
-7. **0 % de comisiones**: cuota fija. Es el argumento comercial más claro frente a Last.app, TheFork,
-   Square o los agregadores.
-8. **Puesta en marcha remota incluida**; lo presencial se paga (es coste real y filtra).
-9. **Sin permanencia** mensual; **−15 % anual sobre la cuota del plan** (Ofasty 20 %, Last "un mes gratis" ≈ 8 %; 15 % es
-   un punto medio que no regala demasiado margen).
-10. **14 días de prueba sin tarjeta**: suficiente para configurar la carta y hacer un servicio.
+Servicios: puesta en marcha remota incluida; formación presencial desde 290 € más desplazamiento;
+migración a medida. Hardware y placas QR, en la propuesta hasta cerrar proveedor.
 
-## 3. Propuesta (precios sin IVA, por local y mes)
+Condiciones: 14 días de prueba sin tarjeta, sin permanencia, 0 % de comisión, usuarios sin límite,
+sin coste por dispositivo y **precio garantizado 24 meses** desde el alta. Los 20 locales
+fundadores lo mantienen mientras sigan con la suscripción.
 
-### Planes
+## 2. Por qué estas cifras
 
-| Plan     | Mensual | Anual (equiv./mes) | Para quién                                       |
-| -------- | ------- | ------------------ | ------------------------------------------------ |
-| Esencial | 49 €    | 42 €               | Cobrar bien, carta al día, ver los números        |
-| Completo | 99 €    | 84 €               | Servicio en mesa, cocina y canales propios        |
-| Total    | 159 €   | 135 €              | El restaurante entero, también la oficina         |
-| Grupos   | a medida (≥ 3 locales) | —       | Total en cada local + carta maestra, multiempresa, API, gestor de cuenta |
+- **29 € de entrada.** Por debajo de Ágora (34 € con 1 dispositivo) y Last.app (50 € más 500 € de
+  alta), y por encima de los TPV gratis que viven de la comisión. Con comandero y cocina dentro, que
+  es lo que casi todos cobran aparte, el plan sirve para trabajar desde el primer día.
+- **59 € para el Completo.** Lo equivalente cuesta 95-175 € en Last.app, 141-169 € en Qamarero y
+  79 € en Mesero. Es el que se recomienda.
+- **99 € para el Total**, frente a 161 € por separado. Se enseña y no se vende: tres de sus piezas
+  están en camino.
+- **Llamadas con IA sube de 29 a 39 €**: el mercado con 200 minutos está en 49-99 € y el minuto
+  tiene coste real. Antes de abrir la venta hay que revisar el margen con el proveedor de voz.
+- **Equipo y RRHH a 19 €** hasta 20 personas: Sesame cobra 4,75 € por persona con un mínimo de 15.
+- **Sin pago anual.** La API factura mes a mes; se quita de la web en lugar de prometer algo que no
+  se puede cobrar.
+- **Sin precio por dispositivo.** La API tampoco lo cobra, y contar aparatos genera rechazo. El
+  límite de 4 del Esencial es lo que separa un bar de un restaurante con varias zonas.
 
-**Esencial incluye**: TPV (1 terminal), carta QR con pedido desde la mesa, backoffice (carta,
-precios, usuarios), informes y cierre diario, 3 usuarios, facturación preparada para VeriFactu,
-soporte por correo y chat.
+**Sin comprobar**: el coste real por local (servidores, soporte, pasarela). No hay clientes todavía;
+se revisa con los primeros locales fundadores. Si hay que subir, se crea otra tarifa: las altas
+hechas conservan la suya 24 meses.
 
-**Completo incluye** lo anterior más: comandero (3 dispositivos), pantalla de cocina (1),
-reservas, pedidos online, clientes y fidelización, inventario y escandallos, usuarios ilimitados,
-soporte prioritario.
+## 3. Mercado (precios públicos consultados el 29-12-2026, sin IVA)
 
-**Total incluye** lo del Completo más: app propia, llamadas con IA (200 min/mes por local),
-Equipo y RRHH (hasta 20 personas por local) y ERP para 1 empresa. Por separado:
-99 + 19 + 29 + 24 + 29 = **200 €**; el Total cuesta 159 €.
+| Quién | Precio | Fuente |
+| --- | --- | --- |
+| Qamarero | Basic 99 anual/119 mensual; Growth, Delivery y Control 141/169; Dúo 166/199; Total 208 anual | <https://qamarero.com/precio/> |
+| Last.app | 50/95/175 € + 500 € de alta; cocina 35; tienda hasta 40 y QR hasta 25, más 4 % + 0,20 € por venta | <https://last.app/precios> |
+| Ágora | 34 (1 dispositivo), 62 (4), 90 (8); Bookings 64/82 | <https://www.agorapos.com/pricing/> |
+| Camarero10 | 39,90/49,90/89,90 + 275-600 € de alta; cocina 24; reservas 59,90 | <https://www.camarero10.com/> |
+| Mesero | 19/39/79/149, sin alta | <https://mesero-tpv.es/comparativa-tpv> |
+| Square | 0/59 + comisión; cocina 15 por dispositivo; stock 89 | <https://squareup.com/es/es/point-of-sale/restaurants/pricing> |
+| haddock | 149/198/248/299 | <https://www.haddock.app/precios> |
+| tSpoonLab | 110/250 | <https://www.tspoonlab.com/precios/> |
+| Sesame | 4,75 por empleado, mínimo 15 | <https://www.sesamehr.es/precios/> |
+| Turnozo | 1,99 por persona | <https://turnozo.com/es/blog/cuanto-cuesta-software-control-horario> |
+| fonio (voz) | 119 mensual/99 anual con 1.000 min | <https://www.fonio.ai/es/precios/> |
+| Flipdish | 49-79 anual, 69-99 mensual | <https://www.flipdish.com/es/precios> |
+| Recafy (carta QR) | 0/12,99/25,98; pedir desde la mesa, en el de 25,98 | <https://www.recafy.com/precios/> |
+| Eat App (reservas) | 0/99/199/389 $ | <https://restaurant.eatapp.co/pricing> |
 
-**Grupos**: todo lo del Total en cada local + carta maestra con variantes, multiempresa, roles
-centralizados, informes comparativos, API e integraciones, gestor de cuenta y acuerdo de servicio.
-Se presupuesta por local con descuento por volumen (orientación interna: −15 % a −30 % según
-número de locales).
-
-### Complementos (sobre cualquier plan, o sin plan los marcados)
-
-| Complemento               | Precio                         | Uso extra                 | En el Total | Sin plan |
-| ------------------------- | ------------------------------ | ------------------------- | ----------- | -------- |
-| App propia                | 19 €/mes por local             | —                         | Sí          | No       |
-| Llamadas con IA           | 29 €/mes por local, 200 min    | Sin facturar en el piloto | Sí          | No       |
-| Equipo y RRHH             | 24 €/mes por local, 20 personas | +1 €/mes por persona más | Sí          | Sí       |
-| ERP                       | 29 €/mes por empresa           | —                         | 1 empresa   | Sí       |
-| Web y presencia en Google | 24 €/mes + 390 € de alta       | —                         | No          | Sí       |
-
-Referencias de mercado (ver `auditoria/09` y `investigacion/`): agentes de voz 49-199 €/mes según
-minutos, Zenchef 99 €/mes; fichaje gratis hasta 5 personas y 3,50 € por persona más (Square);
-control de costes y finanzas 149-299 €/mes (Haddock); web desde 250 € de pago único (Qamarero).
-El coste del minuto de IA **depende del proveedor de voz**, todavía sin decidir.
-
-**Oferta del piloto (18-12-2026, INF-969)**: Esencial 49 €, Completo 99 € y Total 159 € por local
-al mes. 200 minutos de voz incluidos donde se incluya (Total o complemento de Llamadas con IA).
-Durante el piloto no se factura el exceso de minutos; se revisa el margen antes de fijar su precio.
-Twilio (voz y SMS) queda solo en pruebas internas, fuera de la oferta que se hace a los restaurantes.
-
-### Módulos sueltos sobre Esencial
-
-| Módulo                   | €/mes | Nota                        |
-| ------------------------ | ----- | --------------------------- |
-| Comandero                | 19    | Incluye 2 dispositivos      |
-| Pantalla de cocina       | 19    | Incluye 1 pantalla          |
-| Reservas                 | 19    | Sin comisión por comensal   |
-| Pedidos online           | 29    | Sin comisión por pedido     |
-| Clientes y fidelización  | 19    |                             |
-
-Esencial + todos los módulos = 154 €: el Completo (99 €) sale claramente a cuenta a partir del
-tercer módulo, que es la lógica buscada.
-
-### Dispositivos adicionales
-
-| Dispositivo                    | €/mes |
-| ------------------------------ | ----- |
-| Terminal TPV adicional         | 12    |
-| Comandero adicional            | 8     |
-| Pantalla de cocina adicional   | 12    |
-
-### Servicios
-
-| Servicio                 | Precio          |
-| ------------------------ | --------------- |
-| Puesta en marcha remota  | Incluida        |
-| Formación presencial     | desde 290 € + desplazamiento |
-| Migración de datos       | A medida        |
-
-### Equipamiento
-
-Hardware (kits Barra, Sala, Cocina, Completo) y placas QR: **"En tu propuesta"** hasta cerrar
-proveedor; siempre con la opción de usar el equipo propio. Imprimir los QR uno mismo es gratis.
-
-### Locales fundadores
-
-20 plazas reales, sin cuenta atrás ni "quedan X": precio bloqueado mientras siga la suscripción,
-puesta en marcha presencial incluida (0 € en el configurador) y línea directa con producto. No es
-un descuento.
+No publican precio o no se pudo leer: TheFork, Gstock, CoverManager, Revo, SumUp, Zenchef. Más
+detalle y consultas anteriores en `investigacion/`.
 
 ## 4. Ejemplos de cuenta
 
-| Caso                                              | Cálculo                                    | Total/mes |
-| ------------------------------------------------- | ------------------------------------------ | --------- |
-| Bar con 1 TPV y carta QR                          | Esencial                                   | 49 €      |
-| Cafetería con TPV, QR y puntos                    | Esencial + Clientes                         | 68 €      |
-| Restaurante con 2 TPV, 4 comanderos, cocina, reservas | Completo + 1 TPV + 1 comandero          | 119 €     |
-| Pizzería con pedidos online y cocina               | Esencial + Pedidos + Cocina                 | 97 € (→ Completo 99 €) |
-| Restaurante con todo el ecosistema                 | Total (Completo + app + IA + RRHH + ERP)   | 159 € (por separado, 200 €) |
-| Solo fichaje para 12 personas, con su TPV de siempre | Equipo y RRHH sin plan                    | 24 €      |
-| Grupo de 4 restaurantes                           | Grupos: 4 × Total con −20 %                 | ≈ 509 €   |
+| Caso | Cálculo | Total/mes |
+| --- | --- | --- |
+| Bar con 1 TPV, 2 comanderos y cocina | Esencial | 29 € |
+| Cafetería con puntos | Esencial + Clientes | 38 € |
+| Take away con tienda propia | Esencial + Pedidos online | 48 € |
+| Restaurante con 5 o más dispositivos | Completo | 59 € |
+| Restaurante con reservas, almacén y 15 personas | Completo + Equipo y RRHH | 78 € |
+| Solo fichaje para 12 personas, con su TPV | Equipo y RRHH sin plan | 19 € |
 
-Estos casos están comprobados en `scripts/check-quote.mjs` (`npm run check:quote`).
+La lógica se comprueba en `scripts/check-quote.mjs` (`npm run check:quote`).
 
-Frente a Last.app (50 € + KDS 35 € + 500 € instalación + 4 % en QR/online) o Qamarero (99-208 €), el
-restaurante del ejemplo paga menos y sin comisiones. Frente a Ágora Basic (34 €), el Esencial
-cuesta 15 € más pero incluye carta QR, backoffice completo e informes.
+## 5. Cómo se cambia un precio
 
-## 5. Qué se enseña públicamente y qué no
+1. Tarifa nueva en la API (las usadas no se editan) y `TARIFA_VIGENTE`.
+2. `src/data/pricing.ts` en la web y, si cambia la lógica, `src/lib/quote.ts`.
+3. Cuando una pieza deja de estar en camino: `status` en `solutions.ts`, `available` en
+   `pricing.ts` y `EN_CAMINO` en la API. `check:quote` falla si web y catálogo no coinciden.
 
-**Público (en `/precios`)**: los tres planes con precio, el plan Grupos "a medida", el
-configurador "Monta tu alaCarta" (`#monta`), la comparativa con herramientas sueltas (rangos
-públicos con fuente y fecha), la calculadora de comisiones, la tabla módulo a módulo, los
-complementos, dispositivos, kits y placas ("en tu propuesta"), servicios con "incluida / desde / a
-medida", las promesas de cero comisiones, locales fundadores y la nota "tarifa orientativa de
-lanzamiento".
-
-**Solo en propuesta (tras la demo)**: descuentos por volumen de Grupos, precio de migración,
-condiciones de formación, acuerdos de servicio, condiciones para distribuidores.
-
-**Interno (no publicar)**: márgenes objetivo, coste de infraestructura por local, descuentos
-comerciales máximos, política de impagos.
-
-## 6. Decisiones pendientes (ver TODO)
-
-- Confirmar las cifras con un cálculo de costes por local cuando exista el producto.
-- Decidir si el plan Esencial lleva 1 o 2 usuarios "de dispositivo" además de los 3 de backoffice.
-- Decidir si se ofrece hardware certificado con margen (nunca obligatorio).
-- Decidir el descuento anual definitivo (15 % propuesto) y si se aplica también a complementos.
-- Confirmar las cifras de los complementos y del Total con el coste real (proveedor de voz para la
-  IA, marca blanca de ERP y RRHH).
-- Precio de kits de hardware y placas QR.
-- Fijar el precio de Grupos por tramos (3-5, 6-15, 16+ locales).
+**Solo en propuesta**: descuento por volumen de Grupos, migración, hardware y acuerdos de servicio.

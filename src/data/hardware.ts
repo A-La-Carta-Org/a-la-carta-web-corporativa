@@ -5,10 +5,10 @@
  * ESTADO: fase 3 (17-11-2026). Proveedor, precios y fórmula (compra o renting) están por decidir.
  * Por eso ningún precio de hardware se escribe aquí: kits, dispositivos y placas van «en tu
  * propuesta» hasta que Jordi publique cifras. Tampoco se nombran marcas ni modelos concretos.
- * Lo único con cifra son las licencias de terminal adicional, que salen de pricing.ts.
+ * Los dispositivos no se cobran: solo cuentan para el límite del Esencial (pricing.ts).
  */
 import type { IconName } from '@/components/ui/icons';
-import { devices as deviceLicenses, fmtPrice } from './pricing';
+import { ESENCIAL_DEVICES } from './pricing';
 
 export type HardwareSlug =
   | 'terminal'
@@ -267,8 +267,6 @@ export interface CheckResult {
   summary: string;
 }
 
-const extraTerminal = deviceLicenses.find((d) => d.id === 'tpv');
-
 /**
  * Resultado del comprobador. Reglas sencillas y prudentes: lo que no se puede asegurar sin ver
  * el modelo queda «lo revisamos», nunca «te sirve».
@@ -339,9 +337,7 @@ export const evaluateEquipment = (a: CheckerAnswers): CheckResult => {
 
   // Puntos de cobro
   const cajas = a.cajas === '3' ? 3 : a.cajas === '2' ? 2 : 1;
-  const extraText = extraTerminal
-    ? ` Cada terminal adicional, +${fmtPrice(extraTerminal.monthly)}/mes.`
-    : '';
+  const extraText = ` No se paga por terminal: el Esencial admite ${ESENCIAL_DEVICES} dispositivos y el Completo, los que quieras.`;
   lines.push({
     name:
       cajas === 1

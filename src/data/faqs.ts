@@ -3,12 +3,13 @@ import { hardwareFaqs } from './hardware';
 import { onboardingFaqs } from './onboarding';
 import {
   TRIAL_DAYS,
-  ANNUAL_DISCOUNT,
+  ESENCIAL_DEVICES,
   MIN_LOCATIONS_GROUP,
   IA_MINUTES_INCLUDED,
   RRHH_PEOPLE_INCLUDED,
   RRHH_EXTRA_PERSON,
   FOUNDER_SPOTS,
+  PRICE_LOCK_MONTHS,
   fmtPrice,
   getAddon,
   getPlan,
@@ -130,7 +131,7 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: '¿Hay permanencia?',
-        a: 'No. La suscripción mensual se cancela cuando quieras. Si eliges pago anual, se aplica el descuento y el compromiso es de ese año.',
+        a: 'No. Pagas mes a mes y cancelas cuando quieras.',
       },
       {
         q: '¿Cobráis comisión por pedidos, reservas o pagos por QR?',
@@ -145,24 +146,28 @@ export const faqGroups: FaqGroup[] = [
         a: 'La configuración remota de carta, mesas, impresoras y usuarios, y la importación de tu carta actual, están incluidas. La formación presencial en el local se contrata aparte.',
       },
       {
-        q: '¿Cuánto ahorro con el pago anual?',
-        a: `Un ${ANNUAL_DISCOUNT} % sobre la cuota del plan. Los módulos sueltos, los complementos y los dispositivos adicionales se facturan igual.`,
+        q: '¿Me subiréis el precio?',
+        a: `No en los primeros ${PRICE_LOCK_MONTHS} meses: la cuota con la que te das de alta se mantiene aunque la tarifa suba. En los locales fundadores se mantiene mientras sigan con la suscripción.`,
+      },
+      {
+        q: '¿Cuántos dispositivos puedo conectar?',
+        a: `En el Esencial, hasta ${ESENCIAL_DEVICES} por local, repartidos como quieras entre TPV, comanderos y pantallas de cocina. En el Completo, todos los que necesites. No cobramos por dispositivo ni por usuario.`,
+      },
+      {
+        q: '¿Qué diferencia hay entre el Esencial y el Completo?',
+        a: `El Esencial lleva la sala, la barra y la cocina: TPV, comandero, pantalla de cocina, carta QR de consulta, backoffice e informes. El Completo suma reservas, pedidos online, pedir y pagar desde la mesa, clientes y fidelización, y almacén con escandallos, sin límite de dispositivos. Si solo necesitas una de esas piezas, puedes añadirla suelta al Esencial.`,
       },
       {
         q: '¿Qué lleva el plan Total?',
-        a: `Todo lo del plan Completo más la app propia, las llamadas con IA (${IA_MINUTES_INCLUDED} minutos al mes), Equipo y RRHH hasta ${RRHH_PEOPLE_INCLUDED} personas y el ERP para una empresa. Por separado saldría a ${fmtPrice(totalAsSeparate)} al mes; el Total cuesta ${fmtPrice(getPlan('total').monthly as number)}.`,
-      },
-      {
-        q: '¿Qué pasa si me paso de minutos con la IA?',
-        a: `Durante el piloto, los minutos que pasen de ${IA_MINUTES_INCLUDED} al mes no se facturan; se anotan y el precio del exceso se fijará después de revisar el margen. Nunca se cobra por reserva ni por pedido.`,
+        a: `Todo lo del plan Completo más Equipo y RRHH hasta ${RRHH_PEOPLE_INCLUDED} personas, la app propia, las llamadas con IA (${IA_MINUTES_INCLUDED} minutos al mes) y el ERP para una empresa. Costará ${fmtPrice(getPlan('total').monthly as number)} al mes, frente a ${fmtPrice(totalAsSeparate)} por separado. Todavía no se puede contratar: la app, las llamadas y el ERP están en camino. Mientras tanto, puedes tener el Completo con Equipo y RRHH.`,
       },
       {
         q: '¿El ERP va por local o por empresa?',
-        a: `Por empresa: ${fmtPrice(getAddon('erp')!.monthly)} al mes por cada sociedad, tengas los locales que tengas. El plan Total incluye una.`,
+        a: `Por empresa: ${fmtPrice(getAddon('erp')!.monthly)} al mes por cada sociedad, tengas los locales que tengas. Es el precio previsto: el ERP está en camino y todavía no se contrata.`,
       },
       {
         q: '¿Puedo contratar solo Equipo y RRHH?',
-        a: `Sí. Equipo y RRHH, el ERP y la web se pueden contratar sin plan de TPV. Equipo y RRHH cuesta ${fmtPrice(getAddon('rrhh')!.monthly)} al mes por local hasta ${RRHH_PEOPLE_INCLUDED} personas, y ${fmtPrice(RRHH_EXTRA_PERSON)} al mes por cada persona más.`,
+        a: `Sí. Equipo y RRHH y la web se pueden contratar sin plan de TPV. Equipo y RRHH cuesta ${fmtPrice(getAddon('rrhh')!.monthly)} al mes por local hasta ${RRHH_PEOPLE_INCLUDED} personas, y ${fmtPrice(RRHH_EXTRA_PERSON)} al mes por cada persona más.`,
       },
       {
         q: '¿El hardware es en propiedad?',
@@ -170,11 +175,11 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: '¿Los precios llevan IVA?',
-        a: 'No. Todos los precios de la web se muestran sin IVA, que se suma en la factura. Son orientativos de lanzamiento: el precio cerrado va por escrito en tu propuesta.',
+        a: 'No. Todos los precios de la web se muestran sin IVA, que se suma en la factura. Lo que ves es lo que pagas: en la propuesta solo se añade lo que va a medida, como el hardware.',
       },
       {
         q: '¿Cómo funciona el plan para grupos?',
-        a: `A partir de ${MIN_LOCATIONS_GROUP} locales preparamos una propuesta a medida: incluye todo lo del plan Total en cada local, la carta maestra, los roles centrales, la API y un gestor de cuenta.`,
+        a: `A partir de ${MIN_LOCATIONS_GROUP} locales preparamos una propuesta a medida: incluye todo lo del plan Completo en cada local, Equipo y RRHH, la carta maestra, los roles centrales y un gestor de cuenta.`,
       },
       {
         q: '¿Qué es un local fundador?',
@@ -193,7 +198,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: '¿Tengo que contratarlo todo?',
-        a: 'No. Empiezas por lo que necesitas hoy, por ejemplo el TPV y la carta QR, y añades el resto cuando el local lo pida. Como todo comparte la misma carta y los mismos datos, lo que sumas después llega ya conectado. Equipo y RRHH, el ERP y la web se pueden contratar incluso sin el TPV.',
+        a: 'No. Empiezas por lo que necesitas hoy, por ejemplo el TPV y la carta QR, y añades el resto cuando el local lo pida. Como todo comparte la misma carta y los mismos datos, lo que sumas después llega ya conectado. Equipo y RRHH y la web se pueden contratar incluso sin el TPV.',
       },
       {
         q: '¿Sirve para mi tipo de local?',

@@ -64,7 +64,7 @@ export const softwareJsonLd = (opts: {
           '@type': 'Offer',
           price: opts.price,
           priceCurrency: 'EUR',
-          description: opts.priceNote ?? 'Precio orientativo por local y mes, sin IVA',
+          description: opts.priceNote ?? 'Precio por local y mes, sin IVA',
         },
       }
     : {}),

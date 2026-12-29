@@ -74,7 +74,7 @@ check('Módulos de soluciones y de equipamiento', () => {
 });
 
 check('Configurador: resumen con describeConfig y productos marcados', () => {
-  const cfg = { modules: ['comandero', 'reservas'], locales: 2, billing: 'anual', hardware: true };
+  const cfg = { modules: ['reservas', 'almacen'], locales: 2, hardware: true };
   const raw = encodeConfig(cfg);
   const c = parse(`config=${raw}&plan=completo&origen=configurador`);
   assert.equal(c.config.tipo, 'configurador');

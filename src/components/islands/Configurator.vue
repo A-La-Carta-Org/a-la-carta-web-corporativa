@@ -15,19 +15,17 @@
  */
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import {
-  ESTIMATE_NOTE,
+  ESENCIAL_DEVICES,
   IA_MINUTES_INCLUDED,
   NO_PRICE_LABEL,
   ONSITE_TRAINING_FROM,
   RRHH_PEOPLE_INCLUDED,
   FOUNDER_SPOTS,
+  PRICE_NOTE,
   addonModules,
-  billingOptions,
   fmtPrice,
   getAddon,
-  getDevicePrice,
   getPlan,
-  type Billing,
 } from '@/data/pricing';
 import {
   QUOTE_LIMITS,
@@ -85,7 +83,6 @@ interface Course {
 const loose = (m: string) => addonModules.find((a) => a.module === m)!;
 const add = (m: string) => getAddon(m)!;
 const completo = getPlan('completo');
-const total = getPlan('total');
 const esencial = getPlan('esencial');
 
 const courses: Course[] = [
@@ -97,7 +94,7 @@ const courses: Course[] = [
       {
         id: 'tpv',
         name: 'TPV',
-        desc: `Cobro, mesas y cierre de caja. Incluye 1 terminal; cada uno más, ${fmtPrice(getDevicePrice('tpv'))}/mes.`,
+        desc: `Cobro, mesas y cierre de caja. El ${esencial.name} admite ${ESENCIAL_DEVICES} dispositivos por local entre TPV, comanderos y pantallas; el ${completo.name}, todos los que quieras.`,
         price: 'incluido',
         included: true,
         qty: { key: 'terminales', label: 'Terminales por local' },
@@ -105,28 +102,26 @@ const courses: Course[] = [
       {
         id: 'carta-qr',
         name: 'Carta digital QR',
-        desc: 'La carta del TPV en el móvil del cliente, con pedido desde la mesa.',
+        desc: 'La carta del TPV en el móvil del cliente, siempre al día. Para pedir y pagar desde ella, marca Pedidos online.',
         price: 'incluida',
         included: true,
       },
       {
         id: 'comandero',
         name: 'Comandero',
-        module: 'comandero',
         slug: 'comandero',
-        desc: `Los camareros piden desde el móvil. Suelto lleva ${loose('comandero').devices}; en ${completo.name} y ${total.name}, ${completo.devices.comandero}.`,
-        price: fmtPrice(loose('comandero').monthly),
-        unit: '/local',
+        desc: 'Los camareros piden desde el móvil, el suyo o el del local.',
+        price: 'incluido',
+        included: true,
         qty: { key: 'comanderos', label: 'Comanderos por local' },
       },
       {
         id: 'cocina',
         name: 'Pantalla de cocina',
-        module: 'cocina',
         slug: 'cocina',
         desc: 'Las comandas llegan solas a la cocina, con tiempos y avisos.',
-        price: fmtPrice(loose('cocina').monthly),
-        unit: '/local',
+        price: 'incluida',
+        included: true,
         qty: { key: 'pantallas', label: 'Pantallas por local' },
       },
     ],
@@ -147,10 +142,10 @@ const courses: Course[] = [
       },
       {
         id: 'pedidos-online',
-        name: 'Pedidos online',
+        name: 'Pedidos online y en mesa',
         module: 'pedidos-online',
         slug: 'pedidos-online',
-        desc: 'Take away y reparto propio, sin comisión por pedido.',
+        desc: 'Recogida, reparto propio y pedir y pagar desde la carta QR. Sin comisión por pedido.',
         price: fmtPrice(loose('pedidos-online').monthly),
         unit: '/local',
       },
@@ -177,10 +172,9 @@ const courses: Course[] = [
         name: 'Llamadas con IA',
         module: 'llamadas-ia',
         slug: 'llamadas-ia',
-        desc: `Coge el teléfono y apunta reservas y pedidos para recoger. ${IA_MINUTES_INCLUDED} minutos al mes; durante el piloto, los minutos de más no se facturan.`,
+        desc: `Coge el teléfono y apunta reservas y pedidos para recoger. ${IA_MINUTES_INCLUDED} minutos al mes.`,
         price: fmtPrice(add('llamadas-ia').monthly),
         unit: '/local',
-        qty: { key: 'minutos', label: 'Minutos al mes por local', help: 'Una estimación' },
       },
       {
         id: 'web',
@@ -201,19 +195,26 @@ const courses: Course[] = [
       {
         id: 'backoffice',
         name: 'Backoffice e informes',
-        desc: 'Carta, precios, escandallos, ventas en tiempo real y cierre diario.',
+        desc: 'Carta, precios, usuarios, ventas en tiempo real y cierre diario.',
         price: 'incluido',
         included: true,
+      },
+      {
+        id: 'almacen',
+        name: 'Almacén y escandallos',
+        module: 'almacen',
+        desc: 'Stock, recetas con su coste, mermas y compras a proveedor.',
+        price: fmtPrice(loose('almacen').monthly),
+        unit: '/local',
       },
       {
         id: 'erp',
         name: 'ERP',
         module: 'erp',
         slug: 'erp',
-        desc: `Compras, stock, facturas, tesorería y contabilidad. Por empresa; el ${total.name} incluye una.`,
+        desc: 'Facturas, tesorería y contabilidad. Por empresa, no por local.',
         price: fmtPrice(add('erp').monthly),
         unit: '/empresa',
-        qty: { key: 'empresas', label: 'Empresas o sociedades' },
       },
       {
         id: 'rrhh',
@@ -366,10 +367,6 @@ function setNum(key: NumKey, ev: Event) {
   const lim = QUOTE_LIMITS[key];
   config[key] = Math.min(lim.max, Math.max(lim.min, Math.round(v)));
 }
-function setBilling(b: Billing) {
-  touch();
-  config.billing = b;
-}
 function setFlag(key: 'fundador' | 'sinTpv', ev: Event) {
   touch();
   config[key] = (ev.target as HTMLInputElement).checked;
@@ -388,7 +385,7 @@ const soonNote = computed(() => {
     .filter((d) => isSoon(d) && isOn(d) && !isDisabled(d))
     .map((d) => d.name);
   if (!names.length) return '';
-  return `${listNames(names).replace(/^./, (c) => c.toUpperCase())}: ${names.length > 1 ? 'están' : 'está'} en camino; en la propuesta te decimos cuándo.`;
+  return `${listNames(names).replace(/^./, (c) => c.toUpperCase())}: ${names.length > 1 ? 'están' : 'está'} en camino. Hoy no se ${names.length > 1 ? 'cobran' : 'cobra'} ni ${names.length > 1 ? 'suman' : 'suma'} en esta cuenta; te avisamos cuando se ${names.length > 1 ? 'puedan' : 'pueda'} contratar.`;
 });
 
 /* ── Ticket ────────────────────────────────────────────────────────── */
@@ -401,7 +398,6 @@ const money = (n: number) => {
 /* Movimiento: los totales corren hasta la cifra nueva (con «reducir movimiento», saltan) */
 const tMonthly = useTweened(() => q.value.monthly);
 const tYearly = useTweened(() => q.value.yearly);
-const tSaving = useTweened(() => q.value.annualSaving);
 const tOnce = useTweened(() => q.value.onceTotal);
 /** Mientras corre, a céntimos (el ticket los enseña siempre) */
 const moneyT = (n: number) => money(Math.round(n * 100) / 100);
@@ -423,7 +419,7 @@ function pinLeaving(el: Element) {
 const metaLine = computed(() =>
   [
     `${config.locales} ${config.locales === 1 ? 'local' : 'locales'}`,
-    config.billing === 'anual' ? 'pago anual' : 'pago mensual',
+    'sin permanencia',
     config.fundador ? 'fundador' : '',
   ]
     .filter(Boolean)
@@ -432,7 +428,7 @@ const metaLine = computed(() =>
 
 const liveText = computed(
   () =>
-    `Total orientativo: ${fmtPrice(q.value.monthly)} al mes${
+    `Total: ${fmtPrice(q.value.monthly)} al mes${
       q.value.plan !== 'ninguno' ? `, plan ${q.value.planName}` : ''
     }.`
 );
@@ -507,22 +503,6 @@ async function copyLink() {
             </button>
           </div>
         </div>
-        <div class="mt__global">
-          <span id="mt-b-label" class="mt__global-label">Pago</span>
-          <div class="mt__toggle" role="radiogroup" aria-labelledby="mt-b-label">
-            <button
-              v-for="opt in billingOptions"
-              :key="opt.id"
-              type="button"
-              role="radio"
-              :aria-checked="config.billing === opt.id"
-              :class="{ 'is-on': config.billing === opt.id }"
-              @click="setBilling(opt.id)"
-            >
-              {{ opt.label }}<span v-if="opt.note" class="mt__toggle-note">{{ opt.note }}</span>
-            </button>
-          </div>
-        </div>
         <label class="mt__check">
           <input type="checkbox" :checked="config.fundador" @change="setFlag('fundador', $event)" />
           <span class="mt__box" aria-hidden="true"></span>
@@ -548,7 +528,7 @@ async function copyLink() {
           <span class="mt__box" aria-hidden="true"></span>
           <span>
             Ya tengo TPV: solo quiero gestión o web
-            <small>ERP, Equipo y RRHH y la web se pueden contratar sin plan.</small>
+            <small>Equipo y RRHH y la web se pueden contratar sin plan.</small>
           </span>
         </label>
 
@@ -635,9 +615,9 @@ async function copyLink() {
       </section>
 
       <p v-if="!ready" class="mt__fallback">
-        Precios orientativos por local y mes, sin IVA. Sobre el {{ esencial.name }} se suman los
-        módulos sueltos; el {{ completo.name }} y el {{ total.name }} los llevan dentro. Para hacer
-        tu cuenta, cuéntanos tu local en la demo.
+        Precios por local y mes, sin IVA. Sobre el {{ esencial.name }} se suman los módulos sueltos;
+        el {{ completo.name }} los lleva dentro. Para hacer tu cuenta, cuéntanos tu local en la
+        demo.
         <a :href="ctaHref({ to: 'demo', origen: props.origen })" class="link-arrow"
           >Pedir mi propuesta</a
         >
@@ -649,7 +629,7 @@ async function copyLink() {
       <div class="tk">
         <div class="tk__head">
           <p id="mt-ticket-title" class="tk__brand">alaCarta</p>
-          <p class="tk__meta">Propuesta orientativa</p>
+          <p class="tk__meta">Tu cuenta</p>
           <p class="tk__meta">{{ metaLine }}</p>
         </div>
 
@@ -681,14 +661,6 @@ async function copyLink() {
         <p class="tk__row is-muted">
           <span>12 meses</span><span>{{ moneyT(tYearly) }}</span>
         </p>
-        <Transition name="t-fade">
-          <p v-if="q.annualSaving > 0" class="tk__row is-muted">
-            <span>{{
-              config.billing === 'anual' ? 'Ahorras pagando el año' : 'Pagando el año ahorrarías'
-            }}</span>
-            <span>{{ moneyT(tSaving) }}</span>
-          </p>
-        </Transition>
 
         <template v-if="q.once.length">
           <div class="tk__rule tk__in" aria-hidden="true"></div>
@@ -739,7 +711,7 @@ async function copyLink() {
           <p v-if="soonNote" key="en-camino" class="tk__note">* {{ soonNote }}</p>
         </TransitionGroup>
 
-        <p class="tk__foot">{{ ESTIMATE_NOTE }} La cifra cerrada va en tu propuesta.</p>
+        <p class="tk__foot">{{ PRICE_NOTE }}</p>
       </div>
 
       <p class="sr-only" aria-live="polite">{{ liveText }}</p>
@@ -805,35 +777,6 @@ async function copyLink() {
   letter-spacing: var(--tracking-wide);
   text-transform: uppercase;
   color: var(--color-text-muted);
-}
-.mt__toggle {
-  display: inline-flex;
-  gap: 2px;
-  padding: 3px;
-  border-radius: var(--radius-md);
-  background: var(--color-bg-muted);
-}
-.mt__toggle button {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
-  padding: 0.4rem 0.8rem;
-  border-radius: calc(var(--radius-md) - 3px);
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium);
-  color: var(--color-text-muted);
-  transition:
-    background-color var(--dur) var(--ease),
-    color var(--dur) var(--ease),
-    box-shadow var(--dur) var(--ease);
-}
-.mt__toggle button.is-on {
-  background: var(--white);
-  color: var(--color-text-strong);
-  box-shadow: var(--shadow-sm);
-}
-.mt__toggle-note {
-  font-size: var(--text-xs);
 }
 .mt__jump {
   display: none;

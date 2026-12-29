@@ -1,10 +1,12 @@
 /**
  * Lógica del configurador «Monta tu alaCarta» (docs/auditoria/09 y 10 · D5). Módulo PURO: sin
  * DOM, sin Vue, sin fechas. Entra una configuración y sale el ticket: líneas, subtotal mensual,
- * total anual, ahorro por pagar el año, pagos únicos, lo que va «en tu propuesta» y avisos.
+ * total de 12 meses, pagos únicos, lo que va «en tu propuesta» y avisos.
  *
- * - Elige solo el plan más barato que cubre lo marcado (Esencial con sueltos, Completo o Total)
- *   y dice cuánto ahorra frente a la alternativa inmediata.
+ * - Elige solo el plan más barato que cubre lo marcado (Esencial con sueltos o Completo)
+ *   y dice cuánto ahorra. Con más dispositivos de los que admite el Esencial, va al Completo.
+ * - Lo que está en camino se apunta en el ticket con su precio previsto, sin sumarlo, y el plan
+ *   Total no se propone hasta que se pueda contratar (`available` en pricing.ts).
  * - Las cifras salen de src/data/pricing.ts; aquí no se escribe ningún precio.
  * - `encodeConfig` / `decodeConfig` dan el parámetro compacto `config=` de la URL, que viaja al
  *   formulario de demo con `ctaHref({ to: 'demo', config, origen: 'configurador' })`.
@@ -12,7 +14,7 @@
  * Comprobación: `npm run check:quote` (scripts/check-quote.mjs) recalcula casos conocidos.
  */
 import {
-  ANNUAL_DISCOUNT,
+  ESENCIAL_DEVICES,
   IA_MINUTES_INCLUDED,
   MIN_LOCATIONS_GROUP,
   NO_PRICE_LABEL,
@@ -21,25 +23,21 @@ import {
   RRHH_PEOPLE_INCLUDED,
   addonModules,
   addons,
-  annualMonthly,
   fmtPrice,
   getAddon,
-  getDevicePrice,
   getPlan,
   round2,
-  type Billing,
   type PlanId,
 } from '@/data/pricing';
 
 /* ── Entradas ──────────────────────────────────────────────────────── */
 
-/** Lo que se puede marcar además de lo que va en todos los planes (TPV, carta QR, backoffice) */
+/** Lo que se puede marcar además de lo que va en todos los planes (TPV, comandero, cocina…) */
 export type QuoteModule =
-  | 'comandero'
-  | 'cocina'
   | 'reservas'
   | 'pedidos-online'
   | 'clientes'
+  | 'almacen'
   | 'app-propia'
   | 'llamadas-ia'
   | 'web-para-restaurantes'
@@ -52,9 +50,9 @@ export interface QuoteConfig {
   locales: number;
   /** Terminales TPV por local */
   terminales: number;
-  /** Comanderos por local (si hay comandero) */
+  /** Comanderos por local */
   comanderos: number;
-  /** Pantallas de cocina por local (si hay cocina) */
+  /** Pantallas de cocina por local */
   pantallas: number;
   /** Minutos de llamada con IA al mes por local (estimación) */
   minutos: number;
@@ -62,7 +60,6 @@ export interface QuoteConfig {
   personas: number;
   /** Empresas o sociedades (ERP) */
   empresas: number;
-  billing: Billing;
   /** Quiere hardware (kits): precio en la propuesta */
   hardware: boolean;
   /** Quiere placas QR para las mesas: precio en la propuesta */
@@ -80,8 +77,8 @@ export interface QuoteConfig {
 export const QUOTE_LIMITS = {
   locales: { min: 1, max: 20 },
   terminales: { min: 1, max: 10 },
-  comanderos: { min: 1, max: 20 },
-  pantallas: { min: 1, max: 6 },
+  comanderos: { min: 0, max: 20 },
+  pantallas: { min: 0, max: 6 },
   minutos: { min: 0, max: 3000, step: 50 },
   personas: { min: 1, max: 200 },
   empresas: { min: 1, max: 10 },
@@ -97,7 +94,6 @@ export const defaultConfig = (): QuoteConfig => ({
   minutos: IA_MINUTES_INCLUDED,
   personas: 12,
   empresas: 1,
-  billing: 'mensual',
   hardware: false,
   placas: false,
   presencial: false,
@@ -118,7 +114,7 @@ export interface QuoteLine {
   label: string;
   /** Matiz: «2 × 12 €», «incluye 3 comanderos» */
   detail?: string;
-  /** Importe al mes (equivalente al mes si se paga el año). `null` = sin cifra */
+  /** Importe al mes `null` = sin cifra */
   amount: number | null;
   /** Texto en lugar del importe: «incluido», «En tu propuesta», «A medida» */
   text?: string;
@@ -133,12 +129,10 @@ export interface Quote {
   lines: QuoteLine[];
   /** Pagos únicos y servicios */
   once: QuoteLine[];
-  /** Subtotal mensual (equivalente al mes con el pago anual) */
+  /** Subtotal mensual */
   monthly: number;
   /** Lo que se paga en 12 meses de cuota */
   yearly: number;
-  /** Ahorro anual del pago anual. Con «mensual», lo que ahorrarías pasándote al anual */
-  annualSaving: number;
   /** Suma de los pagos únicos con cifra */
   onceTotal: number;
   /** Algún pago único es «desde» */
@@ -157,11 +151,10 @@ export interface Quote {
 /* ── Nombres cortos para el ticket ─────────────────────────────────── */
 
 export const moduleNames: Record<QuoteModule, string> = {
-  comandero: 'Comandero',
-  cocina: 'Pantalla de cocina',
   reservas: 'Reservas',
-  'pedidos-online': 'Pedidos online',
+  'pedidos-online': 'Pedidos online y en mesa',
   clientes: 'Clientes y fidelización',
+  almacen: 'Almacén y escandallos',
   'app-propia': 'App propia',
   'llamadas-ia': 'Llamadas con IA',
   'web-para-restaurantes': 'Web y Google',
@@ -195,7 +188,6 @@ export const normalizeConfig = (c: Partial<QuoteConfig>): QuoteConfig => {
     minutos: clamp('minutos', merged.minutos),
     personas: clamp('personas', merged.personas),
     empresas: clamp('empresas', merged.empresas),
-    billing: merged.billing === 'anual' ? 'anual' : 'mensual',
   };
 };
 
@@ -214,78 +206,47 @@ interface PathResult {
   plan: QuotePlan;
   lines: QuoteLine[];
   monthly: number;
-  /** Cuota mensual de plan (para el ahorro anual) */
-  planFee: number;
 }
 
-const planOrder: QuotePlan[] = ['esencial', 'completo', 'total'];
+/** Los planes que se pueden contratar hoy, de menos a más */
+const planOrder: Exclude<QuotePlan, 'ninguno'>[] = (
+  ['esencial', 'completo', 'total'] as const
+).filter((id) => getPlan(id).available);
 
-/** ¿Este plan cubre lo marcado? Esencial siempre (con sueltos); los demás, también */
+/** Dispositivos por local que cuentan para el plan */
+export const devicesPerLocal = (c: QuoteConfig) => c.terminales + c.comanderos + c.pantallas;
+
+/** ¿Caben los dispositivos en este plan? */
+const fits = (c: QuoteConfig, plan: Exclude<QuotePlan, 'ninguno'>) => {
+  const max = getPlan(plan).devices;
+  return max === null || devicesPerLocal(c) <= max;
+};
+
+/** El ticket con este plan: cuota por local, sueltos que no lleva y complementos */
 const pathFor = (c: QuoteConfig, plan: QuotePlan): PathResult => {
   const lines: QuoteLine[] = [];
   const L = c.locales;
   const perLocal = (n: number) => (L > 1 ? `${L} locales × ${fmtPrice(round2(n))}` : undefined);
-  let planFee = 0;
 
   if (plan !== 'ninguno') {
     const p = getPlan(plan);
-    const fee = c.billing === 'anual' ? annualMonthly(p.monthly as number) : (p.monthly as number);
-    planFee = fee * L;
+    const fee = p.monthly as number;
     lines.push({
       id: `plan-${p.id}`,
       label: `Plan ${p.name}`,
-      detail:
-        perLocal(fee) ?? (c.billing === 'anual' ? `pago anual, −${ANNUAL_DISCOUNT} %` : undefined),
-      amount: planFee,
+      detail: perLocal(fee),
+      amount: fee * L,
     });
 
-    // Módulos sueltos sobre Esencial
-    if (plan === 'esencial') {
-      for (const m of addonModules) {
-        if (!has(c, m.module as QuoteModule)) continue;
-        lines.push({
-          id: `mod-${m.module}`,
-          label: m.name,
-          detail: perLocal(m.monthly),
-          amount: m.monthly * L,
-        });
-      }
-    }
-
-    // Dispositivos de más
-    const included = p.devices;
-    const comanderosIncl =
-      plan === 'esencial'
-        ? (addonModules.find((m) => m.module === 'comandero')?.devices ?? 0)
-        : included.comandero;
-    const kdsIncl =
-      plan === 'esencial'
-        ? (addonModules.find((m) => m.module === 'cocina')?.devices ?? 0)
-        : included.kds;
-    const extra: [string, string, number, number][] = [
-      [
-        'tpv',
-        'Terminal TPV de más',
-        Math.max(0, c.terminales - included.tpv),
-        getDevicePrice('tpv'),
-      ],
-      [
-        'comandero',
-        'Comandero de más',
-        has(c, 'comandero') ? Math.max(0, c.comanderos - comanderosIncl) : 0,
-        getDevicePrice('comandero'),
-      ],
-      [
-        'kds',
-        'Pantalla de cocina de más',
-        has(c, 'cocina') ? Math.max(0, c.pantallas - kdsIncl) : 0,
-        getDevicePrice('kds'),
-      ],
-    ];
-    for (const [id, label, n, price] of extra) {
-      if (n <= 0) continue;
-      const units = n * L;
-      lines.push({ id: `dev-${id}`, label, detail: times(units, price), amount: units * price });
+    // Módulos sueltos: solo los que el plan no lleva dentro
+    for (const m of addonModules) {
+      if (!has(c, m.module) || p.modules.includes(m.module)) continue;
+      lines.push({
+        id: `mod-${m.module}`,
+        label: m.name,
+        detail: perLocal(m.monthly),
+        amount: m.monthly * L,
+      });
     }
   }
 
@@ -295,6 +256,17 @@ const pathFor = (c: QuoteConfig, plan: QuotePlan): PathResult => {
   for (const a of addons) {
     if (!has(c, a.module)) continue;
     if (plan === 'ninguno' && !STANDALONE_MODULES.includes(a.module)) continue;
+    // En camino: se apunta con su precio previsto y no suma
+    if (!a.available) {
+      lines.push({
+        id: `addon-${a.module}`,
+        label: moduleNames[a.module],
+        detail: `precio previsto: ${fmtPrice(a.monthly)}${a.period}`,
+        amount: null,
+        text: 'en camino',
+      });
+      continue;
+    }
     const included = inPlan(a.module);
     if (a.module === 'erp') {
       const paid = included ? Math.max(0, c.empresas - 1) : c.empresas;
@@ -340,7 +312,7 @@ const pathFor = (c: QuoteConfig, plan: QuotePlan): PathResult => {
       lines.push({
         id: 'use-ia',
         label: 'Minutos de IA de más',
-        detail: `${mins} min sin facturar durante el piloto`,
+        detail: `${mins} min: el precio del exceso va en tu propuesta`,
         amount: 0,
       });
     }
@@ -356,7 +328,7 @@ const pathFor = (c: QuoteConfig, plan: QuotePlan): PathResult => {
   }
 
   const monthly = round2(lines.reduce((s, l) => s + (l.amount ?? 0), 0));
-  return { plan, lines, monthly, planFee };
+  return { plan, lines, monthly };
 };
 
 /** Lo que lleva un plan además de lo marcado (para «incluye también…») */
@@ -387,9 +359,10 @@ export const quote = (input: Partial<QuoteConfig>): Quote => {
       );
     }
   } else {
-    const paths = planOrder.map((p) => pathFor(c, p));
-    chosen = paths.reduce((best, p) => (p.monthly < best.monthly ? p : best), paths[0]!);
-    const idx = planOrder.indexOf(chosen.plan);
+    const paths = planOrder.filter((p) => fits(c, p)).map((p) => pathFor(c, p));
+    // A igual precio, el plan que lleva más
+    chosen = paths.reduce((best, p) => (p.monthly <= best.monthly ? p : best), paths[0]!);
+    const idx = paths.indexOf(chosen);
     // Ahorro frente al plan de abajo (el que tendría quien suma piezas sueltas)
     if (idx > 0) {
       const below = paths[idx - 1]!;
@@ -404,6 +377,11 @@ export const quote = (input: Partial<QuoteConfig>): Quote => {
           saving,
         };
       }
+    }
+    if (!fits(c, 'esencial')) {
+      notices.push(
+        `${devicesPerLocal(c)} dispositivos por local: el Esencial llega a ${ESENCIAL_DEVICES}; el ${getPlan('completo').name} no tiene límite.`
+      );
     }
     // Plan de arriba por poco más: se enseña qué añade, sin empujar
     const above = paths[idx + 1];
@@ -503,12 +481,6 @@ export const quote = (input: Partial<QuoteConfig>): Quote => {
   }
 
   const monthly = chosen.monthly;
-  const fullPlanFee = plan === 'ninguno' ? 0 : (getPlan(plan).monthly as number) * c.locales;
-  const annualSaving =
-    plan === 'ninguno'
-      ? 0
-      : (fullPlanFee - annualMonthly(getPlan(plan).monthly as number) * c.locales) * 12;
-
   return {
     plan,
     planName: plan === 'ninguno' ? 'Sin plan' : getPlan(plan).name,
@@ -516,7 +488,6 @@ export const quote = (input: Partial<QuoteConfig>): Quote => {
     once,
     monthly,
     yearly: round2(monthly * 12),
-    annualSaving: round2(annualSaving),
     onceTotal: round2(once.reduce((s, l) => s + (l.amount ?? 0), 0)),
     onceFrom: once.some((l) => l.from),
     pending,
@@ -532,15 +503,15 @@ export const quote = (input: Partial<QuoteConfig>): Quote => {
 /**
  * Formato: segmentos separados por «_». El primero (si hay módulos) son códigos de dos letras
  * unidos por «.»; el resto, una letra con número opcional. Solo se escribe lo que no es por
- * defecto. Ejemplo: `co.kd.re.rh_l2_t2_e25_a_f` = comandero, cocina, reservas y RRHH en 2
- * locales, 2 TPV por local, 25 personas, pago anual, local fundador.
+ * defecto. Ejemplo: `re.rh_l2_t2_e25_f` = reservas y RRHH en 2 locales, 2 TPV por local, 25
+ * personas, local fundador. Los enlaces viejos con `co`, `kd` (comandero y cocina, que ya van en
+ * todos los planes) o `a` (pago anual, que ya no existe) se siguen leyendo: eso se ignora.
  */
 const moduleCodes: Record<QuoteModule, string> = {
-  comandero: 'co',
-  cocina: 'kd',
   reservas: 're',
   'pedidos-online': 'po',
   clientes: 'cl',
+  almacen: 'al',
   'app-propia': 'ap',
   'llamadas-ia': 'ia',
   'web-para-restaurantes': 'we',
@@ -574,7 +545,6 @@ export const encodeConfig = (input: Partial<QuoteConfig>): string => {
   for (const key of Object.keys(numCodes) as NumKey[]) {
     if (c[key] !== d[key]) parts.push(`${numCodes[key]}${c[key]}`);
   }
-  if (c.billing === 'anual') parts.push('a');
   for (const key of Object.keys(flagCodes) as FlagKey[]) {
     if (c[key]) parts.push(flagCodes[key]);
   }
@@ -600,8 +570,7 @@ export const decodeConfig = (raw: string | null | undefined): QuoteConfig => {
     const match = /^([a-z])(\d{1,5})?$/.exec(part);
     if (!match) continue;
     const [, key, num] = match;
-    if (key === 'a') c.billing = 'anual';
-    else if (num !== undefined && byNum[key!]) c[byNum[key!]!] = Number(num);
+    if (num !== undefined && byNum[key!]) c[byNum[key!]!] = Number(num);
     else if (byFlag[key!]) c[byFlag[key!]!] = true;
   }
   return normalizeConfig(c);
@@ -615,14 +584,13 @@ export const describeConfig = (input: Partial<QuoteConfig>): string => {
     q.plan === 'ninguno' ? 'Sin plan (ya tiene TPV)' : `Plan ${q.planName}`,
     `${c.locales} ${c.locales === 1 ? 'local' : 'locales'}`,
     ...c.modules.map((m) => moduleNames[m]),
-    c.terminales > 1 ? `${c.terminales} TPV por local` : '',
+    `${c.terminales} TPV, ${c.comanderos} comanderos y ${c.pantallas} pantallas por local`,
     c.hardware ? 'hardware' : '',
     c.placas ? 'placas QR' : '',
     c.presencial ? 'formación presencial' : '',
     c.migracion ? 'migración' : '',
     c.fundador ? 'local fundador' : '',
-    c.billing === 'anual' ? 'pago anual' : 'pago mensual',
-    `${fmtPrice(q.monthly)}/mes orientativo`,
+    `${fmtPrice(q.monthly)}/mes`,
   ];
   return bits.filter(Boolean).join(' · ');
 };
@@ -642,16 +610,16 @@ export const modulesOfPlan = (plan: string): QuoteModule[] => {
  * mismo punto de partida como «configuración recomendada» (src/pages/sectores/[slug].astro).
  */
 export const sectorPresets: Record<string, Partial<QuoteConfig>> = {
-  restaurantes: { modules: ['comandero', 'cocina', 'reservas', 'clientes'], comanderos: 3 },
-  bares: { modules: ['comandero'], comanderos: 2, placas: true },
-  cafeterias: { modules: ['clientes'], placas: true },
-  pizzerias: { modules: ['cocina', 'pedidos-online', 'llamadas-ia'] },
-  hamburgueserias: { modules: ['cocina', 'pedidos-online'] },
-  cervecerias: { modules: ['comandero', 'cocina'], comanderos: 3, placas: true },
-  'pubs-coctelerias': { modules: ['comandero', 'reservas'], comanderos: 2 },
-  'take-away-delivery': { modules: ['cocina', 'pedidos-online', 'app-propia', 'llamadas-ia'] },
+  restaurantes: { modules: ['reservas', 'clientes', 'almacen'], comanderos: 3 },
+  bares: { modules: [], placas: true },
+  cafeterias: { modules: ['clientes'], comanderos: 1, placas: true },
+  pizzerias: { modules: ['pedidos-online', 'clientes', 'almacen'], comanderos: 1 },
+  hamburgueserias: { modules: ['pedidos-online'], comanderos: 1 },
+  cervecerias: { modules: ['almacen'], comanderos: 2, placas: true },
+  'pubs-coctelerias': { modules: ['reservas'], comanderos: 2, pantallas: 0 },
+  'take-away-delivery': { modules: ['pedidos-online'], comanderos: 0 },
   'grupos-y-cadenas': {
-    modules: ['comandero', 'cocina', 'reservas', 'pedidos-online', 'clientes', 'erp', 'rrhh'],
+    modules: ['reservas', 'pedidos-online', 'clientes', 'almacen', 'rrhh'],
     locales: 3,
     comanderos: 3,
   },

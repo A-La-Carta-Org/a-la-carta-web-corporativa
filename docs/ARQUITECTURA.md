@@ -29,7 +29,7 @@ pie, JSON-LD y sitemap.
 | Archivo                | Qué contiene                                                                     |
 | ---------------------- | -------------------------------------------------------------------------------- |
 | `data/solutions.ts`    | 4 familias, 13 productos de software y 3 de equipamiento y servicios. Por producto: `family`, `icon`, `status` (`disponible` · `piloto` · `en-camino`), `connections` (con su propio estado), `replaces`, `demo`, `hardware`, `heroVariant`, features, prueba con fuente y FAQ |
-| `data/pricing.ts`      | Planes (Esencial 49, Completo 99, Total 159, Grupos a medida), descuento anual, complementos, módulos sueltos, dispositivos, servicios, fundadores, comparativa por piezas y `solutionPricing(slug)`, que da el precio de cada ficha |
+| `data/pricing.ts`      | Planes (Esencial 29, Completo 59, Total 99 en camino, Grupos a medida), complementos, módulos sueltos, servicios, fundadores, comparativa por piezas y `solutionPricing(slug)`, que da el precio de cada ficha |
 | `data/sectors.ts`      | 9 sectores: problemas → respuestas, «un día en tu local», configuración recomendada (preset de `quote.ts`), demo, FAQ |
 | `data/moments.ts`      | 3 momentos de compra (abrir, cambiar de TPV, dejar las comisiones)              |
 | `data/hardware.ts`     | Dispositivos, kits, requisitos de «usa el tuyo», comprobador de equipo, placas   |
@@ -44,7 +44,7 @@ Lógica pura (sin DOM ni Vue, comprobada en `npm test`):
 
 | Módulo            | Qué hace                                                                                  |
 | ----------------- | ----------------------------------------------------------------------------------------- |
-| `lib/quote.ts`    | El configurador: de una configuración a un ticket (líneas, total mensual y anual, ahorro, pagos únicos, «en tu propuesta»). Elige el camino más barato (Esencial con sueltos, Completo o Total). Serializa la configuración en `config=` y la describe en texto. Presets por sector. `npm run check:quote` (17 casos) |
+| `lib/quote.ts`    | El configurador: de una configuración a un ticket (líneas, total mensual, pagos únicos, «en tu propuesta»). Elige el camino más barato (Esencial con sueltos o Completo; más de 4 dispositivos, Completo). Serializa la configuración en `config=` y la describe en texto. Presets por sector. `npm run check:quote` (17 casos) |
 | `lib/lead.ts`     | El formulario: opciones de cada paso, `parseLeadParams()` (lee `modulo`, `sector`, `plan`, `motivo`, `modo`, `origen`, `equipo` y `config` en sus tres formatos: configurador, placa QR y calculadora) y `buildMailto()`. `npm run check:lead` (10 casos) |
 | `lib/cta.ts`      | `ctaHref()`: todos los enlaces de conversión pasan por aquí y llevan contexto (`origen`, `modulo`, `sector`, `config`…). Cuatro puertas: probar, calcular, te llamamos, demo. `demoCta()` activa la demo de cada producto |
 | `lib/attribution.ts` | Atribución propia en `sessionStorage` (página de entrada, referrer, `utm_*`, simulador completado). Sin cookies ni terceros; todo con try/catch |

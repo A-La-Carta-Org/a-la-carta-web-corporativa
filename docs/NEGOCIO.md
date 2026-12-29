@@ -72,23 +72,20 @@ con central de compras.
 
 ## 5. Modelo comercial
 
-Precios orientativos sin IVA, por local y mes. Detalle y justificación en `docs/PRECIOS.md`.
+Precios sin IVA, por local y mes (tarifa del 29-12-2026). Detalle y justificación en
+`docs/PRECIOS.md`.
 
 | Pieza | Qué es | Precio |
 | --- | --- | --- |
-| **Esencial** | TPV, carta QR, backoffice e informes | 49 € |
-| **Completo** | Esencial + comandero, cocina, reservas, pedidos online y clientes | 99 € |
-| **Total** | Completo + app propia, llamadas con IA (200 min), ERP (1 empresa) y Equipo y RRHH | 159 € (por separado saldría a 200 €) |
-| **Grupos** | Total en cada local + carta maestra, a partir de 3 locales | a medida |
-| Anual | −15 % sobre la cuota del plan | Esencial 42 €, Completo 84 €, Total 135 € |
+| **Esencial** | TPV, comandero, cocina, carta QR de consulta, backoffice e informes; 4 dispositivos | 29 € |
+| **Completo** | Esencial + reservas, pedidos online y en mesa, clientes y almacén; sin límite de dispositivos | 59 € |
+| **Total** (en camino) | Completo + Equipo y RRHH, app propia, llamadas con IA (200 min) y ERP | 99 € previsto |
+| **Grupos** | Completo y Equipo y RRHH en cada local + carta maestra, a partir de 3 locales | a medida |
 
-**Complementos** con precio público sobre cualquier plan: app propia 19 €/local · llamadas con IA
-29 €/local con 200 minutos (en el piloto, el exceso no se factura) · Equipo y RRHH 24 €/local hasta
-20 personas y 1 €/persona más · ERP 29 €/empresa · web y presencia en Google 24 €/mes + 390 € de
-alta. Los cuatro primeros van dentro del Total.
-
-**Módulos sueltos** sobre el Esencial (comandero, cocina, reservas, pedidos online, clientes) y
-**dispositivos adicionales** (terminal 12 €, comandero 8 €, pantalla 12 €).
+**Módulos sueltos** sobre el Esencial: reservas 15 €, pedidos online 19 €, clientes 9 €, almacén 15 €.
+**Complementos**: Equipo y RRHH 19 €/local hasta 20 personas y 1 €/persona más · web y Google
+15 €/mes + 290 € de alta. En camino, con precio previsto: app propia 15 €, llamadas con IA 39 €, ERP
+29 €/empresa. Precio garantizado 24 meses; sin pago anual ni coste por dispositivo.
 
 **Equipamiento** a presupuesto («en tu propuesta»), con kits orientativos y siempre la opción de
 usar el equipo propio. **Servicios**: puesta en marcha remota incluida; presencial desde 290 €;
@@ -98,8 +95,8 @@ migración a medida.
 no comisión, y se dice así.
 
 **Configurador «Monta tu alaCarta»** (`/precios#monta`): el visitante marca lo que necesita como
-en una carta y el ticket le dice qué camino le sale más barato (Esencial con sueltos, Completo o
-Total), cuánto ahorra pagando el año y qué va en la propuesta. La configuración viaja al formulario.
+en una carta y el ticket le dice qué camino le sale más barato (Esencial con sueltos o
+Completo) y qué va en la propuesta. Lo que está en camino se apunta sin sumar. La configuración viaja al formulario.
 
 **Métricas a vigilar**: MRR por local, mezcla de planes (peso del Total), complementos por local,
 coste de adquisición por puerta del embudo, tiempo de puesta en marcha, churn, tickets de soporte.
@@ -149,6 +146,6 @@ los fundadores.
 | El producto aún no existe y la web promete un ecosistema | Estado por producto en datos, chip «En camino», `/novedades`, demos con restaurante ficticio declarado, fundadores |
 | Prometer integraciones que no están | Conexiones con estado propio en `solutions.ts` e `integrations.ts`; discontinuas en los diagramas |
 | Dependencia de terceros (voz IA, marca blanca del ERP/RRHH, hardware) | Precio y página publicados como «en camino» o «en tu propuesta»; nada con fecha inventada |
-| Suelo de precio percibido (34-35 €) | Esencial a 49 € ya útil; comparativa «por piezas» con fuentes; Total como ancla |
+| Suelo de precio percibido (34-35 €) | Esencial a 29 € ya útil; comparativa «por piezas» con fuentes; Total como ancla |
 | Normativa cambiante (VeriFactu, registro de jornada) | Guías con fecha de revisión; nunca «certificado» ni «cumplimiento garantizado» |
 | Soporte que el sector espera 365 días | Prometer solo «24 h laborables» hasta definir horario real |

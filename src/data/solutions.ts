@@ -595,7 +595,7 @@ export const solutions: Solution[] = [
     description:
       'Carta digital QR conectada al TPV: precios siempre al día, alérgenos, fotos, idiomas y pedido desde la mesa opcional. Sin comisiones por pedido.',
     intro:
-      'El cliente escanea y ve la misma carta que tiene el TPV: si cambias un precio o se agota un plato, la carta lo refleja al momento. Si quieres, también puede pedir y pagar desde la mesa.',
+      'El cliente escanea y ve la misma carta que tiene el TPV: si cambias un precio o se agota un plato, la carta lo refleja al momento. Si añades Pedidos online, también puede pedir y pagar desde la mesa.',
     mockup: 'carta',
     heroVariant: 'demo',
     demo: 'carta',
@@ -622,11 +622,11 @@ export const solutions: Solution[] = [
       },
       {
         title: 'Pedir, llamar y pedir la cuenta',
-        text: 'Opcional: el cliente pide desde la mesa, avisa al camarero o pide la cuenta. Todo llega identificado con su mesa.',
+        text: 'Con Pedidos online: el cliente pide desde la mesa, avisa al camarero o pide la cuenta. Todo llega identificado con su mesa.',
       },
       {
         title: 'Pago en mesa',
-        text: 'Con pasarela de pago conectada, el cliente paga su parte desde el móvil y la mesa se cierra en el TPV.',
+        text: 'Con Pedidos online y tu pasarela de pago, el cliente paga su parte desde el móvil y la mesa se cierra en el TPV.',
       },
       {
         title: 'Valoraciones y reseña en Google',
@@ -669,11 +669,11 @@ export const solutions: Solution[] = [
     faqs: [
       {
         q: '¿Cobráis comisión por los pedidos desde la carta?',
-        a: 'No. La carta QR tiene una cuota fija por local. Las comisiones que puedan aplicar son las de tu pasarela de pago, si activas el pago en mesa.',
+        a: 'No. Pagas una cuota fija por local. Las comisiones que puedan aplicar son las de tu pasarela de pago, si activas el pago en mesa.',
       },
       {
         q: '¿Puedo usar la carta QR sin que el cliente pueda pedir?',
-        a: 'Sí. Puedes activarla solo como carta de consulta y abrir el pedido desde la mesa más adelante, por zonas o por horarios.',
+        a: 'Sí. En el plan Esencial es una carta de consulta. Pedir y pagar desde la mesa va con Pedidos online, incluido en el Completo o como módulo, y se abre por zonas o por horarios.',
       },
       {
         q: '¿Necesito imprimir códigos nuevos si cambio la carta?',
@@ -1353,7 +1353,7 @@ export const solutions: Solution[] = [
       },
       {
         title: 'Escandallos y coste por plato',
-        text: 'Receta, coste y margen de cada plato, con el stock de cocina descontado con cada venta.',
+        text: 'Receta, coste y margen de cada plato, con el stock de cocina descontado con cada venta. Con Almacén y escandallos, incluido en el Completo o como módulo.',
       },
       {
         title: 'Usuarios, permisos y registro',
@@ -1383,7 +1383,7 @@ export const solutions: Solution[] = [
           },
           {
             title: 'Escandallos y coste por plato',
-            text: 'Receta, coste y margen de cada plato, con el stock de cocina descontado con cada venta.',
+            text: 'Receta, coste y margen de cada plato, con el stock de cocina descontado con cada venta. Con Almacén y escandallos, incluido en el Completo o como módulo.',
           },
           {
             title: 'Mesas, dispositivos e impresoras',

@@ -222,7 +222,7 @@ const parseEquipment = (raw: string) => {
 };
 
 /** Productos que lleva siempre un plan de alaCarta (los marca el configurador por defecto) */
-const BASE_PRODUCTS = ['tpv', 'carta-qr', 'backoffice'];
+const BASE_PRODUCTS = ['tpv', 'comandero', 'cocina', 'carta-qr', 'backoffice'];
 
 export const parseLeadParams = (q: URLSearchParams, catalog: LeadCatalog): LeadContext => {
   const productSlugs = new Set(catalog.products.map((p) => p.slug));
@@ -293,7 +293,8 @@ export const parseLeadParams = (q: URLSearchParams, catalog: LeadCatalog): LeadC
         BASE_PRODUCTS.forEach(add);
         if (!ctx.plan) ctx.plan = qt.plan;
       }
-      c.modules.forEach(add);
+      // Almacén no tiene página propia: va en el resumen, no en la lista de productos
+      c.modules.filter((m) => m !== 'almacen').forEach(add);
       if (c.hardware) {
         add('hardware');
         ctx.hardware = 'necesito';

@@ -19,18 +19,17 @@ import {
   plans,
   addons,
   addonModules,
-  devices,
   services,
   fmtPrice,
   getPlan,
-  planMonthly,
   VAT_NOTE,
   TRIAL_DAYS,
-  ANNUAL_DISCOUNT,
   FROM_PRICE,
-  PRICES_ARE_ESTIMATES,
   NO_PRICE_LABEL,
-  ESTIMATE_NOTE,
+  PRICE_LOCK_MONTHS,
+  PRICE_NOTE,
+  ESENCIAL_DEVICES,
+  looseMonthly,
   FOUNDER_SPOTS,
   founderPerks,
   comparisonRows,
@@ -50,9 +49,7 @@ const crumbs = [
 const groups = familiesWithItems();
 const total = getPlan('total');
 const completo = getPlan('completo');
-const totalLine = `Plan ${total.name}: ${fmtPrice(total.monthly as number)}/mes por local (${fmtPrice(
-  planMonthly(total, 'anual') as number
-)} con pago anual), sin comisión por pedido, reserva ni QR.`;
+const completoLine = `Plan ${completo.name}: ${fmtPrice(completo.monthly as number)}/mes por local, con los dispositivos que necesites y sin comisión por pedido, reserva ni QR.`;
 const soon = solutions.filter((s) => s.status !== 'disponible').map((s) => s.slug);
 
 /** Columna «suelto o complemento» de la tabla módulo a módulo */
@@ -69,7 +66,11 @@ const looseCell = (
     return {
       amount: fmtPrice(addon.monthly),
       unit: addon.period,
-      note: addon.setup ? `+ ${fmtPrice(addon.setup)} de alta` : addon.extra,
+      note: !addon.available
+        ? 'precio previsto'
+        : addon.setup
+          ? `+ ${fmtPrice(addon.setup)} de alta`
+          : addon.extra,
     };
   return { text: NO_PRICE_LABEL };
 };
@@ -77,7 +78,7 @@ const included = (slug: string, isSolution: boolean, plan: (typeof plans)[number
   slug === 'puesta-en-marcha' || (isSolution && plan.modules.includes(slug as never));
 
 const description = `Planes por local y mes, sin permanencia ni comisiones: ${plans
-  .filter((p) => p.monthly !== null)
+  .filter((p) => p.monthly !== null && p.available)
   .map((p) => `${p.name} ${fmtPrice(p.monthly as number)}`)
   .join(', ')}. Monta tu alaCarta y mira tu cuenta al momento.`;
 ---
@@ -92,7 +93,7 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
     variant="center"
     eyebrow="Precios"
     title="Un precio por local. Sin comisiones, sin permanencia."
-    text={`Cuota fija al mes por cada local, con lo que necesites: del TPV al restaurante entero. Ni comisión por reserva, ni por pedido online, ni por pago con QR. ${TRIAL_DAYS} días de prueba sin tarjeta y un ${ANNUAL_DISCOUNT} % menos en el plan si pagas el año.`}
+    text={`Cuota fija al mes por cada local, con lo que necesites: de la barra al almacén. Ni comisión por reserva, ni por pedido online, ni por pago con QR. ${TRIAL_DAYS} días de prueba sin tarjeta y el precio garantizado ${PRICE_LOCK_MONTHS} meses.`}
   />
 
   <section class="section is-sm" id="planes" aria-labelledby="planes-title">
@@ -102,9 +103,9 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
       </h2>
       <PricingPlans client:visible />
       <p class="pricing-note muted">
-        Precios por local y mes, {VAT_NOTE}.{' '}
-        {PRICES_ARE_ESTIMATES &&
-          'Tarifa orientativa de lanzamiento: la confirmamos en la propuesta que te enviamos tras la demo.'}
+        Precios por local y mes, {VAT_NOTE}. El precio con el que te das de alta no sube en{' '}
+        {PRICE_LOCK_MONTHS} meses. El plan {total.name} y las piezas «En camino» enseñan su precio
+        previsto: todavía no se pueden contratar.
       </p>
     </div>
   </section>
@@ -158,14 +159,14 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
                 Todo junto, conectado
               </th>
               <td colspan="2" data-label="En alaCarta">
-                {totalLine}
+                {completoLine}
               </td>
             </tr>
           </tfoot>
         </table>
       </div>
       <p class="cmp-note muted">
-        Rangos orientativos, sin IVA, con los precios publicados por cada proveedor y consultados el{' '}
+        Rangos sin IVA, con los precios publicados por cada proveedor y consultados el{' '}
         {COMPARISON_CHECKED}. Cambian a menudo y cada contrato tiene sus condiciones: compáralos con
         tus facturas. Las recopilaciones de terceros están marcadas.
       </p>
@@ -193,7 +194,7 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
       <SectionHeader
         eyebrow="Qué incluye cada plan"
         title="Módulo a módulo"
-        text={`Agrupado por familias. Lo que no va dentro de un plan se puede añadir a cualquiera. ${ESTIMATE_NOTE}`}
+        text={`Agrupado por familias. Lo que no va dentro de un plan se puede añadir, salvo lo que está en camino. ${PRICE_NOTE}`}
       />
       <div class="table-wrap">
         <table class="plan-table">
@@ -201,7 +202,10 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
             <tr>
               <th scope="col">Producto</th>
               {plans.map((p) => (
-                <th scope="col">{p.name}</th>
+                <th scope="col">
+                  {p.name}
+                  {!p.available && <span class="chip is-status">En camino</span>}
+                </th>
               ))}
               <th scope="col">Suelto o complemento</th>
             </tr>
@@ -228,10 +232,12 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
                     </th>
                     {plans.map((p) => (
                       <td data-label={p.name} class="plan-table__mark">
-                        {included(s.slug, s.isSolution, p) ? (
+                        {included(s.slug, s.isSolution, p) && s.status === 'disponible' ? (
                           <Icon name="check" size={18} title="Incluido" />
                         ) : (
-                          <span class="muted plan-table__opt">opcional</span>
+                          <span class="muted plan-table__opt">
+                            {s.status === 'disponible' ? 'opcional' : 'en camino'}
+                          </span>
                         )}
                       </td>
                     ))}
@@ -249,13 +255,36 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
                   </tr>
                 );
               })}
+              {f.items.some((s) => s.slug === 'backoffice') && (
+                <tr>
+                  <th scope="row">
+                    <span class="plan-table__name">Almacén y escandallos</span>
+                  </th>
+                  {plans.map((p) => (
+                    <td data-label={p.name} class="plan-table__mark">
+                      {p.modules.includes('almacen') ? (
+                        <Icon name="check" size={18} title="Incluido" />
+                      ) : (
+                        <span class="muted plan-table__opt">opcional</span>
+                      )}
+                    </td>
+                  ))}
+                  <td class="plan-table__loose" data-label="Suelto">
+                    <span>
+                      <span class="num">+{fmtPrice(looseMonthly('almacen'))}</span>
+                      /mes
+                    </span>
+                  </td>
+                </tr>
+              )}
             </tbody>
           ))}
         </table>
       </div>
       <p class="pricing-note muted">
         «Opcional»: se añade a ese plan con el precio de la última columna. Los módulos sueltos solo
-        tienen sentido sobre el {plans[0]!.name}: el {completo.name} ya los lleva.
+        tienen sentido sobre el {plans[0]!.name}: el {completo.name} ya los lleva. La carta QR del{' '}
+        {plans[0]!.name} es de consulta; pedir y pagar desde ella va con Pedidos online.
       </p>
     </div>
   </section>
@@ -265,7 +294,7 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
       <SectionHeader
         eyebrow="Complementos"
         title="Para cualquier plan, con su precio"
-        text={`Se suman al plan que tengas. Los cuatro primeros van dentro del plan ${total.name}.`}
+        text={`Se suman al plan que tengas. Lo que está en camino enseña su precio previsto: hoy no se contrata ni se cobra.`}
       />
       <ul role="list" class="addon-grid">
         {addons.map((a) => {
@@ -279,13 +308,16 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
               <h3 class="addon__name">{a.name}</h3>
               <p class="addon__price">
                 <b class="num">{fmtPrice(a.monthly)}</b>
-                <span>{a.period}</span>
+                <span>
+                  {a.period}
+                  {!a.available && ' (previsto)'}
+                </span>
               </p>
               <ul role="list" class="addon__facts">
                 <li>{a.includes}</li>
                 {a.extra && <li>{a.extra}</li>}
                 {a.setup && <li>{fmtPrice(a.setup)} de alta, una sola vez</li>}
-                <li>{a.inTotal ? `Incluido en el plan ${total.name}` : 'Fuera de los planes'}</li>
+                <li>{a.inTotal ? `Irá dentro del plan ${total.name}` : 'Fuera de los planes'}</li>
               </ul>
               <p class="muted addon__text">{a.text}</p>
               <div class="addon__links">
@@ -294,15 +326,19 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
                   <Icon name="arrow-right" size={14} />
                 </a>
                 <a
-                  href={ctaHref({
-                    to: 'precios',
-                    add: a.module,
-                    origen: 'precios-complementos',
-                    hash: 'monta',
-                  })}
+                  href={
+                    a.available
+                      ? ctaHref({
+                          to: 'precios',
+                          add: a.module,
+                          origen: 'precios-complementos',
+                          hash: 'monta',
+                        })
+                      : ctaHref({ to: 'demo', modulo: a.module, origen: 'precios-complementos' })
+                  }
                   class="addon__add"
                 >
-                  Añadir a mi cuenta
+                  {a.available ? 'Añadir a mi cuenta' : 'Avísame cuando esté'}
                 </a>
               </div>
             </li>
@@ -318,17 +354,9 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
         <SectionHeader
           eyebrow="Equipamiento"
           title="Dispositivos, kits y placas"
-          text="Cada plan incluye los dispositivos indicados; los demás se suman por unidad y se dan de baja por temporada. El equipo se presupuesta contigo, o usas el tuyo."
+          text={`No se paga por dispositivo: el ${plans[0]!.name} admite hasta ${ESENCIAL_DEVICES} por local entre TPV, comanderos y pantallas, y el ${completo.name} no tiene límite. El equipo se presupuesta contigo, o usas el tuyo.`}
         />
         <ul role="list" class="price-list">
-          {devices.map((d) => (
-            <li>
-              <span>{d.name}</span>
-              <span class="num">
-                <strong>{fmtPrice(d.monthly)}</strong>/mes
-              </span>
-            </li>
-          ))}
           {hardwareKits.map((k) => (
             <li>
               <span>

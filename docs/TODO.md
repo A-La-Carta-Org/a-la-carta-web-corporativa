@@ -22,12 +22,10 @@ propuesta», «en camino», `[pendiente]` en los legales).
 
 ### Precios (`src/data/pricing.ts`, `docs/PRECIOS.md`)
 
-- [x] Cifras del piloto confirmadas (18-12-2026, INF-969): Esencial 49 €, Completo 99 €, Total
-      159 € por local al mes; 200 minutos de IA donde se incluya y exceso sin facturar en el piloto.
-      Twilio queda en prueba interna, fuera de la oferta. Queda validar complementos, módulos
-      sueltos, dispositivos, presencial desde 290 € y web 390 € de alta.
-- [!] ¿El **descuento anual** se aplica también a los complementos? Hoy solo a la cuota del plan.
-- [!] Validar los **presets por sector** (son precio público orientativo en cada página de sector).
+- [x] Tarifa de lanzamiento cerrada (29-12-2026, INF-1308): Esencial 29 €, Completo 59 €, Total 99 €
+      en camino, módulos, complementos, web 290 € de alta y precio garantizado 24 meses. Sin pago anual.
+- [ ] Antes de vender Llamadas con IA: revisar el margen de los 200 minutos con el proveedor de voz.
+- [!] Validar los **presets por sector** (son precio público en cada página de sector).
 - [!] La comparativa «por piezas» de `/precios` cita competidores (Ágora, Qamarero, Last.app,
       TheFork, Zenchef, Square, Haddock) como **fuente** de rangos públicos: validar si se quiere
       publicidad comparativa.
@@ -123,7 +121,7 @@ propuesta», «en camino», `[pendiente]` en los legales).
 - Stack: Astro 7 estático + Vue 3 para islas (`docs/ARQUITECTURA.md`). Node ≥ 22.23.4.
 - Ecosistema en 4 familias; Informes fusionado en Backoffice; ERP y RRHH como productos aparte
   (16-11-2026).
-- Plan Total (159 €) y complementos publicados con cifras orientativas (16-11-2026).
+- Tarifa de lanzamiento 29/59/99 €, con el Total en camino (29-12-2026, INF-1308).
 - Chip «En camino» solo en lo nuevo que depende de terceros o ramas sin desplegar y en las
   integraciones no hechas (16-11-2026).
 - Locales fundadores: 20 plazas, precio bloqueado, presencial incluida, línea directa, sin cuentas

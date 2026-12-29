@@ -39,6 +39,7 @@ import { moments, momentPath } from '@/data/moments';
 import { sectors, sectorPath } from '@/data/sectors';
 import {
   FROM_PRICE,
+  PRICE_LOCK_MONTHS,
   VAT_NOTE,
   founderPerks,
   fmtPrice,
@@ -59,7 +60,7 @@ const jsonLd = [
     description: homeSeo.description,
     path: '/',
     price: FROM_PRICE,
-    priceNote: 'Desde, por local y mes, sin IVA. Precio orientativo de lanzamiento.',
+    priceNote: 'Desde, por local y mes, sin IVA.',
   }),
   faqJsonLd(homeFaqs),
 ];
@@ -303,7 +304,10 @@ const jsonLd = [
           {paths.map((p) => (
             <li class:list={['home-path', { 'is-featured': p.featured }]}>
               <div class="home-path__name">
-                <h3>{p.name}</h3>
+                <h3>
+                  {p.name}
+                  {p.soon && <span class="chip is-status">En camino</span>}
+                </h3>
                 <p class="muted">{p.claim}</p>
               </div>
               <p class="home-path__price">
@@ -314,8 +318,9 @@ const jsonLd = [
           ))}
         </ul>
         <p class="home-price__anchor muted">
-          El plan Total lleva Equipo y RRHH y, cuando lleguen, la app propia, las llamadas con IA y
-          el ERP. Por separado saldría a {fmtPrice(totalAsSeparate)} al mes.
+          Todos los precios, garantizados {PRICE_LOCK_MONTHS} meses desde el alta. El plan Total se
+          podrá contratar cuando estén la app propia, las llamadas con IA y el ERP; por separado
+          saldría a {fmtPrice(totalAsSeparate)} al mes.
         </p>
         <div class="home-price__actions">
           <a

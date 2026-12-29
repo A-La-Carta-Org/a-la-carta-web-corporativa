@@ -10,7 +10,7 @@
 import Icon from '@/components/ui/Icon.astro';
 import StatusChip from '@/components/ui/StatusChip.astro';
 import { quote, type QuoteConfig } from '@/lib/quote';
-import { fmtPrice, VAT_NOTE } from '@/data/pricing';
+import { PRICE_NOTE, fmtPrice, VAT_NOTE } from '@/data/pricing';
 import { HARDWARE_PRICE_LABEL, hardwareKits, type HardwareKit } from '@/data/hardware';
 import { getItem, isSolutionSlug, type EcosystemSlug } from '@/data/solutions';
 
@@ -29,7 +29,6 @@ interface Props {
 const { config, kits, later = [], text, href, label } = Astro.props;
 
 const q = quote(config);
-const annual = Math.round(q.monthly - q.annualSaving / 12);
 const kitList = kits.map((id) => hardwareKits.find((k) => k.id === id)!).filter(Boolean);
 const laterItems = later.map((slug) => getItem(slug));
 const locales = config.locales ?? 1;
@@ -61,7 +60,7 @@ const lineStatus = (id: string) => {
     </ul>
     <p class="rec__always">
       <Icon name="check" size={14} />
-      TPV, carta QR con pago y backoffice van en todos los planes.
+      TPV, comandero, pantalla de cocina, carta QR y backoffice van en todos los planes.
     </p>
     <div class="rec__total">
       <span>Al mes{locales > 1 ? `, ${locales} locales` : ''}</span>
@@ -70,12 +69,7 @@ const lineStatus = (id: string) => {
         <small>{VAT_NOTE}</small>
       </span>
     </div>
-    {q.annualSaving > 0 && (
-      <p class="rec__note">
-        o <b class="num">{fmtPrice(annual)}/mes</b> pagando el año · sin permanencia · 0 % de
-        comisión
-      </p>
-    )}
+    <p class="rec__note">Sin permanencia · 0 % de comisión</p>
     <ul role="list" class="rec__once">
       {q.once.map((l) => (
         <li>
@@ -87,9 +81,7 @@ const lineStatus = (id: string) => {
     {q.notices.map((n) => (
       <p class="rec__notice">{n}</p>
     ))}
-    <p class="rec__estimate">
-      Precio orientativo de lanzamiento. La cifra cerrada va en tu propuesta.
-    </p>
+    <p class="rec__estimate">{PRICE_NOTE}</p>
   </div>
 
   <div class="rec__side">

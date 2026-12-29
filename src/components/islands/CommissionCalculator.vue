@@ -64,8 +64,9 @@ const r = computed(() => {
   const totalYear = delivery + bookings + qr;
   // Con el canal propio: deja de pagar la parte que se pasa (pedidos y reservas) y todo el QR
   const saved = (delivery + bookings) * (v.shift / 100) + qr;
-  // Lo que cuesta el canal propio sobre el Esencial (la carta QR va en todos los planes)
-  const ownMonthly = (v.orders > 0 ? pedidos.monthly : 0) + (bookings > 0 ? reservas.monthly : 0);
+  // Lo que cuesta el canal propio sobre el Esencial (pagar con QR va con Pedidos online)
+  const ownMonthly =
+    (v.orders > 0 || qr > 0 ? pedidos.monthly : 0) + (bookings > 0 ? reservas.monthly : 0);
   const ownYear = ownMonthly * 12;
   return { delivery, bookings, qr, totalYear, saved, ownMonthly, ownYear, net: saved - ownYear };
 });
@@ -343,7 +344,13 @@ const fullHref = ctaHref({ to: 'calculadora', origen: props.origen });
         <p class="cc__note">
           <template v-if="r.ownMonthly > 0">
             Cuota:
-            {{ r.ownMonthly === pedidos.monthly ? 'Pedidos online' : 'Pedidos online y Reservas' }}
+            {{
+              r.ownMonthly === pedidos.monthly
+                ? 'Pedidos online'
+                : r.ownMonthly === reservas.monthly
+                  ? 'Reservas'
+                  : 'Pedidos online y Reservas'
+            }}
             sobre el plan Esencial ({{ fmtPrice(r.ownMonthly) }}/mes), o dentro del
             {{ completo.name }}
             con todo lo demás.

@@ -176,9 +176,9 @@ export const moments: Moment[] = [
     setup: {
       config: { modules: ['web-para-restaurantes'], hardware: true, placas: true },
       kits: ['completo'],
-      later: ['comandero', 'cocina', 'reservas', 'rrhh'],
+      later: ['reservas', 'pedidos-online', 'clientes', 'rrhh'],
       title: 'Una configuración tipo para abrir',
-      text: 'Lo justo para el primer servicio: el plan Esencial, tu web con la carta y el equipo listo para enchufar. El comandero, la cocina o las reservas se añaden cuando el servicio lo pida.',
+      text: 'Lo justo para el primer servicio: el plan Esencial, tu web con la carta y el equipo listo para enchufar. El Esencial ya lleva comandero y pantalla de cocina; las reservas o los pedidos online se añaden cuando el servicio lo pida.',
       label: 'Apertura · de partida',
     },
     demo: {
@@ -190,7 +190,7 @@ export const moments: Moment[] = [
     faqs: [
       {
         q: '¿Puedo empezar con poco y ampliar después?',
-        a: 'Sí. Lo habitual es abrir con el TPV y la carta QR, y añadir comandero, cocina, reservas o pedidos cuando el servicio lo pida. Sin permanencia.',
+        a: 'Sí. Lo habitual es abrir con el plan Esencial, que lleva TPV, comandero, cocina y carta QR, y añadir reservas o pedidos cuando el servicio lo pida. Sin permanencia.',
       },
       {
         q: '¿Cuánto antes de abrir tengo que avisaros?',

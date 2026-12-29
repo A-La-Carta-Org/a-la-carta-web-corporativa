@@ -28,6 +28,7 @@ registerHooks({
 const { quote, encodeConfig, decodeConfig, configFromParams, defaultConfig } =
   await import('@/lib/quote');
 const pricing = await import('@/data/pricing');
+const { solutions } = await import('@/data/solutions');
 
 let n = 0;
 const check = (name, fn) => {
@@ -40,91 +41,88 @@ const check = (name, fn) => {
   }
 };
 
-check('Plan Total: 159 €, 135 € con pago anual', () => {
-  const total = pricing.getPlan('total');
-  assert.equal(total.monthly, 159);
-  assert.equal(pricing.planMonthly(total, 'anual'), 135);
-  assert.ok(pricing.totalAsSeparate > total.monthly, 'el Total debe salir más barato por separado');
-  assert.equal(pricing.totalAsSeparate, 200);
+check('Tarifa: 29, 59 y 99 €; el Total sale más barato que por separado', () => {
+  assert.deepEqual(
+    pricing.plans.map((p) => p.monthly),
+    [29, 59, 99, null]
+  );
+  assert.equal(pricing.totalAsSeparate, 59 + 15 + 39 + 19 + 29);
 });
 
-check('Sin nada marcado: Esencial 49 €', () => {
+check('Solo se vende lo disponible: precios y catálogo dicen lo mismo', () => {
+  for (const a of pricing.addons) {
+    const s = solutions.find((x) => x.slug === a.module);
+    assert.equal(a.available, s.status === 'disponible', a.module);
+  }
+  for (const p of pricing.plans) {
+    const soon = pricing.addons.some((a) => !a.available && p.modules.includes(a.module));
+    assert.equal(p.available, !soon, `plan ${p.id}`);
+  }
+});
+
+check('Sin nada marcado: Esencial 29 €, con 4 dispositivos', () => {
   const q = quote({});
   assert.equal(q.plan, 'esencial');
-  assert.equal(q.monthly, 49);
-  assert.equal(q.yearly, 588);
+  assert.equal(q.monthly, 29);
+  assert.equal(q.yearly, 348);
   assert.equal(q.commissions, 0);
+  assert.equal(q.upsell?.extra, 30);
 });
 
-check('Esencial + clientes = 68 €', () => {
-  assert.equal(quote({ modules: ['clientes'] }).monthly, 68);
+check('Esencial + clientes = 38 €', () => {
+  assert.equal(quote({ modules: ['clientes'] }).monthly, 38);
 });
 
 check('Tres módulos: recomienda Completo y dice el ahorro', () => {
-  const q = quote({ modules: ['cocina', 'reservas', 'pedidos-online'] });
+  const q = quote({ modules: ['clientes', 'reservas', 'pedidos-online'] });
   assert.equal(q.plan, 'completo');
-  assert.equal(q.monthly, 99);
-  assert.equal(q.better?.saving, 49 + 19 + 19 + 29 - 99);
+  assert.equal(q.monthly, 59);
+  assert.equal(q.better?.saving, 29 + 9 + 15 + 19 - 59);
 });
 
-check('Ejemplo de PRECIOS.md: 2 TPV, 4 comanderos, cocina y reservas = 119 €', () => {
-  const q = quote({ modules: ['comandero', 'cocina', 'reservas'], terminales: 2, comanderos: 4 });
+check('A igual precio, el plan que lleva más', () => {
+  const q = quote({ modules: ['reservas', 'almacen'] });
   assert.equal(q.plan, 'completo');
-  assert.equal(q.monthly, 99 + 12 + 8);
+  assert.equal(q.monthly, 59);
+  assert.equal(q.better, undefined);
 });
 
-check('Completo + los cuatro complementos del Total: recomienda Total', () => {
-  const q = quote({
-    modules: ['comandero', 'cocina', 'reservas', 'app-propia', 'llamadas-ia', 'erp', 'rrhh'],
-  });
-  assert.equal(q.plan, 'total');
-  assert.equal(q.monthly, 159);
-  assert.equal(q.better?.saving, 200 - 159);
+check('Cinco dispositivos: Completo, sin cobrar ninguno aparte', () => {
+  const q = quote({ terminales: 2, comanderos: 2, pantallas: 1 });
+  assert.equal(q.plan, 'completo');
+  assert.equal(q.monthly, 59);
+  assert.ok(q.notices.some((t) => t.includes('dispositivos')));
 });
 
-check(
-  'Uso por encima de lo incluido: los minutos de más no se cobran en el piloto; las personas sí',
-  () => {
-    const enBolsa = quote({ modules: ['llamadas-ia'], minutos: 200 });
-    const unoDeMas = quote({ modules: ['llamadas-ia'], minutos: 201 });
-    assert.equal(unoDeMas.monthly, enBolsa.monthly, 'el minuto 201 no cambia la cuota');
-    assert.equal(unoDeMas.lines.find((l) => l.id === 'use-ia')?.amount, 0);
-    const q = quote({ modules: ['llamadas-ia', 'rrhh'], minutos: 300, personas: 25 });
-    // Esencial 49 + IA 29 + 100 min de más sin facturar en el piloto + RRHH 24 + 5 personas × 1
-    assert.equal(q.monthly, 49 + 29 + 24 + 5);
-    assert.equal(q.lines.find((l) => l.id === 'use-ia')?.amount, 0);
-  }
-);
-
-check('ERP por empresa: el Total incluye una', () => {
-  const all = ['comandero', 'cocina', 'reservas', 'app-propia', 'llamadas-ia', 'erp', 'rrhh'];
-  assert.equal(quote({ modules: all, empresas: 2 }).monthly, 159 + 29);
+check('Lo que está en camino se apunta sin sumar y no lleva al Total', () => {
+  const q = quote({ modules: ['app-propia', 'llamadas-ia', 'erp', 'rrhh'] });
+  assert.equal(q.plan, 'esencial');
+  assert.equal(q.monthly, 29 + 19);
+  assert.equal(q.lines.filter((l) => l.text === 'en camino' && l.amount === null).length, 3);
+  assert.equal(quote(configFromParams(new URLSearchParams('plan=total'))).plan, 'completo');
 });
 
-check('Pago anual: descuento solo en la cuota del plan', () => {
-  const q = quote({ modules: ['comandero'], billing: 'anual' });
-  assert.equal(q.monthly, 42 + 19);
-  assert.equal(q.annualSaving, (49 - 42) * 12);
-  const m = quote({ billing: 'mensual' });
-  assert.equal(m.annualSaving, 84, 'en mensual dice lo que ahorrarías');
+check('Equipo y RRHH: 20 personas dentro y 1 € por cada una más', () => {
+  assert.equal(quote({ modules: ['rrhh'], personas: 20 }).monthly, 29 + 19);
+  assert.equal(quote({ modules: ['rrhh'], personas: 25 }).monthly, 29 + 19 + 5);
 });
 
 check('Varios locales y aviso de Grupos', () => {
   const q = quote({ locales: 3 });
-  assert.equal(q.monthly, 49 * 3);
+  assert.equal(q.monthly, 29 * 3);
   assert.ok(q.notices.some((t) => t.includes('Grupos')));
 });
 
-check('Ya tengo TPV: solo ERP y RRHH, sin plan', () => {
-  const q = quote({ sinTpv: true, modules: ['erp', 'rrhh', 'reservas'] });
+check('Ya tengo TPV: solo RRHH y web, sin plan', () => {
+  const q = quote({ sinTpv: true, modules: ['rrhh', 'web-para-restaurantes', 'reservas'] });
   assert.equal(q.plan, 'ninguno');
-  assert.equal(q.monthly, 29 + 24);
+  assert.equal(q.monthly, 19 + 15);
   assert.ok(q.notices.length > 0, 'avisa de lo que necesita plan');
 });
 
 check('Web: cuota y alta; presencial «desde»; fundador la incluye', () => {
   const q = quote({ modules: ['web-para-restaurantes'], presencial: true });
-  assert.equal(q.monthly, 49 + 24);
+  assert.equal(q.monthly, 29 + 15);
   assert.equal(q.onceTotal, pricing.WEB_SETUP + pricing.ONSITE_TRAINING_FROM);
   assert.ok(q.onceFrom);
   const f = quote({ fundador: true });
@@ -144,43 +142,42 @@ check('URL: ida y vuelta, y lo por defecto no se escribe', () => {
   assert.equal(encodeConfig(defaultConfig()), '');
   const c = {
     ...defaultConfig(),
-    modules: ['comandero', 'cocina', 'rrhh'],
+    modules: ['reservas', 'almacen', 'rrhh'],
     locales: 2,
     terminales: 2,
+    pantallas: 0,
     personas: 25,
-    billing: 'anual',
     fundador: true,
     hardware: true,
   };
   const s = encodeConfig(c);
-  assert.equal(s, 'co.kd.rh_l2_t2_e25_a_h_f');
+  assert.equal(s, 're.al.rh_l2_t2_k0_e25_h_f');
   assert.deepEqual(decodeConfig(s), c);
   assert.ok(/^[a-z0-9._]*$/.test(s), 'solo caracteres seguros en URL');
 });
 
-check('URL: entradas raras no rompen nada', () => {
-  const c = decodeConfig('zz.co_l999_t-3_<script>_k0');
-  assert.deepEqual(c.modules, ['comandero']);
+check('URL: los enlaces viejos y las entradas raras no rompen nada', () => {
+  const c = decodeConfig('zz.co.kd.re_l999_t-3_<script>_k99_a');
+  assert.deepEqual(c.modules, ['reservas']);
   assert.equal(c.locales, 20);
-  assert.equal(c.pantallas, 1);
+  assert.equal(c.pantallas, 6);
 });
 
-check('?add=erp preselecciona el ERP; ?plan=completo marca sus módulos', () => {
-  const a = configFromParams(new URLSearchParams('add=erp'));
-  assert.deepEqual(a.modules, ['erp']);
+check('?add=rrhh preselecciona Equipo; ?plan=completo marca sus módulos', () => {
+  const a = configFromParams(new URLSearchParams('add=rrhh'));
+  assert.deepEqual(a.modules, ['rrhh']);
   const p = configFromParams(new URLSearchParams('plan=completo'));
   assert.equal(quote(p).plan, 'completo');
   assert.equal(configFromParams(new URLSearchParams('origen=x')), null);
   assert.ok(configFromParams(new URLSearchParams('add=hardware')).hardware);
 });
 
-check('solutionPricing: los productos nuevos tienen cifra', () => {
-  for (const slug of ['app-propia', 'llamadas-ia', 'web-para-restaurantes', 'erp', 'rrhh']) {
-    const sp = pricing.solutionPricing(slug);
-    assert.ok(sp.amount, `${slug} sin cifra`);
-    assert.ok(typeof sp.monthly === 'number', `${slug} sin precio para JSON-LD`);
+check('solutionPricing: todos con cifra; solo lo disponible va al JSON-LD', () => {
+  for (const s of solutions) {
+    const sp = pricing.solutionPricing(s.slug);
+    assert.ok(sp.amount, `${s.slug} sin cifra`);
+    assert.equal(typeof sp.monthly === 'number', s.status === 'disponible', s.slug);
   }
-  assert.equal(pricing.startingPaths()[2].amount, '159 €');
 });
 
 if (process.exitCode) {
