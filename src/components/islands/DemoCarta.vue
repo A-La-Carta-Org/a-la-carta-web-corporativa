@@ -803,8 +803,8 @@ function toggleFilter(id: string) {
         <!-- Banda de Entremesas (siempre en español: es nuestra voz, no la del restaurante) -->
         <aside v-if="!isEmbed" class="dc__promo" lang="es">
           <p>
-            Esta es una carta de ejemplo de Entremesas, de un restaurante ficticio. ¿Quieres la tuya,
-            conectada con tu TPV?
+            Esta es una carta de ejemplo de Entremesas, de un restaurante ficticio. ¿Quieres la
+            tuya, conectada con tu TPV?
           </p>
           <a :href="promoHref" class="link-arrow"
             >Solicitar demo <span aria-hidden="true">→</span></a

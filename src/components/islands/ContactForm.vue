@@ -335,8 +335,8 @@ function onMailto() {
             @change="revalidate('consentimiento')"
           />
           <span>
-            He leído la <a href="/legal/privacidad">política de privacidad</a> y acepto que Entremesas
-            use estos datos para responder a mi mensaje.
+            He leído la <a href="/legal/privacidad">política de privacidad</a> y acepto que
+            Entremesas use estos datos para responder a mi mensaje.
           </span>
         </label>
         <Transition name="t-fade">
