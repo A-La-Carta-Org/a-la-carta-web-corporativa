@@ -1,6 +1,6 @@
 ---
 /**
- * Por qué alaCarta (docs/auditoria/13 §3): reorientada al ecosistema. «Por qué un solo sistema y
+ * Por qué Entremesas (docs/auditoria/13 §3): reorientada al ecosistema. «Por qué un solo sistema y
  * no siete herramientas»: comparativa por necesidad del local (con estado de lo que está en
  * camino), las tres ideas (un sistema, sin comisiones, te lo dejamos funcionando), diseño,
  * compromisos, en qué punto estamos y, solo si hay datos aprobados, quién hay detrás (`TEAM`).
@@ -20,11 +20,11 @@ import { TRIAL_DAYS } from '@/data/pricing';
 import { REPLY_HOURS, TEAM } from '@/data/site';
 import { getItem, type EcosystemSlug } from '@/data/solutions';
 
-const path = '/por-que-alacarta';
+const path = '/por-que-entremesas';
 const origen = 'por-que';
 const crumbs = [
   { name: 'Inicio', path: '/' },
-  { name: 'Por qué alaCarta', path },
+  { name: 'Por qué Entremesas', path },
 ];
 
 interface Row {
@@ -169,7 +169,7 @@ const commitments: { icon: IconName; title: string; text: string }[] = [
 ---
 
 <BaseLayout
-  title="Por qué alaCarta: un sistema, no siete herramientas"
+  title="Por qué Entremesas: un sistema, no siete herramientas"
   description="Por qué un solo sistema para sala, canales, gestión y equipo: una carta, una cuota sin comisiones y quien te lo deja funcionando. Y en qué punto estamos."
   path={path}
   jsonLd={breadcrumbJsonLd(crumbs)}
@@ -177,10 +177,10 @@ const commitments: { icon: IconName; title: string; text: string }[] = [
   <PageHero
     variant="compact"
     breadcrumbs={crumbs}
-    eyebrow="Por qué alaCarta"
+    eyebrow="Por qué Entremesas"
     eyebrowIcon="layers"
     title="Por qué un solo sistema y no siete herramientas"
-    text="La mayoría de locales trabaja con varias herramientas que no se hablan: el TPV de uno, las reservas de otro, la carta QR de un tercero, el fichaje en otra app y los agregadores aparte. Cada una cobra, cada una tiene su carta y ninguna ve el negocio entero. alaCarta es el ecosistema que lo junta."
+    text="La mayoría de locales trabaja con varias herramientas que no se hablan: el TPV de uno, las reservas de otro, la carta QR de un tercero, el fichaje en otra app y los agregadores aparte. Cada una cobra, cada una tiene su carta y ninguna ve el negocio entero. Entremesas es el ecosistema que lo junta."
     primary={{ label: 'Solicitar demo', href: ctaHref({ to: 'demo', origen: `${origen}-hero` }) }}
     secondary={{ label: 'Ver qué hay y qué viene', href: '/novedades' }}
   />
@@ -198,7 +198,7 @@ const commitments: { icon: IconName; title: string; text: string }[] = [
             <tr>
               <th scope="col">Necesidad</th>
               <th scope="col">Lo habitual</th>
-              <th scope="col">Con alaCarta</th>
+              <th scope="col">Con Entremesas</th>
             </tr>
           </thead>
           <tbody>
@@ -208,7 +208,7 @@ const commitments: { icon: IconName; title: string; text: string }[] = [
                 <td class="muted" data-label="Lo habitual">
                   {r.typical}
                 </td>
-                <td data-label="Con alaCarta">
+                <td data-label="Con Entremesas">
                   <strong>{r.ours}</strong>
                   {r.item && (
                     <span class="cmp__piece">
@@ -227,7 +227,7 @@ const commitments: { icon: IconName; title: string; text: string }[] = [
 
   <section class="section has-rule">
     <div class="container">
-      <SectionHeader eyebrow="Tres ideas" title="Lo que hace distinto a alaCarta" />
+      <SectionHeader eyebrow="Tres ideas" title="Lo que hace distinto a Entremesas" />
       <ul role="list" class="ideas">
         {ideas.map((i) => (
           <li class="column idea">
@@ -287,7 +287,7 @@ const commitments: { icon: IconName; title: string; text: string }[] = [
       />
       <div class="prose">
         <p>
-          alaCarta es una empresa nueva. No tenemos todavía clientes que enseñarte ni premios que
+          Entremesas es una empresa nueva. No tenemos todavía clientes que enseñarte ni premios que
           colgar, y no vamos a inventarlos. Lo que sí tenemos es un ecosistema diseñado desde cero
           para que la sala, la cocina, los canales, la gestión y el equipo trabajen sobre los mismos
           datos, y un modelo de precios que no depende de cobrar por cada reserva o cada pedido.

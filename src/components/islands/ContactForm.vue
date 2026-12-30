@@ -1,7 +1,7 @@
 <script setup lang="ts">
 /**
  * Formulario de `/contacto` (docs/auditoria/11 §6): lo que **no** es venta. Motivo con tarjetas
- * (soporte, gestorías, partners, prensa, otra cosa); «Quiero contratar o ver alaCarta» es un enlace
+ * (soporte, gestorías, partners, prensa, otra cosa); «Quiero contratar o ver Entremesas» es un enlace
  * al formulario de demo. Precarga `?motivo=` y envía como `LeadForm`: JSON a `PUBLIC_FORM_ENDPOINT`
  * y redirección a `/gracias?tipo=contacto`; sin endpoint, correo ya escrito. Sin JS, POST normal.
  */
@@ -204,7 +204,7 @@ function onMailto() {
           ></svg>
           <!-- eslint-enable vue/no-v-html -->
           <span class="cf-option__text">
-            <span class="cf-option__label">Quiero contratar o ver alaCarta</span>
+            <span class="cf-option__label">Quiero contratar o ver Entremesas</span>
             <span class="cf-option__hint">Te llevamos al formulario de demo</span>
           </span>
           <svg
@@ -335,7 +335,7 @@ function onMailto() {
             @change="revalidate('consentimiento')"
           />
           <span>
-            He leído la <a href="/legal/privacidad">política de privacidad</a> y acepto que alaCarta
+            He leído la <a href="/legal/privacidad">política de privacidad</a> y acepto que Entremesas
             use estos datos para responder a mi mensaje.
           </span>
         </label>

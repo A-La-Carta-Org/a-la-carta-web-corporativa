@@ -9,7 +9,7 @@ import { ctaHref } from '@/lib/cta';
 
 /* SEO: título ≤ 60 y descripción ≤ 155 (docs/auditoria/03 §5) */
 export const homeSeo = {
-  title: 'alaCarta · Software para hostelería: TPV, reservas y ERP',
+  title: 'Entremesas · Software para hostelería: TPV, reservas y ERP',
   description: `Software de gestión para restaurantes y bares: TPV, carta QR, reservas, pedidos, ERP y equipo. Todo en uno, conectado y sin comisiones. Desde ${fmtPrice(FROM_PRICE)}/mes.`,
 };
 
@@ -113,7 +113,7 @@ export const priceIntro = {
 
 /* 9 · Por qué (banda oscura) */
 export const why = {
-  eyebrow: 'Por qué alaCarta',
+  eyebrow: 'Por qué Entremesas',
   title: 'Menos piezas, menos fricción',
   items: [
     {
@@ -139,7 +139,7 @@ export const why = {
 export const founders = {
   eyebrow: 'Locales fundadores',
   title: 'Estamos eligiendo los primeros locales',
-  text: `Buscamos ${FOUNDER_SPOTS} locales que usen alaCarta en su servicio y nos cuenten qué falla. Son ${FOUNDER_SPOTS} plazas de verdad: las que podemos acompañar en persona. Sin cuenta atrás.`,
+  text: `Buscamos ${FOUNDER_SPOTS} locales que usen Entremesas en su servicio y nos cuenten qué falla. Son ${FOUNDER_SPOTS} plazas de verdad: las que podemos acompañar en persona. Sin cuenta atrás.`,
   cta: {
     label: 'Quiero ser local fundador',
     href: ctaHref({ to: 'demo', motivo: 'fundador', origen: 'home-fundadores' }),

@@ -1,13 +1,13 @@
-# alaCarta — Web corporativa
+# Entremesas — Web corporativa
 
-Web corporativa de **alaCarta**, el ecosistema de gestión para hostelería: servicio en sala y
+Web corporativa de **Entremesas**, el ecosistema de gestión para hostelería: servicio en sala y
 cocina (TPV, comandero, pantalla de cocina, carta QR), clientes y canales propios (reservas,
 pedidos online, app propia, llamadas con IA, clientes, web y Google), gestión del negocio
 (backoffice e informes, ERP, equipo y RRHH) y equipamiento y servicios (hardware, placas QR,
 puesta en marcha). Todo conectado, con una cuota por local y sin comisiones.
 
-Este repositorio contiene **solo la web pública** (`alacarta.com`) y la documentación de
-planteamiento. La aplicación (`app.alacarta.com`) y la API (`api.alacarta.com`) son proyectos
+Este repositorio contiene **solo la web pública** (`entremesas.app`) y la documentación de
+planteamiento. La aplicación (`app.entremesas.app`) y la API (`api.entremesas.app`) son proyectos
 aparte: su diseño conceptual está en [`docs/ARQUITECTURA.md`](docs/ARQUITECTURA.md#parte-2--el-ecosistema-futuro-planteamiento-conceptual).
 
 ## Estado
@@ -116,12 +116,12 @@ docs/                Documentación (ver índice abajo)
 - `/sectores` + **9 sectores**: restaurantes, bares, cafeterías, pizzerías, hamburgueserías,
   cervecerías, pubs y coctelerías, take away y delivery, grupos y cadenas.
 - `/momentos/abrir-un-local`, `/momentos/cambiar-de-tpv`, `/momentos/dejar-las-comisiones`.
-- `/precios` (planes, configurador «Monta tu alaCarta», comparativa, módulos, complementos).
+- `/precios` (planes, configurador «Monta tu Entremesas», comparativa, módulos, complementos).
 - `/demo` (índice de demos) y `/demo/carta` (carta QR de ejemplo, `noindex`).
 - `/herramientas/calculadora-comisiones`.
 - `/recursos`, `/recursos/guias` (+ **6 guías**), `/recursos/preguntas-frecuentes`,
   `/recursos/ayuda`.
-- `/por-que-alacarta`, `/locales-fundadores`, `/novedades`.
+- `/por-que-entremesas`, `/locales-fundadores`, `/novedades`.
 - `/solicitar-demo`, `/gracias` (`noindex`), `/contacto`.
 - `/legal/aviso-legal`, `/legal/privacidad`, `/legal/cookies` (borradores, `noindex`).
 - `/404` (`noindex`).
@@ -141,7 +141,7 @@ gzip, se descarga una vez).
 | `ChannelsDemo` (D2)        | Cambias un precio o agotas un plato y cambia en todo      | home, `/demo`, backoffice, grupos           | `visible` | 2,5     |
 | `DemoCarta` (D3)           | Carta QR de ejemplo: idiomas, alérgenos, pedido, pago     | `/demo/carta`, carta QR, 2 sectores         | `idle`/`visible` | 8,3 |
 | `CallDemo` (D4)            | Tres llamadas de ejemplo con IA, sin audio                | `/soluciones/llamadas-ia`, pizzerías        | `visible` | 3,9     |
-| `Configurator` (D5)        | «Monta tu alaCarta»: carta + ticket, plan más barato      | `/precios#monta`                            | `visible` | 6,2     |
+| `Configurator` (D5)        | «Monta tu Entremesas»: carta + ticket, plan más barato      | `/precios#monta`                            | `visible` | 6,2     |
 | `CommissionCalculator` (D6)| Comisiones al año frente a canal propio                   | calculadora, `/precios`, comisiones, take away | `visible` | 3,3     |
 | `EcosystemMapIsland` (D7)  | Mapa del ecosistema con teclado                           | `/soluciones`                               | `visible` | 3,6     |
 | `PlatePreview` (D8)        | Vista previa de la placa QR con QR real                   | `/hardware/placas-qr`                       | `visible` | 2,2     |

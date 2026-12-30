@@ -78,14 +78,14 @@ paso de navegación (02) o en el primero que toque la cabecera.
   - "El ecosistema por familias" **evoluciona `SolutionBento`**: una celda grande por familia
     con su maqueta que asoma, productos con icono dentro. No volver a tarjetas iguales.
   - Simulador D1: la línea de progreso en acento pasa a ser su barra de pasos.
-  - "Lo que sustituye": piezas sueltas en gris tachadas y alaCarta como **ticket** con total.
+  - "Lo que sustituye": piezas sueltas en gris tachadas y Entremesas como **ticket** con total.
   - "Precio claro": las tres cifras grandes en Manrope y la palabra clave en serif.
 - **04 Hub y plantilla de producto.** Hero de producto con `SectionHeader` + `<em>`; maqueta con
   `.reveal`; la lista de productos del hub en bento por familias (misma pieza que la home).
 - **05-08 Productos.** Cada producto con su animación corta de flujo (p. ej. reserva que entra
   y se sienta en el plano; pedido online que llega a cocina como ticket). Modo noche para
   cocina y barra de noche usando la técnica de `.home-why__night`.
-- **09 Precios.** El configurador "Monta tu alaCarta" **es una carta**: líneas de puntos
+- **09 Precios.** El configurador "Monta tu Entremesas" **es una carta**: líneas de puntos
   (`Módulo ······ 19 €`) y el total como ticket dentado. Plan recomendado marcado con acento
   (borde o chip), no con fondo de color.
 - **10 Demos.** Las demos usan el lenguaje del ticket para confirmaciones y el acento solo para

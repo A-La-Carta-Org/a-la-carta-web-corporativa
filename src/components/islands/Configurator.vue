@@ -1,6 +1,6 @@
 <script setup lang="ts">
 /**
- * D5 · «Monta tu alaCarta» (docs/auditoria/09 y 10). El configurador ES una carta: cinco
+ * D5 · «Monta tu Entremesas» (docs/auditoria/09 y 10). El configurador ES una carta: cinco
  * secciones como las de un menú (para servir, para vender más, para gestionar, para equipar,
  * para empezar) y, al lado, el ticket de TPV que se va escribiendo en monoespaciada.
  *
@@ -51,7 +51,7 @@ const props = withDefaults(
   { soon: () => [], origen: 'configurador' }
 );
 
-const STORAGE_KEY = 'alacarta:monta';
+const STORAGE_KEY = 'entremesas:monta';
 type NumKey = keyof typeof QUOTE_LIMITS;
 
 /* ── La carta ──────────────────────────────────────────────────────── */
@@ -628,7 +628,7 @@ async function copyLink() {
     <aside v-if="ready" id="mt-ticket" class="mt__aside" aria-labelledby="mt-ticket-title">
       <div class="tk">
         <div class="tk__head">
-          <p id="mt-ticket-title" class="tk__brand">alaCarta</p>
+          <p id="mt-ticket-title" class="tk__brand">Entremesas</p>
           <p class="tk__meta">Tu cuenta</p>
           <p class="tk__meta">{{ metaLine }}</p>
         </div>

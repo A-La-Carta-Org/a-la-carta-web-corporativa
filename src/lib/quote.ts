@@ -1,5 +1,5 @@
 /**
- * Lógica del configurador «Monta tu alaCarta» (docs/auditoria/09 y 10 · D5). Módulo PURO: sin
+ * Lógica del configurador «Monta tu Entremesas» (docs/auditoria/09 y 10 · D5). Módulo PURO: sin
  * DOM, sin Vue, sin fechas. Entra una configuración y sale el ticket: líneas, subtotal mensual,
  * total de 12 meses, pagos únicos, lo que va «en tu propuesta» y avisos.
  *
@@ -70,7 +70,7 @@ export interface QuoteConfig {
   migracion: boolean;
   /** Se apunta a locales fundadores */
   fundador: boolean;
-  /** Ya tiene TPV y solo quiere gestión o web (sin plan de alaCarta) */
+  /** Ya tiene TPV y solo quiere gestión o web (sin plan de Entremesas) */
   sinTpv: boolean;
 }
 
@@ -355,7 +355,7 @@ export const quote = (input: Partial<QuoteConfig>): Quote => {
     const ignored = c.modules.filter((m) => !STANDALONE_MODULES.includes(m));
     if (ignored.length) {
       notices.push(
-        `${ignored.map((m) => moduleNames[m]).join(', ')}: van sobre un plan de alaCarta. Quita «Ya tengo TPV» para sumarlos.`
+        `${ignored.map((m) => moduleNames[m]).join(', ')}: van sobre un plan de Entremesas. Quita «Ya tengo TPV» para sumarlos.`
       );
     }
   } else {

@@ -2,7 +2,7 @@
 
 Análisis en modo lectura de `~/proyectos/ofasty/ofasty-web-corporativa`, realizado el 16 de
 noviembre de 2026. No se ha modificado ni copiado nada de ese proyecto. Sirve para entender el
-contexto de negocio y decidir qué replantear en alaCarta.
+contexto de negocio y decidir qué replantear en Entremesas.
 
 ## 1. Qué es y qué vende
 
@@ -79,7 +79,7 @@ marca y color que no se pueden reutilizar.
 6. **Complejidad técnica** (medios, escenas, i18n) desproporcionada para una web corporativa.
 7. Varias soluciones "próximamente" visibles en la web (Ofasty App, Uber Eats, Just Eat).
 
-## 7. Qué no conviene replicar en alaCarta
+## 7. Qué no conviene replicar en Entremesas
 
 - El modelo "plan de otro + módulos nuestros".
 - Vender servicios (web del restaurante, horas presenciales) al mismo nivel que el producto.
@@ -87,7 +87,7 @@ marca y color que no se pueden reutilizar.
 - Hardware como sección de primer nivel.
 - Naranja, Figtree, logotipo, nombre de componentes y cualquier texto literal.
 - Internacionalización desde el día uno (coste alto, valor bajo en fase de lanzamiento).
-- Página de "Cómo funciona" separada: en alaCarta el flujo del servicio está en la home.
+- Página de "Cómo funciona" separada: en Entremesas el flujo del servicio está en la home.
 
 ## 8. Qué sí se ha tomado como aprendizaje (reimplementado desde cero)
 
@@ -101,7 +101,7 @@ marca y color que no se pueden reutilizar.
 
 ## 9. Oportunidades detectadas
 
-- Presentar alaCarta como **plataforma** con backoffice propio, multiempresa y multilocal.
+- Presentar Entremesas como **plataforma** con backoffice propio, multiempresa y multilocal.
 - **Precio simple y público** sin comisiones, frente al modelo fragmentado.
 - Estructurar la web por **flujo del servicio** y por **tipo de local**, no por catálogo.
 - Identidad **monocroma y sobria** que ningún competidor español usa.

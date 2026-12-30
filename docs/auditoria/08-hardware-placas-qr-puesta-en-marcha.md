@@ -3,7 +3,7 @@
 **Estado:** hecho (fase 3, 17-11-2026) · **Prioridad:** 2 · **Depende de:** 01, 02, 10 (D8)
 
 El hostelero no compra "software", compra **que el lunes el local funcione**. La familia
-"Equipamiento y servicios" convierte a alaCarta en llave en mano sin perder la promesa "funciona
+"Equipamiento y servicios" convierte a Entremesas en llave en mano sin perder la promesa "funciona
 con lo que tienes". Mensaje de la familia: **"Te lo dejamos funcionando."**
 
 ## Hardware · `/hardware` (NUEVA, enlace de primer nivel)
@@ -34,7 +34,7 @@ con lo que tienes". Mensaje de la familia: **"Te lo dejamos funcionando."**
 
 - **H1**: "Placas QR para tus mesas, que no se despegan ni caducan."
 - **Por qué existe la página**: es un producto físico tangible, barato y muy visual; es la forma
-  más fácil de **empezar con alaCarta** (carta QR en el plan Esencial + placas) y una búsqueda con
+  más fácil de **empezar con Entremesas** (carta QR en el plan Esencial + placas) y una búsqueda con
   intención de compra ("placas qr mesas restaurante", "expositor qr nfc").
 - **Contenido**:
   - **Vista previa configurable** (D8): material (metacrilato negro / blanco / madera), formato

@@ -1,10 +1,10 @@
 /**
- * El ecosistema de alaCarta: familias, productos (soluciones) y entradas de equipamiento. Fuente
+ * El ecosistema de Entremesas: familias, productos (soluciones) y entradas de equipamiento. Fuente
  * única de su copy: el menú, el pie, la home, el índice de soluciones, precios, novedades y cada
  * página de producto leen de aquí.
  *
  * Todo forma parte de un mismo sistema: comparten la carta, los precios, las mesas, los clientes,
- * los usuarios y los datos. Esa es la idea que vende alaCarta y la que esta estructura refleja.
+ * los usuarios y los datos. Esa es la idea que vende Entremesas y la que esta estructura refleja.
  *
  * Honestidad estructural (docs/auditoria/01 §4):
  * - `status` dice si un producto está disponible, en piloto o en camino. Solo se enseña el chip
@@ -886,7 +886,7 @@ export const solutions: Solution[] = [
       },
       {
         q: '¿Cuánto cuesta por pedido?',
-        a: 'alaCarta no cobra comisión por pedido. Pagas la cuota fija y las comisiones de tu pasarela de pago.',
+        a: 'Entremesas no cobra comisión por pedido. Pagas la cuota fija y las comisiones de tu pasarela de pago.',
       },
       {
         q: '¿Puedo tener precios distintos para take away?',
@@ -1128,7 +1128,7 @@ export const solutions: Solution[] = [
     description:
       'Fidelización para hostelería: fichas de cliente a partir de reservas, pedidos y pagos, puntos digitales, campañas por correo y segmentos por hábitos.',
     intro:
-      'Las reservas, los pedidos online y los pagos en mesa ya dicen quién es cada cliente. alaCarta lo guarda en una ficha y te deja premiar a quien vuelve sin tarjetas de cartón ni sorteos.',
+      'Las reservas, los pedidos online y los pagos en mesa ya dicen quién es cada cliente. Entremesas lo guarda en una ficha y te deja premiar a quien vuelve sin tarjetas de cartón ni sorteos.',
     mockup: 'clientes',
     heroVariant: 'device',
     replaces: [
@@ -1315,7 +1315,7 @@ export const solutions: Solution[] = [
       },
       {
         q: '¿Puedo contratar la web sin cambiar de TPV?',
-        a: 'Sí. Es una buena forma de empezar. Mantenemos tu carta en alaCarta y, si más adelante añades el TPV o la carta QR, todo usa ya la misma carta.',
+        a: 'Sí. Es una buena forma de empezar. Mantenemos tu carta en Entremesas y, si más adelante añades el TPV o la carta QR, todo usa ya la misma carta.',
       },
     ],
     closingTitle: 'Ver cómo quedaría la web de tu local',
@@ -1458,7 +1458,7 @@ export const solutions: Solution[] = [
       },
       {
         q: '¿Y la contabilidad?',
-        a: 'Compras, facturas de proveedor, tesorería y contabilidad van en el ERP de alaCarta, que está en camino. Mientras tanto, el backoffice exporta ventas y cierres para tu gestoría.',
+        a: 'Compras, facturas de proveedor, tesorería y contabilidad van en el ERP de Entremesas, que está en camino. Mientras tanto, el backoffice exporta ventas y cierres para tu gestoría.',
       },
       {
         q: '¿Se pueden comparar locales?',
@@ -1477,11 +1477,11 @@ export const solutions: Solution[] = [
     family: 'gestion',
     icon: 'erp',
     status: 'en-camino',
-    statusNote: 'En preparación para alaCarta, sin fecha cerrada.',
+    statusNote: 'En preparación para Entremesas, sin fecha cerrada.',
     navLabel: 'ERP',
     name: 'ERP para hostelería',
     tagline: 'Compras, proveedores, stock, facturas y contabilidad.',
-    title: 'Compras, proveedores, facturas y contabilidad, sin salir de alaCarta',
+    title: 'Compras, proveedores, facturas y contabilidad, sin salir de Entremesas',
     seoTitle: 'ERP para hostelería: compras, stock y facturación',
     description:
       'ERP para restaurantes y grupos: proveedores, compras, almacén, facturas a empresas, tesorería, contabilidad y modelos de IVA, con acceso para tu gestoría.',
@@ -1638,7 +1638,7 @@ export const solutions: Solution[] = [
       },
       {
         title: 'Quien no quiere cambiar de TPV',
-        text: 'Equipo y RRHH funciona por su cuenta. Es una buena forma de empezar con alaCarta.',
+        text: 'Equipo y RRHH funciona por su cuenta. Es una buena forma de empezar con Entremesas.',
       },
       {
         title: 'Tu gestoría',
@@ -1693,7 +1693,7 @@ export const solutions: Solution[] = [
         a: 'No. Prepara las variables del mes (horas, extras, ausencias) para tu gestoría y reparte las nóminas en PDF a cada persona. El cálculo lo hace tu gestoría.',
       },
       {
-        q: '¿Puedo usarlo sin el TPV de alaCarta?',
+        q: '¿Puedo usarlo sin el TPV de Entremesas?',
         a: 'Sí. Equipo y RRHH funciona por su cuenta y es una buena forma de empezar. Cuando añadas el TPV, se conectan.',
       },
       {

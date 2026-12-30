@@ -13,7 +13,7 @@ Ninguna mención a GestiTec, Ofasty ni Beply en `src/` ni en `dist/`. Docs 02-13
   de conversión, pie nuevo con integraciones.
 - **Demos jugables** (islas Vue, < 9 KB gzip cada una): simulador del servicio, carta QR de La Plaza
   (escaneable), "un cambio, todos los canales", mapa interactivo, llamada con IA (sin audio), vista
-  previa de placa, comprobador de equipo, configurador "Monta tu alaCarta" y calculadora de comisiones.
+  previa de placa, comprobador de equipo, configurador "Monta tu Entremesas" y calculadora de comisiones.
 - **Precios**: plan Total 159 € (135 € anual) + complementos orientativos, configurador con ticket y
   URL compartible, comparativa con fuentes, locales fundadores (20 plazas, sin contadores).
 - **Embudo**: formulario en 3 pasos con modo "te llamamos", precarga desde configurador/comprobador/
@@ -56,7 +56,7 @@ escandallos, Perfil de Google, IA telefónica), variantes de demo por sector (D1
 mitades, D2 multilocal), sincronía del simulador entre dispositivos (necesita API), Lighthouse.
 
 **Retoques del orquestador fuera de los subagentes**: "módulo de gestión" → "backoffice" en la FAQ de
-pubs; plan Grupos y `/por-que-alacarta` matizados (multiempresa y API "en camino"); líneas de estado
+pubs; plan Grupos y `/por-que-entremesas` matizados (multiempresa y API "en camino"); líneas de estado
 de 06 y 07 actualizadas.
 
 ---
@@ -102,7 +102,7 @@ de 06 y 07 actualizadas.
   "no calcula nóminas", "no lo anunciamos como certificado", IA solo pedidos para recoger). Corregido
   "módulo de gestión" → "backoffice" en `sectors.ts` (FAQ de pubs).
 - **Pendientes**: LeadForm sin `modo/origen/motivo` ni redirección a `/gracias` (fase 6); "Monta tu
-  alaCarta" apunta a `/precios#modulos` (fase 5); títulos/descripciones largos en páginas antiguas
+  Entremesas" apunta a `/precios#modulos` (fase 5); títulos/descripciones largos en páginas antiguas
   (fase 10); tabla de precios a 390 px con scroll horizontal (rediseño fase 5).
 - **Capturas**: `docs/auditoria/capturas/fase-1/` (40 PNG).
 - **npm test**: verde (52 páginas, sin enlaces rotos, 0 errores/avisos).
@@ -233,7 +233,7 @@ de 06 y 07 actualizadas.
 - **Revisión del orquestador**: capturas de precarga desde configurador (390), paso 2 (1440) y
   CtaBand (390) correctas; grep limpio.
 - **Para Jordi**: endpoint de formularios y buzón; teléfono comercial; zona de visitas; herramienta
-  de agenda; analítica que escuche `alacarta:conversion`; lead magnets con correo (necesitan endpoint).
+  de agenda; analítica que escuche `entremesas:conversion`; lead magnets con correo (necesitan endpoint).
 - **Capturas**: `docs/auditoria/capturas/fase-6/` (42 PNG).
 - **npm test**: verde (check, lint, quote 17/17, lead 10/10, 52 páginas, enlaces).
 
@@ -283,7 +283,7 @@ de 06 y 07 actualizadas.
   anuncia; FAQ de grupos corregida (multiempresa llega con el ERP, en camino).
 - **Revisión del orquestador**: corregidas dos afirmaciones que contradecían esa FAQ: plan Grupos en
   `pricing.ts` ("Multiempresa: varias sociedades (con el ERP, en camino)", "API e integraciones
-  (en camino)") y `/por-que-alacarta` ("Multilocal desde el primer día; varias sociedades con el
+  (en camino)") y `/por-que-entremesas` ("Multilocal desde el primer día; varias sociedades con el
   ERP, que está en camino"). Capturas de hero de pubs (modo noche), "un día" de pizzerías (390) y
   configuración de bares correctas.
 - **Para Jordi**: validar los presets por sector (son precio público orientativo en cada página);
@@ -296,11 +296,11 @@ de 06 y 07 actualizadas.
 
 ## Fase 9 · Recursos, empresa y legal — hecha (17-11-2026, 03:45)
 
-- **Qué se hizo**: `/recursos` en 3 bloques (Aprende, Herramientas, Ayuda) + "Sobre alaCarta".
+- **Qué se hizo**: `/recursos` en 3 bloques (Aprende, Herramientas, Ayuda) + "Sobre Entremesas".
   Esquema de guías con `reviewedAt`, `moments`, `cta`. **3 guías nuevas** con fuentes:
   registro de jornada (RD de registro digital **no aprobado ni publicado**, comprobado el
   17-11-2026), cómo abrir un restaurante, canal propio o agregadores. Enlazadas desde productos,
-  momentos ("Para leer con calma") y calculadora. `/por-que-alacarta` reescrita ("un solo sistema y no
+  momentos ("Para leer con calma") y calculadora. `/por-que-entremesas` reescrita ("un solo sistema y no
   siete herramientas"; "Quién hay detrás" preparado y oculto hasta que haya datos en `TEAM`).
   `/locales-fundadores` + "a quién buscamos". `/novedades` completa desde `status` y conexiones, sin
   fechas inventadas. Integraciones en `src/data/integrations.ts` (sin logos) en `/soluciones#integraciones`

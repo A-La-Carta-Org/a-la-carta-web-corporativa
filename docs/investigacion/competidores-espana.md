@@ -401,7 +401,7 @@ Cada dato va etiquetado:
 
 ### Diseño
 - [HECHO] Fotografía de ambiente real (camareros, terraza), capturas de terminal y móvil, "zona de barra naranja" en alt (acento naranja posible). Logos repetidos.
-- [HIPÓTESIS] Estética editorial, limpia, tipografía grande; referencia útil para alaCarta.
+- [HIPÓTESIS] Estética editorial, limpia, tipografía grande; referencia útil para Entremesas.
 
 ---
 
@@ -515,12 +515,12 @@ Cada dato va etiquetado:
 
 ---
 
-## 15. Oportunidades de diferenciación para alaCarta (plataforma integral, monocromática/minimalista)
+## 15. Oportunidades de diferenciación para Entremesas (plataforma integral, monocromática/minimalista)
 
 Todas son **[CONCLUSIÓN]** o **[HIPÓTESIS]** derivadas de lo anterior.
 
 ### Posicionamiento y mensaje
-1. **Huir del claim "todo en uno"** (saturado). Alternativas de territorio libre: *claridad*, *calma*, *orden*, *un precio, sin letra pequeña*. Last ya roza "control & calma"; Qamarero "menos caos"; pero ninguno lo encarna visualmente. alaCarta puede **ser** la calma (diseño) además de decirla.
+1. **Huir del claim "todo en uno"** (saturado). Alternativas de territorio libre: *claridad*, *calma*, *orden*, *un precio, sin letra pequeña*. Last ya roza "control & calma"; Qamarero "menos caos"; pero ninguno lo encarna visualmente. Entremesas puede **ser** la calma (diseño) además de decirla.
 2. **Hero con una promesa verificable** en lugar de superlativos ("el mejor", "el más completo", "líder"). Ejemplo de tono (hipótesis): "TPV, comandero, carta QR, cocina y reservas. Un precio. Sin instalación." Honei demuestra que las frases cortas y concretas funcionan en este sector.
 3. **Lenguaje en segunda persona cercana, sin mayúsculas ni exclamaciones**, frente al "usted" de ICG/Cuiner y el grito de Numier.
 
@@ -528,14 +528,14 @@ Todas son **[CONCLUSIÓN]** o **[HIPÓTESIS]** derivadas de lo anterior.
 4. **Precio público, único y realmente completo**: el mercado o es barato-pero-fragmentado (Ágora 34 € sin hardware/servicios; Last 50 € + 500 € + KDS + comisiones) o caro-pero-completo (Qamarero 99-119 €). Hay hueco para un **"todo incluido" entre 59-89 €/mes por local con KDS, QR y reservas dentro, 0 € de instalación y 0 % de comisión en QR** [HIPÓTESIS de posicionamiento, no de coste].
 5. **Una sola página de precios coherente** (sin tachados, sin contadores de plazas, sin FAQ que contradiga la tabla). La coherencia es diferencial porque Last y Qamarero fallan en ello.
 6. **Autoservicio real**: alta online y prueba gratuita sin demo obligatoria. Casi todos exigen "Agenda una demo"; solo Glop ("Pruébalo gratis"), Numier y Sinqro ("Sin tarjeta. Sin compromiso.") lo insinúan.
-7. **Sin distribuidores como intermediario de precio**: la opacidad de Revo/ICG/Cuiner/Numier es su canal; alaCarta puede explicitar "lo que ves es lo que pagas".
+7. **Sin distribuidores como intermediario de precio**: la opacidad de Revo/ICG/Cuiner/Numier es su canal; Entremesas puede explicitar "lo que ves es lo que pagas".
 
 ### Producto y arquitectura de la web
 8. **Estructura por flujo de servicio, no por catálogo de módulos**: "Reserva → Mesa → Comanda → Cocina → Cuenta → Cierre". Qamarero lo hace en su landing de restaurantes (01 Sala / 02 Cocina / 03 Caja) pero lo entierra bajo 40 módulos. Hacerlo la columna vertebral de la home.
 9. **Menú mínimo** (p. ej. Producto · Precios · Clientes · Ayuda · Entrar), frente a los megamenús de Qamarero, Glop, Numier, Yurest.
 10. **Landings por momento vital** (abro mi local / cambio de TPV / abro el segundo local) además de por tipo de local: hueco casi vacío.
-11. **Tratar Verifactu con sobriedad**: una página clara con fechas y qué hace alaCarta, sin banners de urgencia. Todos lo usan como miedo; la calma vuelve a ser diferencial.
-12. **Multiplataforma + offline explicados en una frase**: Tipsi (híbrido) y Glop (offline) ganan con ello frente a cloud puro; Revo pierde por iOS-only. Si alaCarta funciona en cualquier tablet/Android/iOS con modo offline, decirlo en el hero o justo debajo.
+11. **Tratar Verifactu con sobriedad**: una página clara con fechas y qué hace Entremesas, sin banners de urgencia. Todos lo usan como miedo; la calma vuelve a ser diferencial.
+12. **Multiplataforma + offline explicados en una frase**: Tipsi (híbrido) y Glop (offline) ganan con ello frente a cloud puro; Revo pierde por iOS-only. Si Entremesas funciona en cualquier tablet/Android/iOS con modo offline, decirlo en el hero o justo debajo.
 
 ### Diseño
 13. **Monocromo como señal de confianza y de "producto serio"**: ningún competidor lo usa. Riesgo: parecer frío en un sector hedonista → compensar con **fotografía real de sala/cocina** (como Honei) y tipografía grande, nunca con ilustraciones genéricas ni mockups flotantes.
@@ -544,8 +544,8 @@ Todas son **[CONCLUSIÓN]** o **[HIPÓTESIS]** derivadas de lo anterior.
 16. **Vídeo corto de 30-60 s de un servicio real** (sin voz en off de marketing). Casi nadie usa vídeo en home (solo Qamarero, y es promocional).
 
 ### Riesgos a vigilar [HIPÓTESIS]
-- Ágora (34 €) y Foodeo (34,90 €) fijan el suelo de precio percibido; alaCarta debe justificar su precio con "incluye KDS, QR, reservas e instalación" de forma visible.
-- Last y Qamarero iterarán rápido (60 updates/año declaradas por Last); la ventaja de alaCarta debe ser de **claridad y experiencia**, no de número de funciones.
+- Ágora (34 €) y Foodeo (34,90 €) fijan el suelo de precio percibido; Entremesas debe justificar su precio con "incluye KDS, QR, reservas e instalación" de forma visible.
+- Last y Qamarero iterarán rápido (60 updates/año declaradas por Last); la ventaja de Entremesas debe ser de **claridad y experiencia**, no de número de funciones.
 - Cegid (Revo) y posibles compras (Sipay compró Pikotea y Sipos; Teya en España) indican consolidación: la independencia y el trato directo pueden venderse como valor.
 
 ---

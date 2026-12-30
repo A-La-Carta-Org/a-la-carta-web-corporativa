@@ -93,7 +93,7 @@ const screens: Partial<Record<SolutionSlug, 'comandero' | 'cocina' | 'caja'>> = 
 const pantalla = screens[s.slug];
 const tryCta = demoCta(s.demo, origen, undefined, { pantalla });
 const configure = {
-  label: 'Monta tu alaCarta',
+  label: 'Monta tu Entremesas',
   href: ctaHref({ to: 'precios', add: s.slug, origen, hash: 'monta' }),
 };
 const calculator = {
@@ -118,9 +118,9 @@ const demoTexts: Partial<Record<NonNullable<Solution['demo']>, string>> = {
 
 const jsonLd =
   s.schemaType === 'service'
-    ? serviceJsonLd({ name: `${s.name} · alaCarta`, description: s.description, path })
+    ? serviceJsonLd({ name: `${s.name} · Entremesas`, description: s.description, path })
     : softwareJsonLd({
-        name: `${s.name} · alaCarta`,
+        name: `${s.name} · Entremesas`,
         description: s.description,
         path,
         os: s.family === 'gestion' ? 'Web' : 'Web, Android, iOS',
@@ -291,7 +291,7 @@ const jsonLd =
         <SectionHeader
           eyebrow="Datos del sector"
           title="Por qué importa"
-          text="Cifras del mercado con su fuente. No son datos de clientes de alaCarta."
+          text="Cifras del mercado con su fuente. No son datos de clientes de Entremesas."
         />
         <ProofPoints items={s.proofPoints} />
       </div>

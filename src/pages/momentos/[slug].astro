@@ -249,7 +249,7 @@ const guides = await getCollection(
           <div class="mo-compare__row is-head" role="row">
             <span role="columnheader">Lo que necesitas</span>
             <span role="columnheader">Lo habitual hoy</span>
-            <span role="columnheader">Con alaCarta</span>
+            <span role="columnheader">Con Entremesas</span>
           </div>
           {compareRows.map((r) => (
             <div class="mo-compare__row" role="row">
@@ -261,7 +261,7 @@ const guides = await getCollection(
                 {r.before}
               </span>
               <span role="cell" class="mo-compare__after">
-                <span class="mo-compare__tag">Con alaCarta</span>
+                <span class="mo-compare__tag">Con Entremesas</span>
                 <span class="mo-compare__value">
                   <Icon name="check" size={16} />
                   {r.item && r.item.status === 'disponible' ? (

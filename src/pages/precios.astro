@@ -1,6 +1,6 @@
 ---
 /**
- * Precios (docs/auditoria/09): planes, «Monta tu alaCarta» (D5), comparativa con herramientas
+ * Precios (docs/auditoria/09): planes, «Monta tu Entremesas» (D5), comparativa con herramientas
  * sueltas (rangos públicos con fuente), calculadora de comisiones reducida (D6), módulo a
  * módulo, complementos, equipamiento y servicios, cero comisiones, locales fundadores y FAQ.
  * Todas las cifras salen de src/data/pricing.ts; la cuenta del configurador, de src/lib/quote.ts.
@@ -80,11 +80,11 @@ const included = (slug: string, isSolution: boolean, plan: (typeof plans)[number
 const description = `Planes por local y mes, sin permanencia ni comisiones: ${plans
   .filter((p) => p.monthly !== null && p.available)
   .map((p) => `${p.name} ${fmtPrice(p.monthly as number)}`)
-  .join(', ')}. Monta tu alaCarta y mira tu cuenta al momento.`;
+  .join(', ')}. Monta tu Entremesas y mira tu cuenta al momento.`;
 ---
 
 <BaseLayout
-  title={`Precios de alaCarta: desde ${fmtPrice(FROM_PRICE)}/mes, sin comisiones`}
+  title={`Precios de Entremesas: desde ${fmtPrice(FROM_PRICE)}/mes, sin comisiones`}
   description={description}
   path="/precios"
   jsonLd={[breadcrumbJsonLd(crumbs), faqJsonLd(pricingFaqs)]}
@@ -113,7 +113,7 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
   <section class="section has-rule" id="monta">
     <div class="container">
       <SectionHeader
-        eyebrow="Monta tu alaCarta"
+        eyebrow="Monta tu Entremesas"
         title="Pide a la carta y mira el ticket"
         text="Marca lo que necesitas, como en una carta. El ticket se escribe solo, te dice qué plan te sale más barato y lo puedes compartir o recibir por correo."
       />
@@ -126,7 +126,7 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
   <section class="section has-rule" id="comparativa">
     <div class="container">
       <SectionHeader
-        eyebrow="Herramientas sueltas o alaCarta"
+        eyebrow="Herramientas sueltas o Entremesas"
         title="Lo que cuesta montarlo por piezas"
         text="Lo que se paga en el mercado por cada pieza contratada por separado, con precios públicos. Un mismo restaurante suele juntar cuatro o cinco de estas cuotas, más las comisiones."
       />
@@ -136,7 +136,7 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
             <tr>
               <th scope="col">Pieza</th>
               <th scope="col">Por separado</th>
-              <th scope="col">En alaCarta</th>
+              <th scope="col">En Entremesas</th>
             </tr>
           </thead>
           <tbody>
@@ -149,7 +149,7 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
                   <span class="num cmp__market">{r.market}</span>
                   <span class="cmp__source">Fuente: {r.source}.</span>
                 </td>
-                <td data-label="En alaCarta">{r.alacarta}</td>
+                <td data-label="En Entremesas">{r.entremesas}</td>
               </tr>
             ))}
           </tbody>
@@ -158,7 +158,7 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
               <th scope="row" data-label="Todo junto">
                 Todo junto, conectado
               </th>
-              <td colspan="2" data-label="En alaCarta">
+              <td colspan="2" data-label="En Entremesas">
                 {completoLine}
               </td>
             </tr>
@@ -455,7 +455,7 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
         <SectionHeader
           eyebrow="Locales fundadores"
           title={`${FOUNDER_SPOTS} locales para construirlo con ellos`}
-          text="alaCarta es nuevo y no tiene clientes que enseñarte todavía. A los primeros locales que lo usen en su servicio y nos cuenten qué falla les damos condiciones de fundador. Son plazas reales, sin cuenta atrás ni fecha límite."
+          text="Entremesas es nuevo y no tiene clientes que enseñarte todavía. A los primeros locales que lo usen en su servicio y nos cuenten qué falla les damos condiciones de fundador. Son plazas reales, sin cuenta atrás ni fecha límite."
         />
         <div class="founders__actions">
           <a
@@ -487,7 +487,7 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
     title="¿Qué plan te encaja?"
     text="En la demo repasamos tu local y te decimos qué necesitas de verdad. La propuesta llega por escrito, con el precio cerrado."
     calcLink={{
-      label: 'Monta tu alaCarta',
+      label: 'Monta tu Entremesas',
       href: '#monta',
       text: 'Está en esta misma página: elige las piezas y mira el precio al momento.',
     }}

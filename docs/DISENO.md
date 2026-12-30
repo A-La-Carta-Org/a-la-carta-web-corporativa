@@ -2,17 +2,17 @@
 
 ## 1. Identidad
 
-**Nombre**: alaCarta. Escrito siempre con la C mayúscula y el resto en minúscula, también al
-principio de frase. Lectura: "a la carta", es decir, eliges los módulos que necesitas.
+**Nombre**: Entremesas, con la E mayúscula y el resto en minúscula. Hasta el 30/12/2026 se llamó
+"alaCarta"; se cambió porque alacarta.com es de otros.
 
 **Símbolo**: una rejilla de 2×2 módulos con esquinas suaves, uno relleno y tres en contorno.
 Significa "elige tus módulos" y funciona a 16 px. Está en `src/components/ui/Logo.astro` y en
-`public/brand/alacarta-mark.svg`. Versión horizontal (símbolo + palabra) en
-`public/brand/alacarta-logo.svg` y PNG generados con `npm run build:brand`.
+`public/brand/entremesas-mark.svg`. Versión horizontal (símbolo + palabra) en
+`public/brand/entremesas-logo.svg` y PNG generados con `npm run build:brand`.
 
-**Palabra**: "alaCarta" en Manrope semibold, tracking −3,5 %.
+**Palabra**: "Entremesas" en Manrope semibold, tracking −3,5 %.
 
-**Dominio previsto**: alacarta.com. Subdominios en `docs/ARQUITECTURA.md`.
+**Dominio previsto**: entremesas.app. Subdominios en `docs/ARQUITECTURA.md`.
 
 ## 2. Principios
 

@@ -39,7 +39,7 @@ const heads = [
     v: 'demo',
     eyebrow: 'Solicitar demo',
     title: 'Vamos a ver tu local',
-    lead: `Una videollamada de ${DEMO_MINUTES} minutos, sin guion comercial: miramos cómo trabajas y te enseñamos cómo quedaría con alaCarta.`,
+    lead: `Una videollamada de ${DEMO_MINUTES} minutos, sin guion comercial: miramos cómo trabajas y te enseñamos cómo quedaría con Entremesas.`,
   },
   {
     v: 'llamada',
@@ -101,8 +101,8 @@ const after = [
 ---
 
 <BaseLayout
-  title="Solicitar una demo de alaCarta"
-  description={`Pide una demo de alaCarta o que te llamemos: ${DEMO_MINUTES} minutos con tu caso, propuesta por escrito y ${TRIAL_DAYS} días de prueba sin tarjeta.`}
+  title="Solicitar una demo de Entremesas"
+  description={`Pide una demo de Entremesas o que te llamemos: ${DEMO_MINUTES} minutos con tu caso, propuesta por escrito y ${TRIAL_DAYS} días de prueba sin tarjeta.`}
   path="/solicitar-demo"
   jsonLd={breadcrumbJsonLd(crumbs)}
   headerVariant="minimal"
@@ -128,7 +128,7 @@ const after = [
           );
         }
         set(q.get('modo'));
-        window.addEventListener('alacarta:lead-modo', function (e) {
+        window.addEventListener('entremesas:lead-modo', function (e) {
           set(e.detail);
         });
       })();

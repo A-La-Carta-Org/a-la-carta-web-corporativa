@@ -135,7 +135,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: '¿Cobráis comisión por pedidos, reservas o pagos por QR?',
-        a: 'No. alaCarta cobra una cuota fija por local y módulo. Las únicas comisiones que verás son las de tu pasarela de pago o tu banco, que no pasan por nosotros.',
+        a: 'No. Entremesas cobra una cuota fija por local y módulo. Las únicas comisiones que verás son las de tu pasarela de pago o tu banco, que no pasan por nosotros.',
       },
       {
         q: '¿Hay periodo de prueba?',
@@ -183,17 +183,17 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: '¿Qué es un local fundador?',
-        a: `Uno de los ${FOUNDER_SPOTS} primeros locales que usan alaCarta en su servicio y nos cuentan qué falla. A cambio, precio bloqueado mientras siga, puesta en marcha presencial incluida y línea directa con producto. Sin cuenta atrás.`,
+        a: `Uno de los ${FOUNDER_SPOTS} primeros locales que usan Entremesas en su servicio y nos cuentan qué falla. A cambio, precio bloqueado mientras siga, puesta en marcha presencial incluida y línea directa con producto. Sin cuenta atrás.`,
       },
     ],
   },
   {
     id: 'empresa',
-    title: 'Sobre alaCarta',
+    title: 'Sobre Entremesas',
     text: 'Quiénes somos, en qué punto estamos y cómo trabajamos.',
     items: [
       {
-        q: '¿Qué es exactamente alaCarta?',
+        q: '¿Qué es exactamente Entremesas?',
         a: 'El ecosistema de gestión para hostelería: un solo sistema para la sala y la cocina (TPV, comandero, pantalla de cocina, carta QR), para tus clientes y canales (reservas, pedidos online, web, app propia y llamadas con IA), para la gestión (backoffice e informes, ERP, equipo y RRHH) y el equipamiento y la puesta en marcha. Todo comparte la misma carta, las mismas mesas y los mismos datos. Lo que aún está en camino se marca así en cada página.',
       },
       {
@@ -210,7 +210,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: '¿Tenéis clientes a los que pueda preguntar?',
-        a: 'Todavía no. alaCarta es nuevo y no vamos a enseñarte clientes, cifras ni opiniones que no existen. Por eso hay un programa de locales fundadores: los primeros que lo usan en su servicio, con condiciones a cambio de contarnos qué falla.',
+        a: 'Todavía no. Entremesas es nuevo y no vamos a enseñarte clientes, cifras ni opiniones que no existen. Por eso hay un programa de locales fundadores: los primeros que lo usan en su servicio, con condiciones a cambio de contarnos qué falla.',
       },
       {
         q: '¿Cómo es la demo?',
@@ -237,7 +237,7 @@ const pick = (q: string): Faq => {
 
 /** Las que se muestran en la home (docs/auditoria/03 §3.12), en este orden */
 export const homeFaqs: Faq[] = [
-  pick('¿Qué es exactamente alaCarta?'),
+  pick('¿Qué es exactamente Entremesas?'),
   pick('¿Tengo que contratarlo todo?'),
   pick('¿Puedo usar mi hardware?'),
   pick('¿Cobráis comisión por pedidos, reservas o pagos por QR?'),

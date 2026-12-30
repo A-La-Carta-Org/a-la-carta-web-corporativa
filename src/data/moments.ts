@@ -28,7 +28,7 @@ export interface Moment {
   icon: IconName;
   /** H1 */
   title: string;
-  /** ≤ 49 caracteres: con « | alaCarta» queda en ≤ 60 */
+  /** ≤ 49 caracteres: con « | Entremesas» queda en ≤ 60 */
   seoTitle: string;
   /** ≤ 155 caracteres */
   description: string;
@@ -41,7 +41,7 @@ export interface Moment {
   plan: { title: string; text: string; when?: string }[];
   planTitle: string;
   planText: string;
-  /** Abrir: checklist de apertura con lo que resuelve alaCarta marcado */
+  /** Abrir: checklist de apertura con lo que resuelve Entremesas marcado */
   checklist?: {
     title: string;
     text: string;
@@ -169,7 +169,7 @@ export const moments: Moment[] = [
         {
           text: 'Proveedores y primeras compras',
           covered: false,
-          note: 'Cosa tuya por ahora. El ERP de alaCarta, en camino, llevará compras y facturas de proveedor.',
+          note: 'Cosa tuya por ahora. El ERP de Entremesas, en camino, llevará compras y facturas de proveedor.',
         },
       ],
     },
@@ -249,7 +249,7 @@ export const moments: Moment[] = [
       },
       {
         title: 'Lo montamos en paralelo',
-        text: 'Preparamos alaCarta mientras sigues trabajando con tu TPV. Lo puedes probar una semana con el local abierto antes de cambiar.',
+        text: 'Preparamos Entremesas mientras sigues trabajando con tu TPV. Lo puedes probar una semana con el local abierto antes de cambiar.',
       },
       {
         title: 'Formamos al equipo',
@@ -451,7 +451,7 @@ export const moments: Moment[] = [
         a: 'Depende de cuántos pedidos y reservas pasen a tu canal. La calculadora de esta página hace la cuenta con tus números; en la demo la repasamos contigo.',
       },
       {
-        q: '¿Hay alguna comisión con alaCarta?',
+        q: '¿Hay alguna comisión con Entremesas?',
         a: 'No por pedido, reserva ni pago QR. Pagas la cuota fija y, si cobras online, la comisión de tu pasarela de pago, que no pasa por nosotros.',
       },
       {

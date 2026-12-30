@@ -36,16 +36,16 @@ const night = kind === 'tpv' && tpvMode === 'noche';
 const phones: MockupKey[] = ['comandero', 'carta', 'tienda-online', 'app'];
 const isPhone = phones.includes(kind);
 const urls: Partial<Record<MockupKey, string>> = {
-  tpv: `tpv.alacarta.com/${tpvMode === 'barra' || tpvMode === 'noche' ? 'barra' : tpvMode === 'mostrador' ? 'mostrador' : 'sala'}`,
-  kds: 'cocina.alacarta.com/pase',
-  reservas: 'app.alacarta.com/reservas',
-  backoffice: 'app.alacarta.com/carta',
-  'panel-ventas': 'app.alacarta.com',
-  clientes: 'app.alacarta.com/clientes',
+  tpv: `tpv.entremesas.app/${tpvMode === 'barra' || tpvMode === 'noche' ? 'barra' : tpvMode === 'mostrador' ? 'mostrador' : 'sala'}`,
+  kds: 'cocina.entremesas.app/pase',
+  reservas: 'app.entremesas.app/reservas',
+  backoffice: 'app.entremesas.app/carta',
+  'panel-ventas': 'app.entremesas.app',
+  clientes: 'app.entremesas.app/clientes',
   web: 'www.tulocal.es',
-  llamada: 'app.alacarta.com/llamadas',
-  erp: 'app.alacarta.com/compras',
-  rrhh: 'app.alacarta.com/equipo',
+  llamada: 'app.entremesas.app/llamadas',
+  erp: 'app.entremesas.app/compras',
+  rrhh: 'app.entremesas.app/equipo',
 };
 ---
 

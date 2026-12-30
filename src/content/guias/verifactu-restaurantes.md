@@ -44,7 +44,7 @@ En octubre de 2026 el Ministerio de Hacienda anunció su intención de aplazar l
 3. **Revisar los procesos de anulación y rectificación.** Con el nuevo sistema no se borra nada: se anula o se rectifica con un nuevo registro. El equipo debe saberlo.
 4. **Guardar los registros** durante el plazo de prescripción, como el resto de la documentación fiscal.
 
-## Qué hace alaCarta
+## Qué hace Entremesas
 
 La plataforma está diseñada para cumplir los requisitos del reglamento: registros encadenados y firmados, código QR en tickets y facturas, y preparación para la remisión a la Agencia Tributaria en la modalidad VeriFactu. Las anulaciones y rectificaciones quedan registradas con su motivo y su usuario, y el registro de actividad del backoffice muestra quién hizo cada cambio.
 

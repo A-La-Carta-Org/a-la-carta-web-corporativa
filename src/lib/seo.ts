@@ -25,7 +25,7 @@ export const organizationJsonLd = () => ({
   '@type': 'Organization',
   name: SITE_NAME,
   url: SITE_URL,
-  logo: `${SITE_URL}/brand/alacarta-logo.png`,
+  logo: `${SITE_URL}/brand/entremesas-logo.png`,
   description:
     'Ecosistema de gestión para hostelería: sala y cocina, clientes y canales propios, gestión del negocio y equipo, conectados en un solo sistema, con el equipamiento y la puesta en marcha.',
   areaServed: 'ES',

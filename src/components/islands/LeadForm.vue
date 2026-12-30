@@ -265,7 +265,7 @@ function setMode(m: 'demo' | 'llamada') {
   } catch {
     /* nada */
   }
-  window.dispatchEvent(new CustomEvent('alacarta:lead-modo', { detail: m }));
+  window.dispatchEvent(new CustomEvent('entremesas:lead-modo', { detail: m }));
   live.value = m === 'llamada' ? 'Formulario corto: te llamamos.' : 'Formulario completo de demo.';
   nextTick(() => {
     const id = m === 'llamada' ? 'lf-step-3-title' : `lf-step-${step.value}-title`;
@@ -769,7 +769,7 @@ const describedBy = (key: string, hint?: string) =>
               />
               <span>
                 He leído la <a href="/legal/privacidad">política de privacidad</a> y acepto que
-                alaCarta use estos datos para responder a mi solicitud.
+                Entremesas use estos datos para responder a mi solicitud.
               </span>
             </label>
             <Transition name="t-fade">

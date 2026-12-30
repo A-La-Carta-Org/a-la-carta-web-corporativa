@@ -5,7 +5,7 @@
 Base factual: informe sobre GestiTec (16-11-2026). **GestiTec Personal** está en producción y es
 completo. **GestiTec Negocio** (ERP) está construido en una rama, **sin desplegar**, pensado para
 pymes de servicios, **sin integración con TPV ni escandallos**. Ninguna de las dos tiene marca
-blanca: hay que crear una variante de build "alaCarta". La web **no menciona GestiTec**.
+blanca: hay que crear una variante de build "Entremesas". La web **no menciona GestiTec**.
 
 ## Backoffice e informes · `/soluciones/backoffice` (fusiona `/gestion` + `/informes`)
 
@@ -17,7 +17,7 @@ blanca: hay que crear una variante de build "alaCarta". La web **no menciona Ges
      comparativa entre locales, exportación. Maqueta de informes actual.
 - **Escandallos y coste por plato** se quedan aquí (no en el ERP): receta → coste → margen por
   plato, con stock de cocina descontado por venta. Es lo que más pide el sector (investigación B.3,
-  B.9). Estado: del producto alaCarta, por construir.
+  B.9). Estado: del producto Entremesas, por construir.
 - **Demo**: D2 "un cambio, todos los canales".
 - **Conexiones**: con todo; en especial ERP (*en camino*: ventas y compras cruzadas para margen
   real) y RRHH (*en camino*: coste de personal sobre ventas por hora).
@@ -28,7 +28,7 @@ blanca: hay que crear una variante de build "alaCarta". La web **no menciona Ges
 
 - **Nombre en la web**: "ERP para hostelería" en SEO; en el menú "ERP: compras, stock y
   facturación".
-- **H1**: "Compras, proveedores, facturas y contabilidad, sin salir de alaCarta."
+- **H1**: "Compras, proveedores, facturas y contabilidad, sin salir de Entremesas."
 - **Para quién**: el propietario que lleva la administración, el grupo con varias sociedades, y la
   **gestoría** (acceso gratuito: argumento de canal de prescripción ya previsto en negocio).
 - **Qué hace** (solo lo implementado en Negocio, según el informe):
@@ -48,8 +48,8 @@ blanca: hay que crear una variante de build "alaCarta". La web **no menciona Ges
   facturas a empresa emitidas desde el TPV; compras → coste de escandallo. **Todo "en camino"**
   hasta que exista. Mostrarlo en el diagrama con línea discontinua.
 - **Estado del producto**: `piloto` o `en-camino` hasta que Negocio esté desplegado con marca
-  alaCarta.
-- **Maqueta nueva**: `MockErp` (facturas de proveedor + stock) con el lenguaje visual de alaCarta
+  Entremesas.
+- **Maqueta nueva**: `MockErp` (facturas de proveedor + stock) con el lenguaje visual de Entremesas
   (no el de GestiTec).
 - **Precio**: complemento por empresa/sociedad, incluido en Total (09).
 
@@ -78,7 +78,7 @@ blanca: hay que crear una variante de build "alaCarta". La web **no menciona Ges
   camarero.
 - **No decir**: cumplimiento legal garantizado, biometría, app en tiendas, cálculo de nóminas.
 - **Estado**: el más maduro del ecosistema → candidato a `disponible` en cuanto exista la marca
-  alaCarta. **Puede venderse ya suelto** a locales que no cambian de TPV: puerta de entrada al
+  Entremesas. **Puede venderse ya suelto** a locales que no cambian de TPV: puerta de entrada al
   ecosistema (decisión de negocio).
 - **Maqueta nueva**: `MockRrhh` (cuadrante semanal con turnos de sala/cocina y fichajes del día).
 - **Precio**: complemento por local con tramo de empleados (09).
@@ -114,7 +114,7 @@ los criterios de este documento siguen sin marcar.
   bajo mínimo y valor del almacén a coste medio) y `MockRrhh` (cuadrante semanal publicado de
   sala, barra y cocina con el día de hoy marcado, libres y vacaciones, y fichajes de hoy por móvil
   o tablet con PIN). Proveedores y personas inventados como ejemplo de interfaz; lenguaje visual
-  de alaCarta.
+  de Entremesas.
 - ERP y RRHH con bloque «Pensado para» (`forWho`): propietario, grupos con varias sociedades y
   gestoría; RRHH con «Quien no quiere cambiar de TPV» (se vende suelto).
 - RRHH con datos del sector: rotación 63,8 % (Randstad Research, 2026), reemplazo 2.800–5.000 €

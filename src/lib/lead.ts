@@ -69,7 +69,7 @@ export const contactMotives = [
   {
     id: 'soporte',
     label: 'Soporte',
-    hint: 'Ya trabajas con alaCarta y necesitas ayuda',
+    hint: 'Ya trabajas con Entremesas y necesitas ayuda',
     icon: 'lifebuoy',
   },
   {
@@ -221,7 +221,7 @@ const parseEquipment = (raw: string) => {
   return { resumen: bits.filter(Boolean).join(' · '), resultado };
 };
 
-/** Productos que lleva siempre un plan de alaCarta (los marca el configurador por defecto) */
+/** Productos que lleva siempre un plan de Entremesas (los marca el configurador por defecto) */
 const BASE_PRODUCTS = ['tpv', 'comandero', 'cocina', 'carta-qr', 'backoffice'];
 
 export const parseLeadParams = (q: URLSearchParams, catalog: LeadCatalog): LeadContext => {

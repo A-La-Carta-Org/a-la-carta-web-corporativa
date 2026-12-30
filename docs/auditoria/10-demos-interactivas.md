@@ -5,7 +5,7 @@
 La web vende un **ecosistema conectado**. Una maqueta estática lo *dice*; una demo en la que el
 visitante toca el móvil y ve aparecer la comanda en cocina lo *demuestra*. Es lo que ningún
 competidor español hace en su web (todos piden demo con comercial o enseñan vídeo) y es la pieza
-que más diferencia a alaCarta mientras no haya prueba social.
+que más diferencia a Entremesas mientras no haya prueba social.
 
 Reglas comunes:
 
@@ -69,7 +69,7 @@ significa *un solo sistema*: no hay que sincronizar nada".
   el número de mesa y un enlace "Mira cómo lo recibe la cocina →" que abre `/demo` con la comanda ya
   cargada (parámetro en URL).
 - Pago en mesa simulado ("Pagar mi parte") con aviso "Simulación: no se cobra nada".
-- Banda inferior discreta: "Esta es una carta de ejemplo de alaCarta. ¿Quieres la tuya?" → enlace.
+- Banda inferior discreta: "Esta es una carta de ejemplo de Entremesas. ¿Quieres la tuya?" → enlace.
 - `noindex` (no es contenido para buscadores) pero enlazable y compartible.
 
 En escritorio, `/soluciones/carta-qr` muestra el QR a la izquierda ("Escanéalo con tu móvil: así lo
@@ -92,7 +92,7 @@ especialistas en IA telefónica) y cuesta solo minutos de llamada.
 
 Sin audio todavía: la transcripción animada sola ya funciona.
 
-## D5 · Configurador "Monta tu alaCarta"
+## D5 · Configurador "Monta tu Entremesas"
 
 **Dónde:** `/precios` (sección principal tras los planes) y enlazado desde cada solución y sector
 con preselección (`/precios?config=pizzeria`).
@@ -119,7 +119,7 @@ comisiones".
 Entradas: pedidos a domicilio al mes y ticket medio, % de comisión del agregador (por defecto 25 %,
 rango 14-35 % según la investigación), comensales con reserva por plataforma y coste por comensal,
 pagos con QR y % de comisión. Salida: **lo que pagas al año en comisiones** y "lo que pagarías con
-alaCarta" (cuota fija equivalente) en formato ticket. Nota honesta: "No todos tus pedidos se pasarán
+Entremesas" (cuota fija equivalente) en formato ticket. Nota honesta: "No todos tus pedidos se pasarán
 a tu canal propio; con que se pase un 30 %, ahorras X". Lead opcional: "Envíame el cálculo".
 
 ## D7 · Mapa del ecosistema

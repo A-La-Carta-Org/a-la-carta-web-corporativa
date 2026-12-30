@@ -54,7 +54,7 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.73.0"
   },
-  "description": "Web corporativa de alaCarta, plataforma integral de gestión para hostelería",
+  "description": "Web corporativa de Entremesas, plataforma integral de gestión para hostelería",
   "private": true,
   "overrides": {
     "svgo": {

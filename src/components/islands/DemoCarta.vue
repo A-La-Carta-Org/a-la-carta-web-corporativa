@@ -215,7 +215,7 @@ interface Line {
 }
 type View = 'carta' | 'sent' | 'pay' | 'paid';
 
-const STORE_KEY = 'alacarta-demo-carta';
+const STORE_KEY = 'entremesas-demo-carta';
 const ready = ref(false);
 const lang = ref<Lang>('es');
 const active = ref<string[]>([]);
@@ -800,10 +800,10 @@ function toggleFilter(id: string) {
           </div>
         </Transition>
 
-        <!-- Banda de alaCarta (siempre en español: es nuestra voz, no la del restaurante) -->
+        <!-- Banda de Entremesas (siempre en español: es nuestra voz, no la del restaurante) -->
         <aside v-if="!isEmbed" class="dc__promo" lang="es">
           <p>
-            Esta es una carta de ejemplo de alaCarta, de un restaurante ficticio. ¿Quieres la tuya,
+            Esta es una carta de ejemplo de Entremesas, de un restaurante ficticio. ¿Quieres la tuya,
             conectada con tu TPV?
           </p>
           <a :href="promoHref" class="link-arrow"

@@ -2,11 +2,11 @@
  * «La Plaza», el restaurante FICTICIO de todas las demos de la web (docs/auditoria/10). Fuente
  * única: la carta QR de ejemplo (D3), el simulador del servicio (D1), «un cambio, todos los
  * canales» (D2) y la llamada de ejemplo (D4) leen de aquí. Cambiar un plato aquí lo cambia en
- * todas, que es justo lo que alaCarta vende: una carta, un dato.
+ * todas, que es justo lo que Entremesas vende: una carta, un dato.
  *
  * Las islas Vue importan este módulo: que no importe nada pesado (ni `solutions.ts` ni iconos).
  * Precios en céntimos para no arrastrar decimales. Las cifras de «Números de hoy» son de un
- * restaurante inventado, no datos de clientes de alaCarta.
+ * restaurante inventado, no datos de clientes de Entremesas.
  */
 
 export type Lang = 'es' | 'en' | 'fr';

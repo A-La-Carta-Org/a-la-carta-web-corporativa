@@ -7,7 +7,7 @@
 La web actual vende **un software de sala** (TPV + módulos) con un buen argumento: "una carta, un
 dato, un cambio". La empresa que se quiere vender ahora es más grande:
 
-> **alaCarta es el ecosistema que hace funcionar un restaurante: lo que pasa en la sala, lo que
+> **Entremesas es el ecosistema que hace funcionar un restaurante: lo que pasa en la sala, lo que
 > entra por el teléfono y el móvil del cliente, lo que pasa en la oficina y el equipo, y el
 > equipamiento para que todo arranque. Todo conectado, con una cuota y un solo interlocutor.**
 
@@ -15,7 +15,7 @@ Tres consecuencias:
 
 1. **El producto no es el TPV, es la conexión.** Cada página debe enseñar *con qué se conecta* lo
    que vende, y la web debe **demostrarlo** (demos vivas) en vez de afirmarlo.
-2. **alaCarta vende software, equipamiento y servicio**, pero con una lógica única: "te lo
+2. **Entremesas vende software, equipamiento y servicio**, pero con una lógica única: "te lo
    dejamos funcionando". La decisión anterior de no vender hardware ni webs (heredada del análisis
    de Ofasty) se revisa: el problema de Ofasty no era vender servicios, era venderlos **sueltos y
    sobre la plataforma de otro**. Aquí todo cuelga de un sistema propio.
@@ -28,7 +28,7 @@ Tres consecuencias:
 | --- | --- |
 | **Para** | propietarios y gerentes de 1 a 15 locales de hostelería |
 | **Que** | pagan 4-7 herramientas sueltas, comisiones por sus propios clientes, y no ven el negocio entero |
-| **alaCarta es** | el ecosistema de gestión para hostelería |
+| **Entremesas es** | el ecosistema de gestión para hostelería |
 | **Que** | conecta sala, cocina, canales propios, gestión y equipo en un solo sistema, con una cuota fija, sin comisiones y llave en mano |
 | **A diferencia de** | TPV con módulos de terceros (integraciones que se rompen y cada una cobra), o suites caras y opacas |
 | **Porque** | un mismo dato (carta, mesa, cliente, venta, empleado) alimenta todo, y la web lo enseña funcionando |
@@ -49,29 +49,29 @@ se habla en lenguaje de local. "Todo en uno" está saturado en el mercado: evita
 
 | Familia | Producto (nombre en la web) | Slug | Origen técnico | Estado real hoy |
 | --- | --- | --- | --- | --- |
-| **Servicio en sala y cocina** | TPV | `/soluciones/tpv` | alaCarta (por construir) | Diseño |
-| | Comandero | `/soluciones/comandero` | alaCarta | Diseño |
-| | Pantalla de cocina | `/soluciones/cocina` | alaCarta | Diseño |
-| | Carta digital QR (pedido y pago en mesa) | `/soluciones/carta-qr` | alaCarta | Diseño |
-| **Clientes y canales** | Reservas | `/soluciones/reservas` | alaCarta | Diseño |
-| | Pedidos online (take away y reparto propio) | `/soluciones/pedidos-online` | alaCarta | Diseño |
-| | **App propia** (reservas y pedidos con tu marca) | `/soluciones/app-propia` | alaCarta (PWA) | Nuevo |
-| | **Llamadas con IA** | `/soluciones/llamadas-ia` | Proveedor de voz por decidir + herramientas alaCarta | Nuevo; en Ofasty el agente era de Beply |
-| | Clientes y fidelización | `/soluciones/clientes` | alaCarta | Diseño |
-| | **Web y presencia en Google** | `/soluciones/web-para-restaurantes` | Servicio alaCarta | Nuevo (Ofasty lo vendía) |
-| **Gestión del negocio** | **Backoffice e informes** (fusiona "Gestión" e "Informes") | `/soluciones/backoffice` | alaCarta | Diseño |
-| | **ERP**: compras, proveedores, stock, facturación, tesorería, contabilidad | `/soluciones/erp` | GestiTec Negocio con tema alaCarta | Construido en rama, **sin desplegar**; sin integración TPV |
-| | **Equipo y RRHH**: fichaje, turnos, vacaciones, nóminas para la gestoría | `/soluciones/rrhh` | GestiTec Personal con tema alaCarta | **En producción** (GestiTec); marca blanca por hacer |
+| **Servicio en sala y cocina** | TPV | `/soluciones/tpv` | Entremesas (por construir) | Diseño |
+| | Comandero | `/soluciones/comandero` | Entremesas | Diseño |
+| | Pantalla de cocina | `/soluciones/cocina` | Entremesas | Diseño |
+| | Carta digital QR (pedido y pago en mesa) | `/soluciones/carta-qr` | Entremesas | Diseño |
+| **Clientes y canales** | Reservas | `/soluciones/reservas` | Entremesas | Diseño |
+| | Pedidos online (take away y reparto propio) | `/soluciones/pedidos-online` | Entremesas | Diseño |
+| | **App propia** (reservas y pedidos con tu marca) | `/soluciones/app-propia` | Entremesas (PWA) | Nuevo |
+| | **Llamadas con IA** | `/soluciones/llamadas-ia` | Proveedor de voz por decidir + herramientas Entremesas | Nuevo; en Ofasty el agente era de Beply |
+| | Clientes y fidelización | `/soluciones/clientes` | Entremesas | Diseño |
+| | **Web y presencia en Google** | `/soluciones/web-para-restaurantes` | Servicio Entremesas | Nuevo (Ofasty lo vendía) |
+| **Gestión del negocio** | **Backoffice e informes** (fusiona "Gestión" e "Informes") | `/soluciones/backoffice` | Entremesas | Diseño |
+| | **ERP**: compras, proveedores, stock, facturación, tesorería, contabilidad | `/soluciones/erp` | GestiTec Negocio con tema Entremesas | Construido en rama, **sin desplegar**; sin integración TPV |
+| | **Equipo y RRHH**: fichaje, turnos, vacaciones, nóminas para la gestoría | `/soluciones/rrhh` | GestiTec Personal con tema Entremesas | **En producción** (GestiTec); marca blanca por hacer |
 | **Equipamiento y servicios** | **Hardware** (kits y dispositivos) | `/hardware` | Proveedor a decidir | Nuevo |
 | | **Placas QR para mesas** (QR + NFC) | `/hardware/placas-qr` | Proveedor/impresión a decidir | Nuevo |
-| | **Puesta en marcha** (migración, configuración, formación, estrategia local) | `/puesta-en-marcha` | Servicio alaCarta | Nuevo como página |
+| | **Puesta en marcha** (migración, configuración, formación, estrategia local) | `/puesta-en-marcha` | Servicio Entremesas | Nuevo como página |
 
 ### Sobre "informes" (la duda de Jordi)
 
 Recomendación: **"Informes" deja de ser un producto y pasa a ser una capacidad del Backoffice**.
 El hostelero no compra informes; compra "ver cómo va el negocio". Reparto claro:
 
-- **Backoffice e informes** (alaCarta): todo lo operativo y lo que sale del servicio — carta,
+- **Backoffice e informes** (Entremesas): todo lo operativo y lo que sale del servicio — carta,
   precios, mesas, dispositivos, usuarios, escandallos y coste por plato, stock de cocina consumido
   por receta, ventas en tiempo real, cierre diario, comparativas entre locales.
 - **ERP** (GestiTec Negocio): todo lo administrativo y económico — proveedores, pedidos de compra y
@@ -87,7 +87,7 @@ cuenta como "en camino".
 
 ## 4. Honestidad sobre el estado (regla nueva y obligatoria)
 
-Hoy **nada del TPV existe** y la web lo cuenta en `/por-que-alacarta`. Con 16 productos, la
+Hoy **nada del TPV existe** y la web lo cuenta en `/por-que-entremesas`. Con 16 productos, la
 honestidad tiene que ser estructural, no un párrafo:
 
 - Campo `status` en cada producto: `disponible` · `piloto` (con locales fundadores) · `en-camino`
@@ -98,8 +98,8 @@ honestidad tiene que ser estructural, no un párrafo:
 - **Prohibido** según el informe de GestiTec: decir "VeriFactu certificado/listo", "escandallos en
   el ERP", "calcula nóminas", "app nativa en las tiendas", "biometría", "TicketBAI", "cumplimiento
   legal garantizado", "pedidos a domicilio por teléfono con IA", idiomas de la IA sin confirmar.
-- **La palabra GestiTec no aparece en la web de alaCarta.** ERP y RRHH son "de alaCarta". Requisito
-  técnico previo: variante de build con marca alaCarta (tokens, logos, manifiesto PWA, nombre de
+- **La palabra GestiTec no aparece en la web de Entremesas.** ERP y RRHH son "de Entremesas". Requisito
+  técnico previo: variante de build con marca Entremesas (tokens, logos, manifiesto PWA, nombre de
   marca en i18n, correos, dominio). GestiTec Central no distingue marcas: decisión pendiente.
 - Página `/novedades` (o sección en por qué) con lo que hay, lo que está en piloto y lo que viene:
   convierte la falta de producto en transparencia.
@@ -114,14 +114,14 @@ honestidad tiene que ser estructural, no un párrafo:
            · clientes · web-para-restaurantes                       (06)
 /soluciones/backoffice · erp · rrhh                                 (07)
 /hardware · /hardware/placas-qr · /puesta-en-marcha                 (08)
-/precios  (planes + configurador "Monta tu alaCarta")               (09)
+/precios  (planes + configurador "Monta tu Entremesas")               (09)
 /demo · /demo/carta                 Demos interactivas (10)
 /solicitar-demo · /gracias · /contacto                              (11)
 /sectores + 9 sectores                                              (12)
 /momentos/abrir-un-local · cambiar-de-tpv · dejar-las-comisiones    (12)
 /herramientas/calculadora-comisiones                                (13)
 /recursos · guias · preguntas-frecuentes · ayuda                    (13)
-/por-que-alacarta · /locales-fundadores · /novedades                (13)
+/por-que-entremesas · /locales-fundadores · /novedades                (13)
 /legal/*                                                             (13)
 ```
 
@@ -173,4 +173,4 @@ lo arrastra hasta el lead.
 6. Precios de los complementos nuevos y del plan Total (propuesta en 09).
 7. Proveedor de hardware y de placas QR; ¿se publican precios de kits?
 8. Teléfono comercial para "te llamamos" y para la demo de llamada IA.
-9. Marca blanca de GestiTec: plazo para tener ERP y RRHH con marca alaCarta.
+9. Marca blanca de GestiTec: plazo para tener ERP y RRHH con marca Entremesas.

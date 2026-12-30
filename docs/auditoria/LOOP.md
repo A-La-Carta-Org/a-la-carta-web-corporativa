@@ -138,9 +138,9 @@ JS, peso controlado, y CTA final con `origen`.
 ### Fase 5 · Precios y configurador (doc 09 + D5, D6)
 
 Plan Total (159 €; 135 € anual) y complementos con las cifras orientativas de 09 en `pricing.ts`;
-lógica pura en `src/lib/quote.ts`; configurador "Monta tu alaCarta" con forma de carta y ticket en
+lógica pura en `src/lib/quote.ts`; configurador "Monta tu Entremesas" con forma de carta y ticket en
 monoespaciada, URL compartible y paso de la configuración al formulario; comparativa
-"herramientas sueltas vs alaCarta" solo con rangos de precios públicos con fuente de
+"herramientas sueltas vs Entremesas" solo con rangos de precios públicos con fuente de
 `docs/investigacion`; calculadora de comisiones completa en `/herramientas/calculadora-comisiones`
 y reducida en `/precios`; locales fundadores en precios. Actualiza `docs/PRECIOS.md`.
 
@@ -167,7 +167,7 @@ configurador, demo relevante, FAQ ≥ 4), copy ampliado con los productos nuevos
 
 Índice de recursos en 3 bloques, al menos 3 guías nuevas con fecha de revisión (registro de jornada
 con el estado legal real: RD de registro digital **no publicado** a 16-11-2026; abrir un
-restaurante; canal propio frente a agregadores), "Por qué alaCarta" reorientado al ecosistema,
+restaurante; canal propio frente a agregadores), "Por qué Entremesas" reorientado al ecosistema,
 `/locales-fundadores` completa, `/novedades` alimentada por `status`, sección de integraciones en el
 hub y el pie, FAQ global por familias, legales en borrador ampliados.
 

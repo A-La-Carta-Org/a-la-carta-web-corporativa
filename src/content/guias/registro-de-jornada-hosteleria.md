@@ -71,9 +71,9 @@ Con lo que exige hoy la ley y lo que apunta el borrador, un buen sistema de regi
 - Usa **los datos justos**. Si activas la ubicación en el fichaje, informa al equipo de para qué se usa. La Agencia Española de Protección de Datos considera que fichar con huella o reconocimiento facial, en general, no está justificado para controlar la jornada: con un PIN o el móvil basta.
 - Si tienes representación de los trabajadores, **consúltales** antes de implantarlo.
 
-## Cómo lo lleva alaCarta
+## Cómo lo lleva Entremesas
 
-Equipo y RRHH es la parte de alaCarta para tu equipo, y funciona también sin el TPV:
+Equipo y RRHH es la parte de Entremesas para tu equipo, y funciona también sin el TPV:
 
 - **Fichaje desde el móvil**, también sin cobertura, o en una **tablet en la entrada con PIN** para quien no quiera usar su teléfono. Geocerca opcional.
 - **Un registro que no se borra**: cada corrección queda con su motivo y su autor.

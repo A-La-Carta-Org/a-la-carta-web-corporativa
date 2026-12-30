@@ -5,9 +5,9 @@
  * La variante sale de la URL: `?tipo=demo|llamada|propuesta|fundador|contacto`, `momento=` (para
  * la guía de «mientras tanto») y `via=correo` (si se envió por correo porque no hay endpoint). El
  * nombre, el correo y la franja **no** viajan en la URL: el formulario los deja en sessionStorage
- * (`alacarta:solicitud`) y aquí se leen con try/catch. Sin JavaScript se ve la variante «demo».
+ * (`entremesas:solicitud`) y aquí se leen con try/catch. Sin JavaScript se ve la variante «demo».
  *
- * Evento de conversión: se dispara aquí (`alacarta:conversion`), no en el clic, para cuando haya
+ * Evento de conversión: se dispara aquí (`entremesas:conversion`), no en el clic, para cuando haya
  * analítica (docs/TODO.md). Hoy no lo escucha nadie.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -144,7 +144,7 @@ const meanwhile: Link[] = [
     m: 'mirar',
     href: ctaHref({ to: 'precios', origen: 'gracias', hash: 'monta' }),
     icon: 'receipt',
-    title: 'Monta tu alaCarta',
+    title: 'Monta tu Entremesas',
     text: 'Elige piezas y mira el precio al momento.',
   },
   {
@@ -174,7 +174,7 @@ const meanwhile: Link[] = [
     href: ctaHref({ to: 'probar', origen: 'gracias-contacto' }),
     icon: 'play',
     title: 'Pruébalo',
-    text: 'Las demos de alaCarta, sin datos ni registro.',
+    text: 'Las demos de Entremesas, sin datos ni registro.',
   },
 ];
 ---
@@ -250,7 +250,7 @@ const meanwhile: Link[] = [
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> y lo vemos igual.
         </p>
         <p class="notice thanks__support">
-          Si es urgente y ya trabajas con alaCarta, el soporte está en{' '}
+          Si es urgente y ya trabajas con Entremesas, el soporte está en{' '}
           <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
         </p>
       </div>
@@ -352,7 +352,7 @@ const meanwhile: Link[] = [
         }
       }
       // Evento de conversión: aquí, al llegar a /gracias, no en el clic (docs/auditoria/11 §5)
-      window.dispatchEvent(new CustomEvent('alacarta:conversion', { detail: { tipo } }));
+      window.dispatchEvent(new CustomEvent('entremesas:conversion', { detail: { tipo } }));
     </script>
   </div>
 </BaseLayout>

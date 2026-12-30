@@ -2,7 +2,7 @@
 /**
  * Calculadora de comisiones (D6, docs/auditoria/09, 10 y 13): pedidos por agregadores, reservas
  * que pagan por comensal y pagos con QR con comisión → lo que se paga al año y lo que costaría
- * el canal propio con alaCarta. Isla `CommissionCalculator`; sin JavaScript enseña el ejemplo con
+ * el canal propio con Entremesas. Isla `CommissionCalculator`; sin JavaScript enseña el ejemplo con
  * los valores de partida.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -39,7 +39,7 @@ const steps = [
   },
   {
     title: 'Lo que pasa a tu canal, menos su cuota',
-    text: `Con alaCarta, Pedidos online cuesta ${fmtPrice(pedidos.monthly)}/mes y Reservas ${fmtPrice(reservas.monthly)}/mes sobre el plan Esencial, o van dentro del ${completo.name}. Pedir y pagar desde la carta QR va con Pedidos online.`,
+    text: `Con Entremesas, Pedidos online cuesta ${fmtPrice(pedidos.monthly)}/mes y Reservas ${fmtPrice(reservas.monthly)}/mes sobre el plan Esencial, o van dentro del ${completo.name}. Pedir y pagar desde la carta QR va con Pedidos online.`,
   },
 ];
 ---
@@ -59,7 +59,7 @@ const steps = [
     text="La mayoría de locales sabe lo que paga al mes por su TPV, pero no lo que se le va en comisiones por pedido y por reserva. La cuenta es sencilla y conviene hacerla con tus números."
     primary={{ label: 'Hacer la cuenta', href: '#calculadora' }}
     secondary={{
-      label: 'Monta tu alaCarta',
+      label: 'Monta tu Entremesas',
       href: ctaHref({ to: 'precios', add: 'pedidos-online', origen: 'calculadora', hash: 'monta' }),
     }}
   />
@@ -90,7 +90,7 @@ const steps = [
         Las comisiones de los agregadores suelen ir del {COMMISSION_RANGE.min} % al{' '}
         {COMMISSION_RANGE.max} % por pedido, según el plan y si usan su reparto. Fuente:{' '}
         {COMMISSION_RANGE.source}. Es un rango orientativo: tu contrato manda. Los precios de
-        alaCarta son sin IVA.
+        Entremesas son sin IVA.
       </p>
     </div>
   </section>

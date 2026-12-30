@@ -282,8 +282,8 @@ export const evaluateEquipment = (a: CheckerAnswers): CheckResult => {
       verdict: 'sirve',
       text:
         a.equipo === 'tablet'
-          ? 'alaCarta funciona en el navegador de tu tablet. Para la barra, mejor con un soporte.'
-          : 'alaCarta funciona en el navegador. Si la pantalla no es táctil, se cobra con el ratón: funciona, aunque en barra es más lento.',
+          ? 'Entremesas funciona en el navegador de tu tablet. Para la barra, mejor con un soporte.'
+          : 'Entremesas funciona en el navegador. Si la pantalla no es táctil, se cobra con el ratón: funciona, aunque en barra es más lento.',
     });
   } else if (a.equipo === 'terminal') {
     lines.push({
@@ -446,7 +446,7 @@ export const plateSummary = (p: {
 export const hardwareFaqs: { q: string; a: string }[] = [
   {
     q: '¿Tengo que comprar el equipo con vosotros?',
-    a: 'No. alaCarta funciona en el navegador y no tiene hardware propietario. Si tu equipo cumple los requisitos, lo aprovechamos; si te falta algo, te lo enviamos configurado o te decimos qué comprar.',
+    a: 'No. Entremesas funciona en el navegador y no tiene hardware propietario. Si tu equipo cumple los requisitos, lo aprovechamos; si te falta algo, te lo enviamos configurado o te decimos qué comprar.',
   },
   {
     q: '¿Es compra o renting?',
@@ -458,7 +458,7 @@ export const hardwareFaqs: { q: string; a: string }[] = [
   },
   {
     q: '¿Qué pasa si se rompe en pleno servicio?',
-    a: 'Como alaCarta funciona en el navegador, puedes seguir desde otra tablet, un portátil o un móvil con tu usuario mientras se sustituye el equipo. Tu carta y tus mesas no viven en el aparato: entras con tu usuario y sigues.',
+    a: 'Como Entremesas funciona en el navegador, puedes seguir desde otra tablet, un portátil o un móvil con tu usuario mientras se sustituye el equipo. Tu carta y tus mesas no viven en el aparato: entras con tu usuario y sigues.',
   },
   {
     q: '¿Puedo usar el datáfono de mi banco?',

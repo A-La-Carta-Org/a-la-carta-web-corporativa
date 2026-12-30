@@ -101,7 +101,7 @@ entrar). Con `client:visible`, las demos solo se descargan al acercarse a ellas.
 ### QR generados en build
 
 `QrCode.astro` genera con `qrcode` un SVG monocromo en tiempo de compilación (sin JS en el
-navegador) con URL absoluta (`https://alacarta.com/demo/carta?...`), pensado para escanearlo con
+navegador) con URL absoluta (`https://entremesas.app/demo/carta?...`), pensado para escanearlo con
 otro dispositivo: megamenú «Pruébalo», `/demo`, carta QR, hero de la home y placas. `QrPlate.astro`
 lo monta en una placa de mesa; en móvil el pie cambia a un enlace. `PlatePreview.vue` reutiliza el
 SVG generado en build y solo cambia el marco.
@@ -121,7 +121,7 @@ SVG generado en build y solo cambia el marco.
 5. **Envío**: JSON por POST a `PUBLIC_FORM_ENDPOINT` → `/gracias?tipo=demo|llamada|propuesta|fundador|contacto`.
    Sin endpoint (hoy), botón «Enviar por correo» con el `mailto:` redactado → `/gracias?…&via=correo`.
    Contrato del endpoint en `docs/DESPLIEGUE.md` §6.
-6. **Conversión**: `/gracias` dispara `window` → `alacarta:conversion` (`detail.tipo`) al cargar, para
+6. **Conversión**: `/gracias` dispara `window` → `entremesas:conversion` (`detail.tipo`) al cargar, para
    que la analítica que se elija lo escuche. Hoy no hay analítica.
 
 ### Rutas y SEO técnico
@@ -159,9 +159,9 @@ Nada de esto está desarrollado. Es el mapa para que la web, la marca y las deci
 sean coherentes con lo que vendrá.
 
 **Origen técnico de cada familia** (`docs/auditoria/01` §3; solo en documentación, nunca en la web):
-servicio, canales y backoffice se construyen como alaCarta; el **ERP** parte de GestiTec Negocio
+servicio, canales y backoffice se construyen como Entremesas; el **ERP** parte de GestiTec Negocio
 (construido en rama, sin desplegar, sin integración con el TPV) y **Equipo y RRHH** de GestiTec
-Personal (en producción), ambos con una variante de build con marca alaCarta que está por hacer;
+Personal (en producción), ambos con una variante de build con marca Entremesas que está por hacer;
 las **llamadas con IA** necesitan un proveedor de voz por decidir; hardware y placas, un proveedor.
 Lo que falta para cada pieza está en `docs/ROADMAP.md`.
 
@@ -169,18 +169,18 @@ Lo que falta para cada pieza está en `docs/ROADMAP.md`.
 
 | Dominio                    | Qué es                                            | Tecnología prevista               |
 | -------------------------- | ------------------------------------------------- | --------------------------------- |
-| `alacarta.com`             | Web corporativa (este repo)                       | Astro estático                    |
-| `app.alacarta.com`         | Backoffice: carta, locales, equipo, informes, clientes, facturación | SPA Vue 3 + TS (o Nuxt si SSR aporta) |
-| `tpv.alacarta.com`         | TPV táctil (PWA, modo sin conexión)                | PWA Vue 3, IndexedDB, Service Worker |
-| `comandero.alacarta.com`   | Comandero móvil (PWA instalable)                   | Misma base que TPV, vista móvil   |
-| `cocina.alacarta.com`      | Pantalla de cocina (KDS)                           | PWA, WebSocket                    |
-| `carta.alacarta.com/<slug>`| Carta QR pública por local; opción de dominio propio del cliente | Astro/SSR o Vue, muy ligero |
-| `pedidos.alacarta.com/<slug>` | Tienda de pedidos online por local             | Igual que carta, con pago         |
-| `reservas.alacarta.com/<slug>` | Widget y página de reservas                   | Igual                             |
-| `api.alacarta.com`         | API REST + WebSocket (tiempo real) + webhooks       | Ver abajo                         |
-| `ayuda.alacarta.com`       | Centro de ayuda (opcional; hoy `/recursos/ayuda`)   | Astro                             |
+| `entremesas.app`             | Web corporativa (este repo)                       | Astro estático                    |
+| `app.entremesas.app`         | Backoffice: carta, locales, equipo, informes, clientes, facturación | SPA Vue 3 + TS (o Nuxt si SSR aporta) |
+| `tpv.entremesas.app`         | TPV táctil (PWA, modo sin conexión)                | PWA Vue 3, IndexedDB, Service Worker |
+| `comandero.entremesas.app`   | Comandero móvil (PWA instalable)                   | Misma base que TPV, vista móvil   |
+| `cocina.entremesas.app`      | Pantalla de cocina (KDS)                           | PWA, WebSocket                    |
+| `carta.entremesas.app/<slug>`| Carta QR pública por local; opción de dominio propio del cliente | Astro/SSR o Vue, muy ligero |
+| `pedidos.entremesas.app/<slug>` | Tienda de pedidos online por local             | Igual que carta, con pago         |
+| `reservas.entremesas.app/<slug>` | Widget y página de reservas                   | Igual                             |
+| `api.entremesas.app`         | API REST + WebSocket (tiempo real) + webhooks       | Ver abajo                         |
+| `ayuda.entremesas.app`       | Centro de ayuda (opcional; hoy `/recursos/ayuda`)   | Astro                             |
 
-Alternativa: una sola app `app.alacarta.com` con rutas `/tpv`, `/comandero`, `/cocina` que comparten
+Alternativa: una sola app `app.entremesas.app` con rutas `/tpv`, `/comandero`, `/cocina` que comparten
 código y sesión. Decisión a tomar al diseñar la app (ver `ROADMAP.md`).
 
 ### Backend y datos
@@ -217,7 +217,7 @@ código y sesión. Decisión a tomar al diseñar la app (ver `ROADMAP.md`).
 - Exportación completa por organización (obligación RGPD y promesa de la web).
 - Copias diarias con retención de 30 días y prueba de restauración mensual.
 
-### Suscripciones y facturación de alaCarta al cliente
+### Suscripciones y facturación de Entremesas al cliente
 
 - Modelo: suscripción por local + módulos + dispositivos (ver `PRECIOS.md`).
 - Proveedor de cobro recurrente: Stripe Billing (SEPA y tarjeta), con facturación a nombre de la

@@ -1,4 +1,4 @@
-# 09 · Precios (`/precios`) y configurador "Monta tu alaCarta"
+# 09 · Precios (`/precios`) y configurador "Monta tu Entremesas"
 
 **Estado:** hecho (fase 5, 17-11-2026) · **Prioridad:** 2 · **Depende de:** 01, decisiones de precio de Jordi, 10 (D5, D6)
 
@@ -63,12 +63,12 @@ sin contador agresivo.
 1. **Hero** (se mantiene): "Un precio por local. Sin comisiones, sin permanencia."
 2. **Planes** (4 columnas: Esencial, Completo ★, Total, Grupos) con conmutador mensual/anual. En
    móvil, carrusel con Completo primero.
-3. **Configurador "Monta tu alaCarta"** (D5) con ancla `#configurador`: la carta de módulos + el
+3. **Configurador "Monta tu Entremesas"** (D5) con ancla `#configurador`: la carta de módulos + el
    ticket. Precarga por URL (`?plan=`, `?add=`, `?sector=`, `?locales=`). CTA "Recibir esta
    propuesta" (correo) y "Revisarla en una demo".
-4. **Comparativa honesta "Herramientas sueltas vs alaCarta"** (nuevo, sin marcas): tabla de lo que
+4. **Comparativa honesta "Herramientas sueltas vs Entremesas"** (nuevo, sin marcas): tabla de lo que
    suele pagar un restaurante tipo por TPV + KDS + reservas por comensal + tienda con comisión +
-   fichaje + web, frente a alaCarta Completo/Total. Las cifras del lado "suelto" deben venir de
+   fichaje + web, frente a Entremesas Completo/Total. Las cifras del lado "suelto" deben venir de
    precios públicos con fuente (investigación) y mostrarse como rango.
 5. **Calculadora de comisiones** reducida (D6) con enlace a la herramienta completa.
 6. **Módulo a módulo** (tabla actual ampliada a familias, filas agrupadas con subtítulo de familia
@@ -149,7 +149,7 @@ complementos en tarjetas con "Añadir a mi cuenta", equipamiento y servicios, ce
 "0 € por llamada atendida"), bloque de fundadores y FAQ ampliada (Total, minutos de IA, ERP por
 empresa, solo RRHH, hardware en propiedad, IVA, fundador).
 
-**Enlaces**: "Monta tu alaCarta" → `#monta` en menú (sin "pronto"), plantilla de producto,
+**Enlaces**: "Monta tu Entremesas" → `#monta` en menú (sin "pronto"), plantilla de producto,
 banda de precio, hub y su cierre; sectores (`?sector=`), `/hardware` y `/hardware/placas-qr`
 (`?add=`), calculadora (`?add=pedidos-online`), fundadores (`?config=f`).
 

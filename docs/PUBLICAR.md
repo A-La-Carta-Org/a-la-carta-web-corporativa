@@ -45,7 +45,7 @@ Con el CI de `main` en verde sobre el commit que se va a publicar:
 
 ```bash
 git fetch origin
-git tag -a v1.1 origin/main -m "alaCarta · Web corporativa v1.1: INF-64, INF-162…"
+git tag -a v1.1 origin/main -m "Entremesas · Web corporativa v1.1: INF-64, INF-162…"
 # Opcional: la misma comprobación que hará el workflow, antes de empujar.
 GITHUB_TOKEN=$(gh auth token) GITHUB_REPOSITORY=A-La-Carta-Org/a-la-carta-web-corporativa \
   VERCEL_RAMA=produccion node scripts/publicar.mjs comprobar v1.1
@@ -110,5 +110,5 @@ primera madrugada (o el coordinador con «Publicar»), y `publicar.yml` solo com
 Desde ahí, subir a `main` ya no publica (solo da una previsualización) y la rama no se toca a mano:
 la mueve `publicar.yml`. `despliega.py` (infraestructura, `servidor/loop-backlog/`) mira la
 variable `VERCEL_RAMA` para saber que este repo ya no publica al subir. Cuando la web tenga su
-dominio (`alacarta.com`), se pone la variable `PUBLICAR_WEB` (sin ella, `publicar.mjs` mira
+dominio (`entremesas.app`), se pone la variable `PUBLICAR_WEB` (sin ella, `publicar.mjs` mira
 `https://a-la-carta-web-corporativa.vercel.app`).

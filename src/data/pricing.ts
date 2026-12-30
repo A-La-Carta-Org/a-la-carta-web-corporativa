@@ -17,7 +17,7 @@
  * - No se cobra por dispositivo, por usuario ni por comisión. Sin permanencia ni pago anual.
  * - Hardware y placas QR: sin cifra hasta cerrar proveedor («en tu propuesta»).
  *
- * El configurador «Monta tu alaCarta» calcula con estos datos en src/lib/quote.ts.
+ * El configurador «Monta tu Entremesas» calcula con estos datos en src/lib/quote.ts.
  */
 import type { SolutionSlug } from './solutions';
 import { ctaHref } from '@/lib/cta';
@@ -546,50 +546,50 @@ export interface ComparisonRow {
   market: string;
   /** Fuente pública del rango */
   source: string;
-  /** Cómo va en alaCarta */
-  alacarta: string;
+  /** Cómo va en Entremesas */
+  entremesas: string;
 }
 export const comparisonRows: ComparisonRow[] = [
   {
     piece: 'TPV y gestión',
     market: '34–119 €/mes por local',
     source: 'Tarifas públicas de Ágora, Last.app, Camarero10 y Qamarero',
-    alacarta: `Desde ${fmtPrice(FROM_PRICE)}/mes, con carta QR, backoffice e informes`,
+    entremesas: `Desde ${fmtPrice(FROM_PRICE)}/mes, con carta QR, backoffice e informes`,
   },
   {
     piece: 'Pantalla de cocina, cuando se cobra aparte',
     market: '15–35 €/mes',
     source: 'Tarifas públicas de Square, Camarero10 y Last.app',
-    alacarta: 'Incluida en todos los planes',
+    entremesas: 'Incluida en todos los planes',
   },
   {
     piece: 'Reservas',
     market: '59,90–82 €/mes',
     source: 'Tarifas públicas de Camarero10 y Ágora Bookings',
-    alacarta: `Incluidas en Completo, o ${fmtPrice(looseMonthly('reservas'))}/mes sobre el Esencial. Sin comisión por comensal`,
+    entremesas: `Incluidas en Completo, o ${fmtPrice(looseMonthly('reservas'))}/mes sobre el Esencial. Sin comisión por comensal`,
   },
   {
     piece: 'Pedidos online y pago con QR',
     market: 'Hasta 65 €/mes y 4 % + 0,20 € por venta',
     source: 'Tabla pública de Last.app',
-    alacarta: `Incluidos en Completo, o ${fmtPrice(looseMonthly('pedidos-online'))}/mes. 0 % de comisión: solo la de tu pasarela`,
+    entremesas: `Incluidos en Completo, o ${fmtPrice(looseMonthly('pedidos-online'))}/mes. 0 % de comisión: solo la de tu pasarela`,
   },
   {
     piece: 'Stock y escandallos',
     market: '89–149 €/mes',
     source: 'Tarifas públicas de Square y haddock',
-    alacarta: `Incluidos en Completo, o ${fmtPrice(looseMonthly('almacen'))}/mes sobre el Esencial`,
+    entremesas: `Incluidos en Completo, o ${fmtPrice(looseMonthly('almacen'))}/mes sobre el Esencial`,
   },
   {
     piece: 'Fichaje y turnos',
     market: '1,99–4,75 €/mes por persona',
     source: 'Tarifas públicas de Turnozo y Sesame',
-    alacarta: `${fmtPrice(getAddon('rrhh')!.monthly)}/mes por local hasta ${RRHH_PEOPLE_INCLUDED} personas`,
+    entremesas: `${fmtPrice(getAddon('rrhh')!.monthly)}/mes por local hasta ${RRHH_PEOPLE_INCLUDED} personas`,
   },
   {
     piece: 'Instalación y puesta en marcha',
     market: '275–600 € al empezar',
     source: 'Tarifas públicas de Camarero10 y Last.app',
-    alacarta: `Remota incluida; presencial desde ${fmtPrice(ONSITE_TRAINING_FROM)}`,
+    entremesas: `Remota incluida; presencial desde ${fmtPrice(ONSITE_TRAINING_FROM)}`,
   },
 ];

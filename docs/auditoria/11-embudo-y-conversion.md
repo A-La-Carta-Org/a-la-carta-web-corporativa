@@ -165,16 +165,16 @@ soporte si `motivo=soporte`), «Qué pasa ahora» en 2-3 pasos, «Si lo tienes a
 contacto), «Mientras tanto» con simulador, carta y una tercera tarjeta según el momento (abrir →
 momento abrir; cambiar → momento cambiar de TPV; añadir → hub; mirar → configurador; sin momento →
 puesta en marcha). Nombre, correo y franja vienen de `sessionStorage`, no de la URL. Evento
-`alacarta:conversion` disparado al cargar (sin analítica que lo escuche todavía). Tiempo: solo las
+`entremesas:conversion` disparado al cargar (sin analítica que lo escuche todavía). Tiempo: solo las
 24 h laborables de `REPLY_HOURS`.
 
 **`/contacto`**: tarjetas de motivo (soporte · gestoría o asesoría · partners y distribuidores ·
-prensa · otra cosa) y una tarjeta-enlace «Quiero contratar o ver alaCarta» → demo. Correos general
+prensa · otra cosa) y una tarjeta-enlace «Quiero contratar o ver Entremesas» → demo. Correos general
 y de soporte, «¿Prefieres hablar?» → `modo=llamada`. Bloque «Gestorías y asesorías» con tres
 columnas. Sin teléfono (pendiente).
 
 **`CtaBand`**: título + tres salidas — *Pruébalo* (demo del producto o simulador), *Calcula*
-(Monta tu alaCarta con el producto o el sector, o la calculadora en momentos de comisiones) y
+(Monta tu Entremesas con el producto o el sector, o la calculadora en momentos de comisiones) y
 *Habla con nosotros* (Solicitar demo + Te llamamos). `origen` obligatorio en el tipo; las 21
 plantillas que lo usan pasan un `origen` propio (`…-cierre`). Cabecera: solo «Pruébalo» y
 «Solicitar demo» (sin «Te llamamos»); barra móvil y pie ya llevaban a `modo=llamada`.
@@ -195,6 +195,6 @@ plantillas que lo usan pasan un `origen` propio (`…-cierre`). Cabecera: solo �
 - Lead magnets con correo (§8): no hechos; necesitan el endpoint.
 
 **Pendiente (Jordi)**: endpoint de formularios y buzón de destino; teléfono comercial; zona de
-visitas; herramienta de agenda; analítica que escuche `alacarta:conversion`.
+visitas; herramienta de agenda; analítica que escuche `entremesas:conversion`.
 
 **Capturas**: `docs/auditoria/capturas/fase-6/`.

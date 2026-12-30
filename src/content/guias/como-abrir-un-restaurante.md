@@ -91,7 +91,7 @@ Si ya tienes equipo, mira si te sirve con nuestro [comprobador de equipo](/hardw
 - Ficha de Google revisada con el horario de apertura.
 - Cuadrante de la primera semana publicado y fichaje probado.
 
-## Qué resuelve alaCarta y qué no
+## Qué resuelve Entremesas y qué no
 
 Lo que depende del ayuntamiento, de Hacienda, de la Seguridad Social o de tu banco es tuyo y de tu gestoría. Lo que es sistema lo dejamos funcionando: el TPV y el cierre de caja, la carta montada en todos los canales, el equipo listo para enchufar o el tuyo si sirve, las placas QR, la web con la carta y el botón de reservar, la ficha de Google y el fichaje del equipo. Lo tienes todo, con lo que se ocupa cada uno, en la página [voy a abrir un local](/momentos/abrir-un-local), y cómo trabajamos, en la [puesta en marcha](/puesta-en-marcha).
 

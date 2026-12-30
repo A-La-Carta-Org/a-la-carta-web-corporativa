@@ -1,6 +1,6 @@
 # Despliegue
 
-Pasos para publicar `alacarta.com`. **Hoy** (08/12/2026) la web está en GitHub
+Pasos para publicar `entremesas.app`. **Hoy** (08/12/2026) la web está en GitHub
 (`A-La-Carta-Org/a-la-carta-web-corporativa`) y se publica en **Vercel**
 (`a-la-carta-web-corporativa.vercel.app`), sin dominio propio. Se publica **con un tag**:
 [PUBLICAR.md](PUBLICAR.md) (cómo publicar y cómo volver atrás). Lo de Coolify, el dominio y el DNS
@@ -8,7 +8,7 @@ de abajo sigue sin hacer: queda como plan si se sale de Vercel.
 
 ## 1. Repositorio en GitHub
 
-1. Crear la organización `alacarta` (o usar la cuenta existente) y el repositorio privado
+1. Crear la organización `A-La-Carta-Org` (o usar la cuenta existente) y el repositorio privado
    `alacarta-web-corporativa`.
 2. En local:
    ```bash
@@ -35,23 +35,23 @@ Opcional más adelante: previsualización por PR (Coolify soporta "preview deplo
 3. Variables de entorno marcadas como **Build Variable** (se hornean en el bundle):
    - `PUBLIC_FORM_ENDPOINT`
    - `PUBLIC_ANALYTICS_PROVIDER` y `PUBLIC_ANALYTICS_ID` (vacías si no hay analítica)
-4. Dominio: `alacarta.com` y `www.alacarta.com` (redirigir `www` al apex en Coolify o en nginx).
+4. Dominio: `entremesas.app` y `www.entremesas.app` (redirigir `www` al apex en Coolify o en nginx).
 5. Sin despliegue automático desde `main`: rama `produccion`, que mueve `publicar.yml` al empujar
    un tag (adaptar `publicar.yml` al webhook de Coolify, como `gestitec-web-corporativa`), y
    **Include Source Commit in Build** activado para que `/version.json` diga el commit.
 6. Healthcheck: el Dockerfile ya lo define (`wget` a `/`).
 7. Recursos: la web estática necesita muy poco (128 MB de RAM sobran).
 
-Primer despliegue: **staging** en `staging.alacarta.com` con `robots` bloqueado (añadir cabecera
+Primer despliegue: **staging** en `staging.entremesas.app` con `robots` bloqueado (añadir cabecera
 `X-Robots-Tag: noindex` en Coolify o una variante de `nginx.conf`) antes del dominio real.
 
 ## 4. Dominio, DNS y SSL
 
-1. Comprobar disponibilidad y registrar `alacarta.com` (y, si es viable, `alacarta.es`, `.app`).
+1. Comprobar disponibilidad y registrar `entremesas.app`.
    Si el `.com` no estuviera disponible, decidir alternativa antes de publicar nada (ver TODO).
 2. DNS (en el registrador o en Cloudflare):
-   - `A alacarta.com → IP del VPS`
-   - `CNAME www → alacarta.com`
+   - `A entremesas.app → IP del VPS`
+   - `CNAME www → entremesas.app`
    - Subdominios futuros: `app`, `api`, `tpv`, `carta`, `pedidos`, `reservas`, `staging`.
    - Correo: `MX`, `SPF`, `DKIM`, `DMARC` del proveedor de correo elegido.
 3. SSL: Coolify emite y renueva certificados Let's Encrypt automáticamente al asignar el dominio.
@@ -93,9 +93,9 @@ El formulario envía JSON a `PUBLIC_FORM_ENDPOINT`. Opciones, de más simple a m
 1. Servicio de formularios con endpoint JSON y notificación por correo.
 2. Función serverless o pequeño servicio en el VPS (Coolify) que valida, guarda y reenvía al
    correo y al CRM.
-3. La futura API de alaCarta (`api.alacarta.com/leads`).
+3. La futura API de Entremesas (`api.entremesas.app/leads`).
 
-Sea cual sea, debe: aceptar CORS desde `alacarta.com`, responder `2xx` en JSON, limitar
+Sea cual sea, debe: aceptar CORS desde `entremesas.app`, responder `2xx` en JSON, limitar
 frecuencia, y guardar el consentimiento con fecha y origen.
 
 Contrato que ya usa la web (fase 6, `docs/auditoria/11`):
@@ -139,7 +139,7 @@ Antes del primer despliegue público:
 
 Después del despliegue:
 
-- [ ] Comprobar `curl -I https://alacarta.com/precios` (200, canonical correcto, sin barra final).
+- [ ] Comprobar `curl -I https://entremesas.app/precios` (200, canonical correcto, sin barra final).
 - [ ] Comprobar `/404` para una URL inexistente.
 - [ ] Comprobar que `/legal/*` lleva `noindex`.
 - [ ] Lighthouse en móvil: rendimiento, accesibilidad y SEO por encima de 95.

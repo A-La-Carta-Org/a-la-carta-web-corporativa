@@ -3,9 +3,9 @@
 Revisado el 17-11-2026 tras el replanteamiento como ecosistema (`docs/auditoria/01`). Las cifras
 viven en `src/data/pricing.ts` y se justifican en `docs/PRECIOS.md`.
 
-## 1. Qué es alaCarta
+## 1. Qué es Entremesas
 
-> **alaCarta es el ecosistema que hace funcionar un restaurante: lo que pasa en la sala, lo que
+> **Entremesas es el ecosistema que hace funcionar un restaurante: lo que pasa en la sala, lo que
 > entra por el teléfono y el móvil del cliente, lo que pasa en la oficina y el equipo, y el
 > equipamiento para que todo arranque. Todo conectado, con una cuota y un solo interlocutor.**
 
@@ -27,7 +27,7 @@ como claim (está saturado).
 | --- | --- |
 | **Para** | propietarios y gerentes de 1 a 15 locales de hostelería |
 | **Que** | pagan 4-7 herramientas sueltas, comisiones por sus propios clientes, y no ven el negocio entero |
-| **alaCarta es** | el ecosistema de gestión para hostelería |
+| **Entremesas es** | el ecosistema de gestión para hostelería |
 | **Que** | conecta sala, cocina, canales propios, gestión y equipo en un solo sistema, con una cuota fija, sin comisiones y llave en mano |
 | **A diferencia de** | TPV con módulos de terceros (integraciones que se rompen y cada una cobra) o suites caras y opacas |
 | **Porque** | un mismo dato (carta, mesa, cliente, venta, persona) alimenta todo, y la web lo enseña funcionando |
@@ -50,7 +50,7 @@ conecte sala, cocina y caja.
   propia, llamadas con IA, ERP) y en las integraciones no hechas. El resto se presenta como
   «Disponible desde el lanzamiento con los primeros locales» (`/novedades`).
 - Origen técnico (solo en documentación, nunca en la web): ERP y RRHH parten de GestiTec con marca
-  alaCarta; las llamadas con IA necesitan un proveedor de voz. Ver `docs/ROADMAP.md`.
+  Entremesas; las llamadas con IA necesitan un proveedor de voz. Ver `docs/ROADMAP.md`.
 
 ## 4. A quién nos dirigimos
 
@@ -94,7 +94,7 @@ migración a medida.
 **0 % de comisión** por reserva, pedido o pago QR: es la bandera. Los minutos de IA son coste de uso,
 no comisión, y se dice así.
 
-**Configurador «Monta tu alaCarta»** (`/precios#monta`): el visitante marca lo que necesita como
+**Configurador «Monta tu Entremesas»** (`/precios#monta`): el visitante marca lo que necesita como
 en una carta y el ticket le dice qué camino le sale más barato (Esencial con sueltos o
 Completo) y qué va en la propuesta. Lo que está en camino se apunta sin sumar. La configuración viaja al formulario.
 

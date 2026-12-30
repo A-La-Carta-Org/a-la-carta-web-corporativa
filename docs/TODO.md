@@ -11,7 +11,7 @@ propuesta», «en camino», `[pendiente]` en los legales).
 
 - [!] **Proveedor de voz para las llamadas con IA** (socio o propio), idiomas confirmados, número
       de demostración y audio para la demo de `/soluciones/llamadas-ia`.
-- [!] **Marca blanca del ERP y de Equipo y RRHH**: plazo de la variante de build con marca alaCarta
+- [!] **Marca blanca del ERP y de Equipo y RRHH**: plazo de la variante de build con marca Entremesas
       y qué hacer con la gestión central, que hoy no distingue marcas.
 - [!] **Hardware**: proveedor, compra o renting, garantía, plazos y precio de los kits.
 - [!] **Placas QR**: proveedor, precio por placa y plazo de entrega.
@@ -37,7 +37,7 @@ propuesta», «en camino», `[pendiente]` en los legales).
 
 - [!] Validar el H1 de la home, «Todo tu restaurante, en un solo sistema.»
 - [!] ¿La entradilla de la home debe nombrar app propia y llamadas con IA (en camino) sin chip?
-- [!] «Quién hay detrás» en `/por-que-alacarta`: nombre, cargo y foto (preparado y oculto hasta que
+- [!] «Quién hay detrás» en `/por-que-entremesas`: nombre, cargo y foto (preparado y oculto hasta que
       haya datos en `TEAM`).
 - [!] Cifras de ejemplo de las maquetas: son interfaz inventada de un restaurante ficticio; validar
       que se queden así.
@@ -50,7 +50,7 @@ propuesta», «en camino», `[pendiente]` en los legales).
 - [!] **Zona de visitas** presenciales (fundadores y puesta en marcha).
 - [!] **Herramienta de agenda** para la demo (hoy «te escribimos para buscar hueco»).
 - [!] **Analítica**: decidir si se mide y con qué (recomendación: sin cookies) y escuchar el evento
-      `alacarta:conversion` que dispara `/gracias`.
+      `entremesas:conversion` que dispara `/gracias`.
 - [ ] Imanes con correo (checklist de apertura, plantillas): necesitan el endpoint.
 
 ### Legal
@@ -68,7 +68,7 @@ propuesta», «en camino», `[pendiente]` en los legales).
 
 ## 2. Publicación de la web
 
-- [!] **Dominio**: comprobar y registrar `alacarta.com` (y `.es`).
+- [!] **Dominio**: comprobar y registrar `entremesas.app` (y `.es`).
 - [!] **GitHub**: repositorio remoto y primer push; proteger `main`, Dependabot, CI en verde.
 - [!] **Coolify**: aplicación desde el Dockerfile, staging primero, variables de build.
 - [!] **DNS** para apex y `www`; reservar subdominios futuros. SSL y HSTS cuando esté estable.

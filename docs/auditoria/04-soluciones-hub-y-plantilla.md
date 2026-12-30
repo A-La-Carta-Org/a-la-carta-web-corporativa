@@ -170,12 +170,12 @@ de la colección) → **banda de precio** (`PriceBand`, `#precio`) → FAQ → c
 - **CTA**: `ctaHref` admite `add` (`/precios?add=<slug>#modulos`, para el configurador de la
   fase 5) y `demoCta(demo, origen)` decide si hay «Pruébalo»: hoy solo `simulador` (→ `/demo`) y
   `carta`/`placa` (→ `/demo/carta`); `llamada` y `cambio-canales` devuelven `null` hasta la
-  fase 4 y la página ofrece «Ver precio»/«Monta tu alaCarta».
+  fase 4 y la página ofrece «Ver precio»/«Monta tu Entremesas».
 - **JSON-LD**: `SoftwareApplication` con `offers` solo si hay precio público (49 € para lo
   incluido en Esencial, 99 € para lo incluido en Completo) y `operatingSystem` «Web» en gestión;
   `Service` para la web. Sin `aggregateRating` ni reseñas. `Service` de puesta en marcha y
   `Product` de hardware quedan para la fase 3 (08), fuera de `/soluciones`.
-- **SEO**: los 13 productos con `<title>` completo (con « | alaCarta») ≤ 60 y descripción ≤ 155.
+- **SEO**: los 13 productos con `<title>` completo (con « | Entremesas») ≤ 60 y descripción ≤ 155.
   Se acortaron los `seoTitle` de TPV, reservas y pedidos online, que pasaban de 60 con el sufijo.
 - `proofPoints` solo en reservas (TheFork, CoverManager) y RRHH (Randstad Research/Linkers y RDL
   8/2019 con fecha de revisión). Pedidos online no lleva cifra: la fuente del 14-30 % es un
@@ -184,7 +184,7 @@ de la colección) → **banda de precio** (`PriceBand`, `#precio`) → FAQ → c
 - **Desviaciones**: el bloque «Relacionado» (`related`) sale de la plantilla: el diagrama radial ya
   enlaza todo lo conectado. El chip de estado del hero va dentro de la mini-tarjeta (no se repite
   en el antetítulo). El bloque 4 «Demo en grande» es una tarjeta «Pruébalo» con enlace hasta que
-  existan las islas (fase 4). «Monta tu alaCarta» apunta a `/precios?add=…#modulos` hasta que
+  existan las islas (fase 4). «Monta tu Entremesas» apunta a `/precios?add=…#modulos` hasta que
   exista el configurador (fase 5).
 - Capturas: `docs/auditoria/capturas/fase-2/` (hub, 13 productos y placas a 1440/390; recortes
   `detalle-*` del mapa, historias, diagramas radiales, maquetas nuevas, ticket y precio).

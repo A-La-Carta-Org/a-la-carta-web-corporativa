@@ -6,11 +6,11 @@
  *
  * Este módulo no importa nada: se carga en todas las páginas desde `BaseLayout`.
  */
-export const ATTRIBUTION_KEY = 'alacarta:atribucion';
+export const ATTRIBUTION_KEY = 'entremesas:atribucion';
 /** Lo marca el simulador (D1) cuando el visitante cobra la mesa: «demo completada» */
-export const DEMO_DONE_KEY = 'alacarta:demo-completada';
+export const DEMO_DONE_KEY = 'entremesas:demo-completada';
 /** Lo último que se ha enviado, para que `/gracias` diga «te escribimos a …» sin ponerlo en la URL */
-export const LAST_LEAD_KEY = 'alacarta:solicitud';
+export const LAST_LEAD_KEY = 'entremesas:solicitud';
 
 export const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
 

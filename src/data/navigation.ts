@@ -153,7 +153,7 @@ export const mainNav: NavGroup[] = [
             icon: 'calculator',
           },
           {
-            label: 'Monta tu alaCarta',
+            label: 'Monta tu Entremesas',
             href: '/precios#monta',
             icon: 'receipt',
           },
@@ -163,7 +163,7 @@ export const mainNav: NavGroup[] = [
       {
         title: 'Empresa',
         links: [
-          { label: 'Por qué alaCarta', href: '/por-que-alacarta', icon: 'layers' },
+          { label: 'Por qué Entremesas', href: '/por-que-entremesas', icon: 'layers' },
           { label: 'Locales fundadores', href: '/locales-fundadores', icon: 'award' },
           { label: 'Novedades', href: '/novedades', icon: 'newspaper' },
           { label: 'Contacto', href: '/contacto', icon: 'message' },
@@ -193,7 +193,7 @@ export const footerNav: { title: string; links: NavLink[] }[] = [
       { label: 'Precios', href: '/precios' },
       { label: 'Demo interactiva', href: '/demo' },
       { label: 'Calculadora de comisiones', href: '/herramientas/calculadora-comisiones' },
-      { label: 'Por qué alaCarta', href: '/por-que-alacarta' },
+      { label: 'Por qué Entremesas', href: '/por-que-entremesas' },
       { label: 'Locales fundadores', href: '/locales-fundadores' },
       { label: 'Novedades', href: '/novedades' },
       { label: 'Guías', href: '/recursos/guias' },

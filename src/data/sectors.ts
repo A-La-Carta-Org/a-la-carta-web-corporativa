@@ -73,7 +73,7 @@ export interface Sector {
   tagline: string;
   /** H1 */
   title: string;
-  /** ≤ 49 caracteres: con « | alaCarta» queda en ≤ 60 */
+  /** ≤ 49 caracteres: con « | Entremesas» queda en ≤ 60 */
   seoTitle: string;
   /** ≤ 155 caracteres */
   description: string;
@@ -114,7 +114,7 @@ export const sectors: Sector[] = [
     description:
       'TPV, comandero, pantalla de cocina, reservas y turnos del equipo en un solo sistema para restaurantes con servicio en mesa. Cuota fija y sin permanencia.',
     intro:
-      'Un restaurante con servicio en mesa vive de la coordinación: que la comanda llegue bien, que los tiempos cuadren, que la reserva de las 21:30 tenga mesa y que el cuadrante cubra el turno partido. alaCarta pone todo eso en el mismo sistema.',
+      'Un restaurante con servicio en mesa vive de la coordinación: que la comanda llegue bien, que los tiempos cuadren, que la reserva de las 21:30 tenga mesa y que el cuadrante cubra el turno partido. Entremesas pone todo eso en el mismo sistema.',
     hero: {
       main: 'tpv',
       tpvMode: 'sala',
@@ -217,7 +217,7 @@ export const sectors: Sector[] = [
       },
       {
         q: '¿Y las compras a proveedores?',
-        a: 'El stock, los escandallos y las compras van con Almacén y escandallos, dentro del plan Completo o como módulo del Esencial. La tesorería y la contabilidad irán en el ERP de alaCarta, que está en camino.',
+        a: 'El stock, los escandallos y las compras van con Almacén y escandallos, dentro del plan Completo o como módulo del Esencial. La tesorería y la contabilidad irán en el ERP de Entremesas, que está en camino.',
       },
     ],
   },
@@ -233,7 +233,7 @@ export const sectors: Sector[] = [
     description:
       'TPV en modo barra, comandero para la terraza, placas QR en las mesas, fichaje del equipo y cierre de caja en minutos. Para bares, sin comisiones.',
     intro:
-      'En un bar el ritmo lo marca la barra. El TPV tiene que cobrar una caña en un toque y, a la vez, saber qué se ha servido en la mesa 4 de la terraza. alaCarta está hecho para las dos cosas, y para que el cierre no se alargue hasta las dos.',
+      'En un bar el ritmo lo marca la barra. El TPV tiene que cobrar una caña en un toque y, a la vez, saber qué se ha servido en la mesa 4 de la terraza. Entremesas está hecho para las dos cosas, y para que el cierre no se alargue hasta las dos.',
     hero: {
       main: 'tpv',
       tpvMode: 'barra',
@@ -922,7 +922,7 @@ export const sectors: Sector[] = [
     description:
       'Tienda online y app con tu marca, llamadas con IA para pedidos para recoger y una sola cola de cocina. Cuota fija, sin comisión por pedido.',
     intro:
-      'Si vendes sobre todo para llevar, cada pedido que pasa por un agregador deja parte del margen fuera. alaCarta te da tu propio canal con tu marca, atiende el teléfono y manda cada pedido a cocina con su hora.',
+      'Si vendes sobre todo para llevar, cada pedido que pasa por un agregador deja parte del margen fuera. Entremesas te da tu propio canal con tu marca, atiende el teléfono y manda cada pedido a cocina con su hora.',
     hero: {
       main: 'kds',
       kdsMode: 'takeaway',
@@ -1010,11 +1010,11 @@ export const sectors: Sector[] = [
     faqs: [
       {
         q: '¿Puedo dejar de usar los agregadores?',
-        a: 'Eso lo decides tú. Muchos locales mantienen los agregadores para captar y usan el canal propio para fidelizar. alaCarta te da el canal propio desde el primer día.',
+        a: 'Eso lo decides tú. Muchos locales mantienen los agregadores para captar y usan el canal propio para fidelizar. Entremesas te da el canal propio desde el primer día.',
       },
       {
         q: '¿Cómo cobro los pedidos online?',
-        a: 'A través de una pasarela de pago conectada a tu cuenta bancaria. alaCarta no interviene en el cobro ni retiene el dinero.',
+        a: 'A través de una pasarela de pago conectada a tu cuenta bancaria. Entremesas no interviene en el cobro ni retiene el dinero.',
       },
       {
         q: '¿Los pedidos de Glovo o Uber Eats entran en la misma pantalla?',
@@ -1123,7 +1123,7 @@ export const sectors: Sector[] = [
     faqs: [
       {
         q: '¿Puedo tener varias sociedades en la misma cuenta?',
-        a: 'La cuenta agrupa todos tus locales. La facturación por sociedad, con sus series y sus datos fiscales, y la contabilidad multiempresa irán en el ERP de alaCarta, que está en camino.',
+        a: 'La cuenta agrupa todos tus locales. La facturación por sociedad, con sus series y sus datos fiscales, y la contabilidad multiempresa irán en el ERP de Entremesas, que está en camino.',
       },
       {
         q: '¿Hay API para integrar nuestros sistemas?',

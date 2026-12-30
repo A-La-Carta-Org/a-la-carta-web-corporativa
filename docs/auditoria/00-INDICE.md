@@ -2,7 +2,7 @@
 
 **Loop completado el 17-11-2026: ver [LOG-LOOP.md](LOG-LOOP.md).**
 
-alaCarta pasa de vender **un TPV con módulos** a vender **un ecosistema que hace funcionar el
+Entremesas pasa de vender **un TPV con módulos** a vender **un ecosistema que hace funcionar el
 restaurante**: servicio, canales propios, gestión (ERP y RRHH), equipamiento y puesta en marcha,
 todo conectado. Esta carpeta audita la web actual vista a vista y define qué hacer en cada una.
 
@@ -22,7 +22,7 @@ app, web, hardware) hecho en modo lectura.
 | 06 | [Clientes y canales](06-clientes-y-canales.md) | Reservas, pedidos online, app propia, llamadas IA, clientes, web y Google | 2 |
 | 07 | [Gestión](07-gestion-backoffice-erp-rrhh.md) | Backoffice e informes, ERP, Equipo y RRHH | 2 |
 | 08 | [Equipamiento y servicios](08-hardware-placas-qr-puesta-en-marcha.md) | Hardware, placas QR, puesta en marcha | 2 |
-| 09 | [Precios y configurador](09-precios-y-configurador.md) | Planes, complementos, "Monta tu alaCarta" | 2 |
+| 09 | [Precios y configurador](09-precios-y-configurador.md) | Planes, complementos, "Monta tu Entremesas" | 2 |
 | 10 | [Demos interactivas](10-demos-interactivas.md) | Simulador, carta QR escaneable, llamada IA, configurador, calculadora, mapa | 2 |
 | 11 | [Embudo y conversión](11-embudo-y-conversion.md) | Cuatro puertas, formulario en 3 pasos, gracias, atribución | 1 |
 | 12 | [Sectores y momentos](12-sectores-y-momentos.md) | 9 sectores + 3 momentos nuevos | 3 |

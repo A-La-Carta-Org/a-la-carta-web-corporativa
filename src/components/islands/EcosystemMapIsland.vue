@@ -163,7 +163,7 @@ onMounted(() => {
       class="eco__svg"
       :viewBox="`0 0 ${width} ${height}`"
       role="group"
-      aria-label="Mapa del ecosistema de alaCarta: las piezas de cada familia, conectadas al mismo sistema"
+      aria-label="Mapa del ecosistema de Entremesas: las piezas de cada familia, conectadas al mismo sistema"
     >
       <g class="eco__spokes" aria-hidden="true">
         <line

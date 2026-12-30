@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# Web estática de alaCarta: se construye con Node y se sirve con nginx.
+# Web estática de Entremesas: se construye con Node y se sirve con nginx.
 # Coolify detecta este Dockerfile y lo usa tal cual (ver docs/DESPLIEGUE.md).
 
 # ---------- Build ----------

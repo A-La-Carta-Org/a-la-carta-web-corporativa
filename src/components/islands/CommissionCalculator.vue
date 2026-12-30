@@ -2,7 +2,7 @@
 /**
  * D6 · Calculadora de comisiones (docs/auditoria/10 y 13). Cuánto se va al año en comisiones
  * por pedido (agregadores), por comensal (portales de reservas) y por pago con QR, y cuánto
- * costaría el canal propio con alaCarta (cuota fija, sin comisión).
+ * costaría el canal propio con Entremesas (cuota fija, sin comisión).
  *
  * Dos tamaños: completo (`/herramientas/calculadora-comisiones`) y `compact` (en /precios y en
  * el momento «dejar las comisiones»): solo pedidos a domicilio.
@@ -256,7 +256,7 @@ const fullHref = ctaHref({ to: 'calculadora', origen: props.origen });
           </div>
           <small class="cc__help">
             Por defecto, 4 % + 0,20 €: la tarifa pública de un TPV del mercado para pagos con QR,
-            aparte de la pasarela. Con alaCarta solo pagas la de tu pasarela.
+            aparte de la pasarela. Con Entremesas solo pagas la de tu pasarela.
           </small>
         </fieldset>
       </template>
@@ -315,7 +315,7 @@ const fullHref = ctaHref({ to: 'calculadora', origen: props.origen });
           </div>
         </dl>
         <div class="cc__rule" aria-hidden="true"></div>
-        <p class="cc__head">Con tu canal propio en alaCarta</p>
+        <p class="cc__head">Con tu canal propio en Entremesas</p>
         <dl>
           <div class="cc__row">
             <dt>

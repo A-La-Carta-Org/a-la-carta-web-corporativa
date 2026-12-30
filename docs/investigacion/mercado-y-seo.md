@@ -1,4 +1,4 @@
-# alaCarta — Investigación de mercado, problemas operativos y SEO (hostelería en España)
+# Entremesas — Investigación de mercado, problemas operativos y SEO (hostelería en España)
 
 **Fecha del informe:** 16 de noviembre de 2026
 **Método:** búsquedas web y lectura de páginas (prensa sectorial, patronal, INE, AEAT indirecta, blogs de proveedores y asesorías). No se ha accedido a informes de pago (Alimarket, Circana) ni a herramientas de keyword research.
@@ -37,7 +37,7 @@
 
 **Nota de coherencia:** las cifras de la patronal (Anuario) y del INE (EEESS) no son comparables entre sí: el INE mide cifra de negocios de empresas (117.440 M€) y la patronal "producción" del sector (166.211 M€). Para la web corporativa conviene citar una sola fuente por dato y enlazarla.
 
-**CONCLUSIÓN A.1:** mercado objetivo de alaCarta en España ≈ 260.000–300.000 empresas (según fuente), con un núcleo de bares, cafeterías y restaurantes que emplea ~1,3–1,4 millones de personas. Es un sector que crece en facturación pero con rentabilidad plana o negativa en restauración (Hosteltur, 05/01/2026), lo que refuerza un mensaje de "control de costes y margen" más que de "más ventas".
+**CONCLUSIÓN A.1:** mercado objetivo de Entremesas en España ≈ 260.000–300.000 empresas (según fuente), con un núcleo de bares, cafeterías y restaurantes que emplea ~1,3–1,4 millones de personas. Es un sector que crece en facturación pero con rentabilidad plana o negativa en restauración (Hosteltur, 05/01/2026), lo que refuerza un mensaje de "control de costes y margen" más que de "más ventas".
 
 ### A.2 Nivel de digitalización y adopción
 
@@ -73,7 +73,7 @@
 | Fabricantes/comercializadores de software | Obligados desde el **29/7/2025** a ofrecer solo sistemas adaptados; régimen sancionador art. 201.bis LGT vigente. El aplazamiento no les afecta. | HECHO | NCS (08/10/2026); Grant Thornton |
 | Uso voluntario | Durante 2026 se puede remitir registros en modalidad VeriFactu; quien ya envía no puede dejar de hacerlo hasta fin del año natural. | HECHO | NCS; verifactu.com |
 
-**CONCLUSIÓN A.3.1:** para la web de alaCarta el mensaje correcto hoy es: "alaCarta ya cumple VeriFactu (obligación de los fabricantes desde julio de 2025). La obligación para bares y restaurantes está fijada por ley en 2027 y Hacienda ha anunciado aplazarla a octubre de 2028, pendiente de publicación en el BOE." Evitar afirmar una fecha única como definitiva; mantener una página de "calendario normativo" actualizable.
+**CONCLUSIÓN A.3.1:** para la web de Entremesas el mensaje correcto hoy es: "Entremesas ya cumple VeriFactu (obligación de los fabricantes desde julio de 2025). La obligación para bares y restaurantes está fijada por ley en 2027 y Hacienda ha anunciado aplazarla a octubre de 2028, pendiente de publicación en el BOE." Evitar afirmar una fecha única como definitiva; mantener una página de "calendario normativo" actualizable.
 
 #### Factura electrónica B2B (Ley 18/2022 Crea y Crece)
 
@@ -108,7 +108,7 @@
 | Kit Digital | Últimas convocatorias (segmento III y comunidades de bienes) cerradas el **31/10/2025**. **Orden TDF/39/2026** (BOE 28/1/2026) prorroga las bases "hasta agotamiento de fondos", sin plazo de solicitud. A octubre de 2026 no hay convocatoria abierta ni fecha anunciada. Importes últimas convocatorias: 3.000 € (0–2 empl.), 6.000 € (3–9), 12.000 € (10–49), hasta 29.000 € (50–249). | HECHO (fuente: agentes digitalizadores con interés comercial; verificar en Red.es) | https://summummarketing.es/kit-digital-2026/ ; https://ayudasubvencionkitdigital.com/vuelve-el-kit-digital/ |
 | Kit Consulting | Plazo cerrado el **31/3/2025**; Orden TDF/38/2026 actualizó bases; sin convocatoria nueva confirmada. Dirigido a 10–249 empleados, bonos 12.000/18.000/24.000 €. | HECHO (misma reserva) | Ídem; https://espanadigital.gob.es/eu/neurria/programa-kit-consulting |
 
-**CONCLUSIÓN A.3.4:** no se puede prometer "financiado por Kit Digital" en la web hoy. Mensaje seguro: "alaCarta es compatible con los requisitos del Kit Digital (categoría gestión de procesos / TPV) y te avisaremos si se reabre la convocatoria." Posible página captadora de leads: /ayudas/kit-digital-hosteleria.
+**CONCLUSIÓN A.3.4:** no se puede prometer "financiado por Kit Digital" en la web hoy. Mensaje seguro: "Entremesas es compatible con los requisitos del Kit Digital (categoría gestión de procesos / TPV) y te avisaremos si se reabre la convocatoria." Posible página captadora de leads: /ayudas/kit-digital-hosteleria.
 
 #### Ley antifraude (Ley 11/2021)
 
@@ -182,7 +182,7 @@ Para cada problema: qué hay demostrado (HECHO), qué deducimos (CONCLUSIÓN) y 
 ### B.7 Gestión de personal y turnos
 - **HECHO:** rotación 63,8 %, coste de reemplazo 2.800–5.000 €, 20–30 % de rentabilidad perdida por problemas de plantilla (Randstad/Linkers, Vinetur 28/04/2026); "plantillas dimensionadas por costumbre, horas improductivas en horas valle" (Linkers, 22/09/2026); coste de personal puede superar el 45 % de la facturación (Linkers, 21/05/2026).
 - **HECHO (normativo):** registro horario obligatorio desde 2019 (RDL 8/2019); no se ha investigado en este informe el estado del registro horario digital obligatorio anunciado en 2025 — pendiente de verificar.
-- **CONCLUSIÓN:** aunque alaCarta no sea un software de RR. HH., debe aportar ventas por hora y por empleado para dimensionar turnos, y facilitar onboarding rápido (interfaz simple reduce coste de rotación).
+- **CONCLUSIÓN:** aunque Entremesas no sea un software de RR. HH., debe aportar ventas por hora y por empleado para dimensionar turnos, y facilitar onboarding rápido (interfaz simple reduce coste de rotación).
 - **HIPÓTESIS:** el propietario tipo (1 local, 5–12 empleados) no compra software de turnos aparte; valora que el TPV le diga "a qué hora necesito a cuánta gente".
 
 ### B.8 Centralización de datos y dependencia de varios proveedores
@@ -202,7 +202,7 @@ Para cada problema: qué hay demostrado (HECHO), qué deducimos (CONCLUSIÓN) y 
 - **HIPÓTESIS:** dolores específicos: carta y precios centralizados con excepciones por local, comparativa entre locales, permisos por rol, consolidación fiscal (incluido mix VeriFactu/TicketBAI), traspasos de stock entre locales.
 - **CONCLUSIÓN:** segmento con mayor ticket y menor churn; página /sectores/cadenas-y-grupos con enfoque en multi-local y consolidación.
 
-### B.11 Resumen: mapa problema → módulo alaCarta
+### B.11 Resumen: mapa problema → módulo Entremesas
 
 | Problema | Evidencia | Módulo |
 |---|---|---|
@@ -243,7 +243,7 @@ Leyenda de intención: **I** informacional · **C** comercial (comparar) · **T*
 ### C.2 Intención y qué página debe responder
 
 - **Informacional (I):** guías/blog con CTA lateral; objetivo: autoridad y captación temprana (VeriFactu, escandallos, no-shows). Las normativas son las más rentables: tráfico alto en picos y lector con necesidad de cambio de software.
-- **Comercial (C):** páginas de solución (/soluciones/...) y de sector (/sectores/...), comparativas honestas ("alaCarta vs X"), página de precios. Aquí está el grueso del valor.
+- **Comercial (C):** páginas de solución (/soluciones/...) y de sector (/sectores/...), comparativas honestas ("Entremesas vs X"), página de precios. Aquí está el grueso del valor.
 - **Transaccional (T):** /precios, /demo, /prueba-gratis, landings de sector con formulario corto.
 
 **CONCLUSIÓN C.2:** "carta QR gratis" trae mucho tráfico de muy bajo valor; conviene una herramienta freemium de carta QR como imán de leads, no como landing principal.
@@ -278,7 +278,7 @@ Leyenda de intención: **I** informacional · **C** comercial (comparar) · **T*
 /cumplimiento/kit-digital
 /precios
 /demo                           Solicitar demo
-/comparativas/alacarta-vs-{competidor}
+/comparativas/entremesas-vs-{competidor}
 /recursos/                      Blog y guías
 /recursos/guias/escandallos-restaurante
 /recursos/guias/reducir-no-shows
@@ -296,25 +296,25 @@ Leyenda de intención: **I** informacional · **C** comercial (comparar) · **T*
 
 | URL | Title | Meta description |
 |---|---|---|
-| / | alaCarta · Software de gestión integral para hostelería | TPV, comandero, cocina, carta QR, reservas y pedidos online en una sola plataforma. Hecho en España y preparado para VeriFactu. Pide una demo. |
-| /soluciones/tpv | TPV para restaurantes y bares en la nube · alaCarta | TPV táctil para hostelería con cierre de caja automático, VeriFactu y TicketBAI. Funciona en tablet y PC. Prueba alaCarta gratis. |
-| /soluciones/comandero | Comandero digital para camareros · alaCarta | Toma comandas desde el móvil y envíalas a cocina al instante. Menos errores, mesas servidas antes y cobro en mesa. Descubre el comandero de alaCarta. |
-| /soluciones/kds-cocina | Pantalla de cocina KDS para restaurantes · alaCarta | Sustituye la impresora de cocina por un KDS con tiempos por plato, sincronización de pases y prioridad entre sala y delivery. |
-| /soluciones/carta-digital-qr | Carta digital con QR y pedido en mesa · alaCarta | Carta QR siempre actualizada desde el TPV, con alérgenos, fotos y pedido desde la mesa. Crea la tuya en minutos con alaCarta. |
-| /soluciones/reservas | Software de reservas para restaurantes sin comisiones · alaCarta | Reservas desde tu web y Google, recordatorios automáticos y garantía con tarjeta para reducir no-shows. Sin pagar por comensal. |
-| /soluciones/pedidos-online | Pedidos online y delivery sin comisiones · alaCarta | Tu propia web de pedidos a domicilio y para recoger, integrada con el TPV y la cocina. Deja de depender de los agregadores. |
-| /sectores/bares | Software y TPV para bares · alaCarta | TPV rápido para barra, comandero para la terraza y cierre de caja en un clic. El software que necesita un bar, sin complicaciones. |
-| /sectores/pizzerias | Software para pizzerías: TPV, delivery y cocina · alaCarta | Gestiona sala, recogida y reparto desde un solo sistema. Integración con Glovo, Uber Eats y Just Eat y pedidos online propios. |
-| /sectores/cadenas-y-grupos | Software para cadenas de restaurantes y grupos · alaCarta | Carta y precios centralizados, informes comparativos por local y cumplimiento fiscal consolidado. Escala tu grupo con alaCarta. |
-| /cumplimiento/verifactu | VeriFactu en hostelería: fechas y cómo cumplir en 2027-2028 | Calendario actualizado de VeriFactu para bares y restaurantes, qué cambia en tu TPV y cómo alaCarta ya cumple el reglamento. |
-| /cumplimiento/ticketbai | TPV con TicketBAI para bares y restaurantes en Euskadi | alaCarta es software garante TicketBAI en Álava, Bizkaia y Gipuzkoa. Factura con QR y envío automático a tu hacienda foral. |
+| / | Entremesas · Software de gestión integral para hostelería | TPV, comandero, cocina, carta QR, reservas y pedidos online en una sola plataforma. Hecho en España y preparado para VeriFactu. Pide una demo. |
+| /soluciones/tpv | TPV para restaurantes y bares en la nube · Entremesas | TPV táctil para hostelería con cierre de caja automático, VeriFactu y TicketBAI. Funciona en tablet y PC. Prueba Entremesas gratis. |
+| /soluciones/comandero | Comandero digital para camareros · Entremesas | Toma comandas desde el móvil y envíalas a cocina al instante. Menos errores, mesas servidas antes y cobro en mesa. Descubre el comandero de Entremesas. |
+| /soluciones/kds-cocina | Pantalla de cocina KDS para restaurantes · Entremesas | Sustituye la impresora de cocina por un KDS con tiempos por plato, sincronización de pases y prioridad entre sala y delivery. |
+| /soluciones/carta-digital-qr | Carta digital con QR y pedido en mesa · Entremesas | Carta QR siempre actualizada desde el TPV, con alérgenos, fotos y pedido desde la mesa. Crea la tuya en minutos con Entremesas. |
+| /soluciones/reservas | Software de reservas para restaurantes sin comisiones · Entremesas | Reservas desde tu web y Google, recordatorios automáticos y garantía con tarjeta para reducir no-shows. Sin pagar por comensal. |
+| /soluciones/pedidos-online | Pedidos online y delivery sin comisiones · Entremesas | Tu propia web de pedidos a domicilio y para recoger, integrada con el TPV y la cocina. Deja de depender de los agregadores. |
+| /sectores/bares | Software y TPV para bares · Entremesas | TPV rápido para barra, comandero para la terraza y cierre de caja en un clic. El software que necesita un bar, sin complicaciones. |
+| /sectores/pizzerias | Software para pizzerías: TPV, delivery y cocina · Entremesas | Gestiona sala, recogida y reparto desde un solo sistema. Integración con Glovo, Uber Eats y Just Eat y pedidos online propios. |
+| /sectores/cadenas-y-grupos | Software para cadenas de restaurantes y grupos · Entremesas | Carta y precios centralizados, informes comparativos por local y cumplimiento fiscal consolidado. Escala tu grupo con Entremesas. |
+| /cumplimiento/verifactu | VeriFactu en hostelería: fechas y cómo cumplir en 2027-2028 | Calendario actualizado de VeriFactu para bares y restaurantes, qué cambia en tu TPV y cómo Entremesas ya cumple el reglamento. |
+| /cumplimiento/ticketbai | TPV con TicketBAI para bares y restaurantes en Euskadi | Entremesas es software garante TicketBAI en Álava, Bizkaia y Gipuzkoa. Factura con QR y envío automático a tu hacienda foral. |
 | /recursos/guias/escandallos-restaurante | Cómo hacer el escandallo de un plato (guía y plantilla) | Aprende a calcular el coste real de cada plato, el food cost y el margen, y a detectar mermas comparando consumo teórico y real. |
 
-**Nota sobre /cumplimiento/ticketbai:** publicar solo cuando alaCarta esté efectivamente inscrito como software garante; mientras tanto, versión informativa sin esa afirmación.
+**Nota sobre /cumplimiento/ticketbai:** publicar solo cuando Entremesas esté efectivamente inscrito como software garante; mientras tanto, versión informativa sin esa afirmación.
 
 ### C.5 Prioridades SEO recomendadas (CONCLUSIÓN)
 
-1. **Páginas normativas** (VeriFactu, TicketBAI, factura electrónica): demanda alta y recurrente hasta 2028, competencia de asesorías y proveedores; alaCarta puede diferenciarse con un calendario mantenido al día.
+1. **Páginas normativas** (VeriFactu, TicketBAI, factura electrónica): demanda alta y recurrente hasta 2028, competencia de asesorías y proveedores; Entremesas puede diferenciarse con un calendario mantenido al día.
 2. **/soluciones/tpv y /sectores/bares + /sectores/restaurantes**: cabeza del embudo comercial.
 3. **Herramienta freemium de carta QR**: captación masiva de leads de bajo coste.
 4. **Guías de problemas** (escandallos, no-shows, cierre de caja, comisiones delivery): autoridad y enlaces internos hacia módulos.

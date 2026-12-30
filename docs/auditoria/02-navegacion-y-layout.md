@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | Menú Soluciones | Lista plana de 9 módulos a dos columnas, sin iconos ni agrupación | No transmite *ecosistema*: parece un catálogo. Con 15+ productos sería ilegible. Nada invita a probar. |
 | Menú Sectores | Lista plana de 9 sectores | Solo segmenta por tipo de local. La investigación detectó que **nadie segmenta por momento** (abrir, cambiar de TPV, dejar comisiones): hueco libre. |
-| "Por qué alaCarta" en primer nivel | Página de argumentos sin prueba social | Ocupa un hueco de primer nivel que el usuario casi nunca pulsa; en una marca nueva sin clientes es la página más débil. |
+| "Por qué Entremesas" en primer nivel | Página de argumentos sin prueba social | Ocupa un hueco de primer nivel que el usuario casi nunca pulsa; en una marca nueva sin clientes es la página más débil. |
 | Hardware | No existe | El sector compra "llave en mano". Square, Last, Revo y Lightspeed lo tienen en primer nivel. |
 | Acciones de cabecera | "Contacto" + "Solicitar demo" | Un solo camino de conversión y de alto compromiso (videollamada). No hay vía de autoservicio (probar ya) ni de bajo compromiso (que te llamen). |
 | Móvil | Menú con `<details>`, botones al final | Sin barra fija de conversión: en móvil el CTA desaparece al hacer scroll. |
@@ -19,7 +19,7 @@
 Orden: **Soluciones ▾ · Sectores ▾ · Hardware · Precios · Recursos ▾**. A la derecha:
 `Pruébalo` (enlace fantasma con icono de "play" → `/demo`) y `Solicitar demo` (botón primario).
 
-"Contacto" sale de la cabecera (va al pie y a Recursos). "Por qué alaCarta" pasa a Recursos ▾ y al
+"Contacto" sale de la cabecera (va al pie y a Recursos). "Por qué Entremesas" pasa a Recursos ▾ y al
 pie: su contenido útil se reparte en la home.
 
 ### 2.1 Soluciones ▾ (megamenú a todo el ancho del contenedor)
@@ -64,7 +64,7 @@ Destacado: "¿Tienes varios locales?" → `/sectores/grupos-y-cadenas`.
 
 | Aprende | Herramientas | Empresa |
 | --- | --- | --- |
-| Guías · VeriFactu · Preguntas frecuentes · Centro de ayuda | Calculadora de comisiones · Monta tu alaCarta (configurador) · Demo interactiva | Por qué alaCarta · Locales fundadores · Contacto |
+| Guías · VeriFactu · Preguntas frecuentes · Centro de ayuda | Calculadora de comisiones · Monta tu Entremesas (configurador) · Demo interactiva | Por qué Entremesas · Locales fundadores · Contacto |
 
 ## 3. Iconos
 
@@ -115,7 +115,7 @@ exista (ver 13).
 
 ## 7. Qué eliminar o cambiar
 
-- Quitar "Contacto" y "Por qué alaCarta" del primer nivel.
+- Quitar "Contacto" y "Por qué Entremesas" del primer nivel.
 - Quitar el mapa `solutionIcons` duplicado de `SolutionGrid.astro`.
 - Quitar "Ver todas las soluciones" como único pie del desplegable; sustituir por los dos enlaces.
 
@@ -150,7 +150,7 @@ exista (ver 13).
   descripciones quepan en 2-3 líneas; los paneles de Sectores y Recursos se anclan al botón con un
   ancho calculado por columnas. Se usa solo `transform` (el minificador fusionaba `translate` y
   `transform` y se perdía el centrado).
-- **"Monta tu alaCarta"** (Recursos › Herramientas) apunta a `/precios#modulos` con chip "En
+- **"Monta tu Entremesas"** (Recursos › Herramientas) apunta a `/precios#modulos` con chip "En
   camino" hasta que exista el configurador (fase 5).
 - **Hover**: apertura con 120 ms de intención y cierre a 250 ms; clic alterna; Escape cierra y
   devuelve el foco; al salir con Tab (focusout) se cierra. Verificado con Playwright.

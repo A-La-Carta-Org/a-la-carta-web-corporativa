@@ -1,4 +1,4 @@
-# 13 · Recursos, herramientas, "Por qué alaCarta", fundadores, novedades y legal
+# 13 · Recursos, herramientas, "Por qué Entremesas", fundadores, novedades y legal
 
 **Estado:** hecho (17-11-2026, fase 9) · **Prioridad:** 3 · **Depende de:** 01, 10 (D6), 11
 
@@ -33,7 +33,7 @@ construcción".
 - Fase 2: auditor de ficha de Google, generador de carta QR gratuito (ya en roadmap: imán potente,
   pero requiere backend).
 
-## 3. "Por qué alaCarta" (`/por-que-alacarta`)
+## 3. "Por qué Entremesas" (`/por-que-entremesas`)
 
 **Hoy:** comparativa "lo habitual / lo nuestro", principios de diseño, compromisos, "en qué punto
 estamos". Buen contenido, sitio equivocado (primer nivel del menú).
@@ -67,7 +67,7 @@ pagos/datáfonos, agregadores, gestorías/contabilidad, Google, impresoras. Toda
 ## 7. Legal (impacto del ecosistema)
 
 - **Privacidad**: añadir tratamientos nuevos de la web (solicitudes de llamada, configuraciones
-  enviadas, demo de llamada si se usa número real) y, a nivel de producto, informar de que alaCarta
+  enviadas, demo de llamada si se usa número real) y, a nivel de producto, informar de que Entremesas
   actuará como encargado para llamadas con IA (grabación/transcripción), RRHH (datos de empleados,
   geolocalización del fichaje) y app propia.
 - **Cookies**: las demos usan `sessionStorage`/memoria, no cookies; mantener "sin cookies".
@@ -93,9 +93,9 @@ preguntas nuevas de cada producto. Mantener JSON-LD `FAQPage`.
 **Hecho**
 
 - **`/recursos`** en tres bloques con icono: *Aprende* (todas las guías, ordenadas por fecha de
-  revisión, con «Revisada el …»), *Herramientas* (calculadora de comisiones, Monta tu alaCarta,
+  revisión, con «Revisada el …»), *Herramientas* (calculadora de comisiones, Monta tu Entremesas,
   demo interactiva, comprobador de equipo) y *Ayuda* (FAQ, centro de ayuda, soporte por correo),
-  más una fila «Sobre alaCarta» (por qué, novedades, fundadores).
+  más una fila «Sobre Entremesas» (por qué, novedades, fundadores).
 - **Esquema de guías** (`src/content.config.ts`): `reviewedAt` (fecha de revisión visible junto al
   título, con icono), `moments` (la guía aparece en «Para leer con calma» del momento) y `cta`
   (producto de contexto, titular y texto del cierre; `calculadora: true` cambia «Calcula» por la
@@ -107,7 +107,7 @@ preguntas nuevas de cada producto. Mantener JSON-LD `FAQPage`.
     17-11-2026**: no aprobado ni publicado (referencias del Consejo de Ministros hasta el 10-11 y
     prensa del 16-11). Cómo lo cubre Equipo y RRHH sin prometer cumplimiento ni biometría.
   - `como-abrir-un-restaurante`: checklist en 9 bloques (local, Hacienda y Seguridad Social,
-    licencias, sanidad, equipo, sistema, carta, canales, semana antes) y qué resuelve alaCarta.
+    licencias, sanidad, equipo, sistema, carta, canales, semana antes) y qué resuelve Entremesas.
   - `canal-propio-o-agregadores`: comisiones con fuente, ejemplo con los valores por defecto de la
     calculadora, coste real del canal propio, cuándo compensa cada uno y cómo usar los dos.
   - Enlazadas desde: RRHH y backoffice (jornada), TPV, carta QR, web y RRHH (abrir), pedidos
@@ -116,7 +116,7 @@ preguntas nuevas de cada producto. Mantener JSON-LD `FAQPage`.
     «Centro de ayuda» en el megamenú de Recursos (§1: el centro de ayuda sigue en el pie).
 - **Centro de ayuda**: «En construcción» → «Disponible con el lanzamiento; mientras tanto,
   escríbenos a soporte@».
-- **`/por-que-alacarta`** reescrita: «Por qué un solo sistema y no siete herramientas»; la tabla
+- **`/por-que-entremesas`** reescrita: «Por qué un solo sistema y no siete herramientas»; la tabla
   gana teléfono, app, web y Google, compras y equipo, con enlace a la pieza y chip «En camino» si
   toca (pasa a fichas a ≤ 720 px, sin scroll lateral); tres ideas (un sistema, sin comisiones, te
   lo dejamos funcionando); diseño; compromisos; «En qué punto estamos» con enlaces a novedades y
@@ -129,11 +129,11 @@ preguntas nuevas de cada producto. Mantener JSON-LD `FAQPage`.
   conexiones internas en camino, integraciones externas en camino y «Registro de cambios: empieza
   con el lanzamiento». Sin fechas de lanzamiento.
 - **Integraciones**: datos nuevos en `src/data/integrations.ts` (pagos y datáfonos, agregadores,
-  gestoría y contabilidad, Google, impresoras y equipos; cada una con estado y pieza de alaCarta),
+  gestoría y contabilidad, Google, impresoras y equipos; cada una con estado y pieza de Entremesas),
   bloque `IntegrationsList.astro` en `/soluciones#integraciones` y franja «Integraciones: hoy / en
   camino» en el pie. Sin logotipos.
 - **FAQ global** por familias (Servicio en sala y cocina, Clientes y canales, Gestión del negocio,
-  Equipamiento y puesta en marcha, Precios y contratación, Sobre alaCarta), con icono y entradilla
+  Equipamiento y puesta en marcha, Precios y contratación, Sobre Entremesas), con icono y entradilla
   por grupo y `FAQPage`. Las preguntas de producto se leen de `solutions.ts`, `hardware.ts` y
   `onboarding.ts` (sin duplicar respuestas). Dos nuevas: «¿Qué está disponible hoy y qué está en
   camino?» y «¿Tenéis clientes a los que pueda preguntar?».
@@ -141,7 +141,7 @@ preguntas nuevas de cada producto. Mantener JSON-LD `FAQPage`.
   `[pendiente: …]` (`Pending.astro`). Aviso legal con datos LSSI pendientes, precios, estado,
   demos, guías y marcas de terceros. Privacidad con cada tratamiento de la web (demo, «te
   llamamos», contexto y atribución, contacto, envío por correo, servidor), almacenamiento de sesión,
-  demos sin datos, encargados pendientes y alaCarta como **encargado** en producto (reservas y
+  demos sin datos, encargados pendientes y Entremesas como **encargado** en producto (reservas y
   clientes, llamadas con IA «cuando esté disponible» con aviso al llamante y datos mínimos, RRHH con
   geolocalización solo al fichar y sin biometría, app propia, ERP). Cookies: «sin cookies» y
   tabla de las 5 claves de `sessionStorage`.
@@ -162,7 +162,7 @@ preguntas nuevas de cada producto. Mantener JSON-LD `FAQPage`.
 
 - Datos de la sociedad (denominación, NIF, domicilio, registro, teléfono), DPD, proveedores de
   alojamiento, formularios y correo, plazos de conservación (propuesta: 12 meses) y proveedor de
-  voz de la IA. Revisión legal completa; en particular, si la clave `alacarta:atribucion` de
+  voz de la IA. Revisión legal completa; en particular, si la clave `entremesas:atribucion` de
   `sessionStorage` necesita consentimiento (art. 22.2 LSSI).
 - Aprobar «Quién hay detrás» (nombre, cargo, foto) para rellenar `TEAM`.
 - Zona de visitas de fundadores (el texto no fija ninguna).

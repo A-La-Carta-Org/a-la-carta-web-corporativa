@@ -82,7 +82,7 @@ Hazla con tus números en la [calculadora de comisiones](/herramientas/calculado
 
 Pasa lo mismo con algunos portales de reservas que cobran **por comensal** que llega a través de ellos. Para quien te descubre allí puede tener sentido; para tu cliente de siempre, que reserva desde tu web o desde Google, no. La calculadora también hace esa cuenta.
 
-## Cómo lo hace alaCarta
+## Cómo lo hace Entremesas
 
 Con **Pedidos online** tienes tu tienda de take away y reparto propio, con tu marca, con pago online a través de tu pasarela y con el pedido directo a la pantalla de cocina. **Sin comisión por pedido**: pagas una cuota fija. Las **reservas** desde tu web y Google van al mismo libro, sin pagar por comensal, y la ficha de **clientes** guarda cada pedido para tus campañas.
 

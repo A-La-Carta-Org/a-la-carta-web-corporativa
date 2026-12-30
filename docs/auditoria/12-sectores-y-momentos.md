@@ -4,7 +4,7 @@
 
 ## 1. Diagnóstico de sectores
 
-Lo bueno: 9 sectores con copy propio, pares "problema → con alaCarta" muy claros, FAQ por sector,
+Lo bueno: 9 sectores con copy propio, pares "problema → con Entremesas" muy claros, FAQ por sector,
 CTA con `?sector=`.
 
 Lo que falla:
@@ -70,7 +70,7 @@ convierten bien con "Abrir un local" / "Cambiar de TPV". Tres páginas con plant
 
 - Para quien abre: necesita todo, decide rápido, tiene miedo al coste inicial.
 - Checklist de apertura (licencias, alta en Hacienda, carta, equipo, hardware, web, Google) con lo
-  que alaCarta resuelve marcado. **Lead magnet**: checklist en PDF.
+  que Entremesas resuelve marcado. **Lead magnet**: checklist en PDF.
 - Configuración tipo + "todo listo en una semana" (puesta en marcha).
 - SEO: "cómo abrir un restaurante", "abrir un bar requisitos" (informacional de alto volumen,
   hipótesis): enlazar una guía extensa en `/recursos/guias/abrir-un-restaurante`.
@@ -136,7 +136,7 @@ oscuro, invitaciones, barriles), con los estados respetados.
   simulador; cafeterías y hamburgueserías → carta QR; pizzerías → llamada (con chip y nota de
   estado); take away → calculadora de comisiones; grupos → «un cambio, todos los canales».
 - Títulos SEO de los 9 sectores ≤ 60 con sufijo (antes había de 61-70) y descripciones ≤ 155.
-- El hero pasa de «Monta tu alaCarta» a «Ver mi configuración» (ancla a la sección, que lleva al
+- El hero pasa de «Monta tu Entremesas» a «Ver mi configuración» (ancla a la sección, que lleva al
   configurador): el precio ya está en la propia página.
 
 **Índice `/sectores`.** Tarjetas con icono y el precio de la configuración tipo de cada sector
@@ -156,7 +156,7 @@ quitado). CTA con `origen=momento-<slug>` (el formulario deduce el momento del o
   simulador.
 - *Cambiar de TPV*: plan en paralelo, qué se trae y qué no (`migrationImports/NotImported`),
   VeriFactu con las fechas de la guía (1-1-2027 empresas, 1-7-2027 autónomos, aplazamiento a 2028
-  anunciado y no publicado en el BOE a 16-11-2026), comparativa «lo habitual hoy / con alaCarta»
+  anunciado y no publicado en el BOE a 16-11-2026), comparativa «lo habitual hoy / con Entremesas»
   sin marcas y comprobador de equipo (`EquipmentChecker` gana la prop `origen`).
 - *Dejar las comisiones*: calculadora completa en el centro, seis canales propios (dos «en
   camino») y la frase honesta sobre usar los dos.

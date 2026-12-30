@@ -6,7 +6,7 @@
  * `origen` de la página.
  *
  * Por defecto: «Pruébalo» abre la demo del producto (`modulo`) o el simulador; «Calcula» abre
- * Monta tu alaCarta con el producto o el sector preseleccionado. Cada salida se puede cambiar o
+ * Monta tu Entremesas con el producto o el sector preseleccionado. Cada salida se puede cambiar o
  * quitar (`null`) por página.
  */
 import Icon from '@/components/ui/Icon.astro';
@@ -58,7 +58,7 @@ const defaultTry: Exit = productTry
       text: demoShortTexts.simulador,
     };
 const defaultCalc: Exit = {
-  label: 'Monta tu alaCarta',
+  label: 'Monta tu Entremesas',
   href: ctaHref({ to: 'precios', add: modulo, sector, origen, hash: 'monta' }),
   text: 'Elige las piezas y mira el precio al momento.',
 };

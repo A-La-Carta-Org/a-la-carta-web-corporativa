@@ -4,7 +4,7 @@ import vue from '@astrojs/vue';
 import sitemap from '@astrojs/sitemap';
 
 /**
- * Web corporativa de alaCarta.
+ * Web corporativa de Entremesas.
  *
  * - Salida estática (SSG): cada URL se genera como un archivo HTML en el build. Un servidor
  *   estático (nginx, Coolify) la sirve sin Node en producción.
@@ -14,7 +14,7 @@ import sitemap from '@astrojs/sitemap';
  *   sin JavaScript.
  */
 export default defineConfig({
-  site: 'https://alacarta.com',
+  site: 'https://entremesas.app',
   output: 'static',
   trailingSlash: 'never',
   build: {

@@ -4,6 +4,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/por-que-alacarta",
+      "destination": "/por-que-entremesas",
+      "statusCode": 301
+    },
+    {
       "source": "/soluciones/pedidos",
       "destination": "/soluciones/pedidos-online",
       "statusCode": 301

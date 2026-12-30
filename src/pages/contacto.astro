@@ -21,8 +21,8 @@ const crumbs = [
 const contactJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ContactPage',
-  name: 'Contacto alaCarta',
-  url: 'https://alacarta.com/contacto',
+  name: 'Contacto Entremesas',
+  url: 'https://entremesas.app/contacto',
 };
 
 const icons = Object.fromEntries(
@@ -51,7 +51,7 @@ const gestoria = [
 
 <BaseLayout
   title="Contacto"
-  description={`Escribe a alaCarta: soporte, gestorías y asesorías, partners y prensa. Para contratar, pide una demo. Respondemos en menos de ${REPLY_HOURS} horas laborables.`}
+  description={`Escribe a Entremesas: soporte, gestorías y asesorías, partners y prensa. Para contratar, pide una demo. Respondemos en menos de ${REPLY_HOURS} horas laborables.`}
   path="/contacto"
   jsonLd={[breadcrumbJsonLd(crumbs), contactJsonLd]}
 >
@@ -62,7 +62,7 @@ const gestoria = [
         <h1>Hablemos</h1>
         <p class="lead">
           Para soporte, gestorías, partners, prensa o cualquier otra cosa. Si lo que quieres es ver
-          alaCarta o saber cuánto te costaría, el camino corto es la{' '}
+          Entremesas o saber cuánto te costaría, el camino corto es la{' '}
           <a href={ctaHref({ to: 'demo', origen: 'contacto' })}>demo</a>.
         </p>
         <dl class="contact__channels">
@@ -103,7 +103,7 @@ const gestoria = [
       <div class="contact__band">
         <div class="section-header">
           <span class="eyebrow">Gestorías y asesorías</span>
-          <h2 id="gestorias">Si llevas restaurantes, alaCarta te ahorra papeles</h2>
+          <h2 id="gestorias">Si llevas restaurantes, Entremesas te ahorra papeles</h2>
           <p>
             Tus clientes de hostelería tienen las ventas, el equipo y, pronto, las compras en el
             mismo sitio. Tú entras con tu usuario y te llevas lo que necesitas.
@@ -129,7 +129,7 @@ const gestoria = [
   </section>
 
   <CtaBand
-    title="¿Lo que buscas es ver alaCarta?"
+    title="¿Lo que buscas es ver Entremesas?"
     text="En una videollamada corta te enseñamos la plataforma con un caso parecido al tuyo. O pruébalo ahora, sin datos ni registro."
     origen="contacto-cierre"
   />

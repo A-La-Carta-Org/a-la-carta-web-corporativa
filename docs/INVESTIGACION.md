@@ -7,7 +7,7 @@ marcado como **hecho** (con URL y fecha), **conclusión** o **hipótesis**, est�
 - [`investigacion/competidores-internacionales.md`](investigacion/competidores-internacionales.md) (16 actores)
 - [`investigacion/mercado-y-seo.md`](investigacion/mercado-y-seo.md) (mercado, normativa, problemas, SEO)
 
-Este documento resume lo que afecta a las decisiones de alaCarta.
+Este documento resume lo que afecta a las decisiones de Entremesas.
 
 ## 1. Mercado (hechos)
 
@@ -90,8 +90,8 @@ personal y rotación.
 Como hipótesis razonadas (solo afirmaciones de proveedores): errores de comanda, comunicación
 sala-cocina, tiempo de cierre de caja, gestión de varios canales a la vez.
 
-Tabla problema → módulo alaCarta en `investigacion/mercado-y-seo.md`. La web los trata en cada
-página de sector ("Lo que suele fallar" / "Con alaCarta").
+Tabla problema → módulo Entremesas en `investigacion/mercado-y-seo.md`. La web los trata en cada
+página de sector ("Lo que suele fallar" / "Con Entremesas").
 
 ## 6. SEO (hipótesis salvo donde se indica)
 
@@ -106,7 +106,7 @@ página de sector ("Lo que suele fallar" / "Con alaCarta").
   para después: `/cumplimiento/*` (VeriFactu, TicketBAI, factura electrónica), herramienta gratuita
   de carta QR como imán, comparativas.
 
-## 7. Conclusiones para alaCarta
+## 7. Conclusiones para Entremesas
 
 1. Hay hueco entre los transparentes y poco profundos (Square, SumUp, Otter) y los profundos pero
    caros u opacos (Lightspeed, CoverManager, TheFork, Last, Qamarero).

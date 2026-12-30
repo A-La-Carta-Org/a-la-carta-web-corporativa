@@ -14,7 +14,7 @@ Lo que falla:
    clientes y los canales (app, IA, web), el equipo (RRHH) y lo económico (ERP). La imagen es un TPV
    y un comandero: igual que la de cualquier competidor.
 2. **Todo es estático.** La web dice "todo está conectado" pero no lo demuestra en ningún sitio. Es
-   la promesa más difícil de creer y la única que diferencia a alaCarta.
+   la promesa más difícil de creer y la única que diferencia a Entremesas.
 3. **Una sola vía de conversión** (demo por videollamada). Falta la vía de autoservicio (probar) y
    la de bajo compromiso (que me llamen / recibir precio).
 4. **Rejilla de 9 tarjetas iguales.** No hay jerarquía ni familias; con 16 productos sería un muro.
@@ -51,7 +51,7 @@ Lo que falla:
 2. **"Lo que sustituye"** (banda estrecha, nueva). A la izquierda, en gris y tachadas, las piezas
    sueltas típicas: "TPV de un proveedor · app de reservas que cobra por comensal · tienda online con
    comisión · carta en PDF · Excel de escandallos · app de fichaje · teléfono que nadie coge en
-   pleno servicio". A la derecha: "alaCarta: un sistema, una cuota, un soporte". Sin nombres de
+   pleno servicio". A la derecha: "Entremesas: un sistema, una cuota, un soporte". Sin nombres de
    marcas ajenas.
 3. **Simulador del servicio** (D1). Antetítulo "Pruébalo aquí mismo". Título "Toma una comanda y
    mira dónde llega". Sustituye a la sección actual de 6 pasos (los pasos quedan como guía del
@@ -74,9 +74,9 @@ Lo que falla:
 7. **Sectores y momentos**. Dos columnas: "Para tu tipo de local" (rejilla compacta con iconos, 9)
    y "Para tu momento" (3 tarjetas grandes: abrir un local, cambiar de TPV, dejar las comisiones).
 8. **Precio claro** (nuevo bloque corto). Tres cifras grandes: "desde 49 €/mes por local", "0 % de
-   comisión", "0 € de alta". Dos enlaces: "Monta tu alaCarta y mira el precio" (configurador) y
+   comisión", "0 € de alta". Dos enlaces: "Monta tu Entremesas y mira el precio" (configurador) y
    "Calcula lo que pagas hoy en comisiones" (calculadora). Es el puente al embudo de autoservicio.
-9. **Por qué alaCarta** (banda oscura, se mantiene) reescrita en clave ecosistema: un proveedor,
+9. **Por qué Entremesas** (banda oscura, se mantiene) reescrita en clave ecosistema: un proveedor,
    un dato, sin comisiones, tu hardware o el nuestro.
 10. **Locales fundadores** (nuevo, sustituto honesto de la prueba social). "Estamos eligiendo los
     primeros locales": condiciones (precio fundador bloqueado, línea directa con producto, puesta en
@@ -97,7 +97,7 @@ Lo que falla:
 
 ## 5. SEO
 
-- `<title>`: "alaCarta · Software de gestión para hostelería: TPV, reservas, pedidos y ERP".
+- `<title>`: "Entremesas · Software de gestión para hostelería: TPV, reservas, pedidos y ERP".
 - Description: incluir "TPV", "restaurantes y bares", "sin comisiones", "todo en uno".
 - JSON-LD: `Organization`, `WebSite`, `SoftwareApplication` (oferta desde 49 €), `FAQPage`.
 - Mantener HTML con texto real alrededor de las demos (las islas no deben ser el único contenido).
@@ -159,7 +159,7 @@ locales fundadores (`#fundadores`) · confianza · preguntas · cierre (`CtaBand
   incrusta (una isla menos).
 - **Confianza**: se añade "Registro de jornada sin papeles" (RRHH está disponible); se evita
   "conforme a la ley" para no prometer cumplimiento legal.
-- **FAQ** (8, con `FAQPage`): qué es alaCarta (reescrita en clave ecosistema), ¿tengo que
+- **FAQ** (8, con `FAQPage`): qué es Entremesas (reescrita en clave ecosistema), ¿tengo que
   contratarlo todo?, ¿puedo usar mi hardware? (sustituye a "¿Necesito comprar hardware?"),
   comisiones, ¿la app y la web llevan mi marca?, ¿cómo funcionan las llamadas con IA? (con "en
   preparación"), permanencia y plazos. Las nuevas viven en `faqGroups` y salen también en
@@ -168,7 +168,7 @@ locales fundadores (`#fundadores`) · confianza · preguntas · cierre (`CtaBand
   tres salidas por defecto (pruébalo, calcula, demo/te llamamos).
 - **Fundadores**: CTA "Quiero ser local fundador" → `/solicitar-demo?motivo=fundador&origen=home-fundadores`.
 
-**SEO**: título "alaCarta · Software para hostelería: TPV, reservas y ERP" (56 caracteres; el de
+**SEO**: título "Entremesas · Software para hostelería: TPV, reservas y ERP" (56 caracteres; el de
 §5 tenía 77) y descripción de 151 con TPV, restaurantes y bares, sin comisiones y todo en uno; las
 dos en `homeSeo` (`home.ts`), con el precio leído de `pricing.ts`. JSON-LD: `Organization` y
 `WebSite` (layout), `SoftwareApplication` con `Offer` 49 € orientativo y `FAQPage`.

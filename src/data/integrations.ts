@@ -27,7 +27,7 @@ export interface Integration {
   name: string;
   text: string;
   status: 'disponible' | 'en-camino';
-  /** Pieza de alaCarta donde se nota (su página explica el detalle) */
+  /** Pieza de Entremesas donde se nota (su página explica el detalle) */
   via: EcosystemSlug;
 }
 

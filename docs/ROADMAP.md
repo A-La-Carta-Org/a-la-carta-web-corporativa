@@ -23,8 +23,8 @@ el configurador y el pie a la vez.
 | --- | --- | --- |
 | **App propia** (reservas, pedidos y puntos con tu marca) | Construirla como app web instalable (PWA) sobre la carta, pedidos y clientes del sistema; decidir si se publica en tiendas | Producto; la publicación en tiendas está en estudio y la web no la promete |
 | **Llamadas con IA** | Elegir proveedor de voz (socio o propio), número de demostración, idiomas confirmados, audio de la demo, política de grabación y privacidad del llamante | Jordi: proveedor, teléfono, contrato de encargado |
-| **ERP** (compras, proveedores, stock, facturas, tesorería, contabilidad) | Desplegar la rama del ERP; variante de build con marca alaCarta (tokens, logos, PWA, i18n, correos, dominio); integración con el TPV | Jordi: plazo de la marca blanca y de la gestión central multi-marca |
-| **Equipo y RRHH** | Marcado «Disponible», pero necesita la variante con marca alaCarta antes de venderlo como tal | Jordi: plazo de la marca blanca |
+| **ERP** (compras, proveedores, stock, facturas, tesorería, contabilidad) | Desplegar la rama del ERP; variante de build con marca Entremesas (tokens, logos, PWA, i18n, correos, dominio); integración con el TPV | Jordi: plazo de la marca blanca y de la gestión central multi-marca |
+| **Equipo y RRHH** | Marcado «Disponible», pero necesita la variante con marca Entremesas antes de venderlo como tal | Jordi: plazo de la marca blanca |
 
 ### Integraciones internas (diagramas de conexiones)
 
@@ -34,7 +34,7 @@ el configurador y el pie a la vez.
 | Cocina → ERP (descuento de receta en el almacén) | Escandallos del backoffice expuestos al ERP |
 | TPV / comandero → Equipo y RRHH (fichar al empezar el turno) | Identidad común de personas y PIN compartido |
 | Backoffice ↔ ERP (margen real con compras) y ↔ RRHH (coste de personal frente a ventas por hora) | Modelo de datos común o API de informes; es el gran argumento del ecosistema |
-| Llamadas con IA → TPV, reservas, clientes | Proveedor de voz + herramientas de la API de alaCarta |
+| Llamadas con IA → TPV, reservas, clientes | Proveedor de voz + herramientas de la API de Entremesas |
 | Carta QR → reseña en Google; app propia → placas QR | Producto (carta, app) |
 
 ### Integraciones externas (`src/data/integrations.ts`)
@@ -56,14 +56,14 @@ el configurador y el pie a la vez.
 
 ## Fase 1 · Publicación de la web (siguiente)
 
-Objetivo: alacarta.com en producción, captando solicitudes por las cuatro puertas.
+Objetivo: entremesas.app en producción, captando solicitudes por las cuatro puertas.
 
 - Repositorio remoto y CI; Coolify desde el Dockerfile; dominio, DNS y SSL.
 - Endpoint de formularios (contrato en `docs/DESPLIEGUE.md` §6), buzón de ventas y correo
   corporativo; teléfono comercial para «te llamamos».
 - Textos legales con los datos de la sociedad, revisados por un asesor; decidir si la atribución en
   `sessionStorage` requiere consentimiento.
-- Analítica sin cookies (o ninguna) escuchando `alacarta:conversion`.
+- Analítica sin cookies (o ninguna) escuchando `entremesas:conversion`.
 - Search Console, sitemap enviado, comprobación de indexación; volver a revisar VeriFactu y
   registro de jornada en el BOE antes de publicar.
 - Confirmar cifras de precios y presets por sector.
@@ -94,8 +94,8 @@ Criterio de salida: locales fundadores trabajando un mes con el MVP.
 
 ## Fase 4 · Gestión del ecosistema
 
-- Equipo y RRHH con marca alaCarta e identidad común con el TPV (fichaje desde el TPV).
-- ERP con marca alaCarta, desplegado e integrado con TPV y backoffice.
+- Equipo y RRHH con marca Entremesas e identidad común con el TPV (fichaje desde el TPV).
+- ERP con marca Entremesas, desplegado e integrado con TPV y backoffice.
 - Informes cruzados: coste de personal frente a ventas por hora, margen real con compras.
 - Remisión VeriFactu; factura electrónica.
 
