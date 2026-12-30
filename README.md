@@ -30,7 +30,7 @@ aparte: su diseño conceptual está en [`docs/ARQUITECTURA.md`](docs/ARQUITECTUR
 | Estilos     | **CSS nativo** con custom properties            | Sin preprocesador ni utilidades; tokens en `src/styles/tokens.css`       |
 | Contenido   | Datos en TS (`src/data/`) y Markdown (`guias`)  | Fuente única de copy, estados y precios; guías como content collection   |
 | QR          | `qrcode` en build                               | Los QR son SVG generados al compilar, sin JS en el navegador             |
-| Fuentes     | Manrope + Inter, autoalojadas                   | Sin peticiones a terceros; subconjuntos latin/latin-ext                  |
+| Fuentes     | Funnel Display + Funnel Sans, autoalojadas      | Sin peticiones a terceros; subconjuntos latin/latin-ext                  |
 | Calidad     | `astro check`, ESLint, Prettier, comprobadores  | `npm test` lo ejecuta todo                                               |
 | Despliegue  | Vercel, por tags (`publicar.yml`)               | Un tag `v1.x` publica; ver `docs/PUBLICAR.md`. Dockerfile listo para Coolify |
 
@@ -70,7 +70,7 @@ Scripts de `npm`:
 | `npm run check:lead`   | 10 casos de lectura de parámetros del formulario (`src/lib/lead.ts`)         |
 | `npm run check:publicar` | Pruebas de `scripts/publicar.mjs` (formato del tag y `/version.json`)      |
 | `npm run build:brand`  | Regenera favicon, iconos, Open Graph y logotipos PNG desde SVG               |
-| `npm run sync:fonts`   | Copia las fuentes desde `node_modules` a `public/fonts`                      |
+| `npm run build:pdf -- <carpeta>` | Genera los PDF de tarifas y comparativa con los precios de la web |
 
 Variables de entorno: copia `.env.example` a `.env`. Sin `PUBLIC_FORM_ENDPOINT`, los formularios
 ofrecen enviar la solicitud por correo (mailto ya redactado) en vez de enviarla por la red. El
@@ -102,7 +102,7 @@ src/
 │   └── islands/     Componentes Vue interactivos (ver tabla de islas)
 └── pages/           Rutas (ver lista de páginas)
 public/              favicon, iconos, og-image, fuentes, robots.txt, manifest, brand/
-scripts/             check-links, check-quote, check-lead, build-brand, sync-fonts
+scripts/             check-links, check-quote, check-lead, build-brand, build-pdf
 docs/                Documentación (ver índice abajo)
 ```
 
