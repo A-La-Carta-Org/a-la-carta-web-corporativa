@@ -74,8 +74,9 @@ export const hardwareDevices: HardwareDevice[] = [
     slug: 'tablet-fichaje',
     name: 'Tablet de fichaje',
     icon: 'tablet',
-    text: 'En la entrada del local, para que el equipo fiche con su PIN.',
+    text: 'En la entrada del local, para que el equipo fiche con su PIN cuando esté Equipo y RRHH.',
     ownOk: 'Cualquier tablet con navegador, fija en la pared o en un soporte.',
+    status: 'en-camino',
   },
   {
     slug: 'datafono',

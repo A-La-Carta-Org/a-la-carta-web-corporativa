@@ -47,7 +47,7 @@ const paths: Record<CtaTarget, string> = {
 
 /** Etiquetas por defecto de cada puerta, para no repetirlas por la web */
 export const ctaLabels: Record<CtaTarget, string> = {
-  demo: 'Solicitar demo',
+  demo: 'Pedir una demo',
   llamada: 'Te llamamos',
   contacto: 'Contacto',
   probar: 'Pruébalo',

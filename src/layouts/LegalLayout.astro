@@ -60,7 +60,7 @@ const fmt = new Date(LEGAL_UPDATED).toLocaleDateString('es-ES', {
   }
   /* Marcadores de dato pendiente: visibles a propósito */
   .legal :global(.legal__pending) {
-    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
     font-size: 0.9em;
     background: var(--color-warn-soft);
     color: var(--color-warn);

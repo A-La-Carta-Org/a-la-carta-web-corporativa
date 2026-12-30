@@ -25,6 +25,7 @@ import {
   type Dish,
   type Lang,
 } from '@/data/demo';
+import { plato } from '@/data/platos';
 import { ctaHref } from '@/lib/cta';
 import { useTweened } from '@/lib/tween';
 
@@ -647,6 +648,15 @@ function toggleFilter(id: string) {
                   class="dc__item"
                   :class="{ 'is-off': d.soldOut }"
                 >
+                  <img
+                    v-if="plato(d.id)"
+                    :src="plato(d.id)"
+                    alt=""
+                    class="dc__foto"
+                    width="72"
+                    height="72"
+                    loading="lazy"
+                  />
                   <div class="dc__copy">
                     <p class="dc__dish">{{ d.name[lang] }}</p>
                     <p class="dc__text">{{ d.soldOut ? t.soldOut : d.text[lang] }}</p>
@@ -738,7 +748,7 @@ function toggleFilter(id: string) {
               </li>
             </ul>
             <a :href="kitchenHref" class="btn is-primary dc__wide">
-              {{ t.seeKitchen }} <span aria-hidden="true">→</span>
+              {{ t.seeKitchen }}
             </a>
             <button type="button" class="btn is-secondary dc__wide" @click="goView('pay')">
               {{ t.pay }}
@@ -794,7 +804,7 @@ function toggleFilter(id: string) {
                 <b>¿Quieres verlo con tu carta?</b> Te la montamos en una demo corta, con tus platos
                 y tus mesas.
               </p>
-              <a :href="finalHref" class="btn is-primary dc__wide">Solicitar demo</a>
+              <a :href="finalHref" class="btn is-primary dc__wide">Pedir una demo</a>
             </div>
             <button type="button" class="dc__link" @click="goView('carta')">{{ t.keep }}</button>
           </div>
@@ -806,12 +816,8 @@ function toggleFilter(id: string) {
             Esta es una carta de ejemplo de Entremesas, de un restaurante ficticio. ¿Quieres la
             tuya, conectada con tu TPV?
           </p>
-          <a :href="promoHref" class="link-arrow"
-            >Solicitar demo <span aria-hidden="true">→</span></a
-          >
-          <a href="/soluciones/carta-qr" class="link-arrow"
-            >Ver la carta digital QR <span aria-hidden="true">→</span></a
-          >
+          <a :href="promoHref" class="link-arrow">Pedir una demo</a>
+          <a href="/soluciones/carta-qr" class="link-arrow">Ver la carta digital QR</a>
         </aside>
       </div>
 
@@ -1003,7 +1009,7 @@ function toggleFilter(id: string) {
   max-width: 20rem;
   margin-inline: auto;
   padding: 8px;
-  border-radius: 2.4rem;
+  border-radius: 1.75rem;
   background: var(--gray-900);
   box-shadow: var(--shadow-device);
   font-size: var(--text-sm);
@@ -1013,7 +1019,7 @@ function toggleFilter(id: string) {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: 1.9rem;
+  border-radius: 1.3rem;
   background: var(--white);
 }
 .dc.is-embed .dc__scroll {
@@ -1069,7 +1075,7 @@ function toggleFilter(id: string) {
 .dc__langs {
   display: inline-flex;
   padding: 2px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: var(--color-bg-muted);
 }
 .dc__lang {
@@ -1077,7 +1083,7 @@ function toggleFilter(id: string) {
   min-height: 2rem;
   padding: 0 0.5rem;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: transparent;
   font: inherit;
   font-size: var(--text-xs);
@@ -1100,7 +1106,7 @@ function toggleFilter(id: string) {
 .dc__cat {
   flex: 0 0 auto;
   padding: 0.4rem 0.8rem;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: var(--color-bg-muted);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
@@ -1136,7 +1142,7 @@ function toggleFilter(id: string) {
   min-height: 2.5rem;
   padding: 0 var(--space-4);
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: var(--white);
   font: inherit;
   font-size: var(--text-sm);
@@ -1149,7 +1155,7 @@ function toggleFilter(id: string) {
   place-items: center;
   min-width: 1.25rem;
   height: 1.25rem;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: var(--black);
   color: var(--white);
   font-size: var(--text-xs);
@@ -1172,7 +1178,7 @@ function toggleFilter(id: string) {
   min-height: 2.25rem;
   padding: 0 0.85rem;
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: var(--white);
   font: inherit;
   font-size: var(--text-sm);
@@ -1239,7 +1245,16 @@ function toggleFilter(id: string) {
 .dc__item.is-off {
   opacity: 0.5;
 }
+.dc__foto {
+  flex: 0 0 auto;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
 .dc__copy {
+  flex: 1 1 auto;
+  align-content: start;
   display: grid;
   gap: 2px;
   min-width: 0;
@@ -1266,7 +1281,7 @@ function toggleFilter(id: string) {
   height: 1.375rem;
   padding: 0 3px;
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   font-size: 0.6875rem;
   font-weight: var(--weight-medium);
   text-decoration: none;
@@ -1289,7 +1304,6 @@ function toggleFilter(id: string) {
 .dc__num,
 .dc__tp,
 .dc__tq {
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
 }
@@ -1305,7 +1319,7 @@ function toggleFilter(id: string) {
 .dc__q {
   min-width: 1rem;
   text-align: center;
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--text-sm);
 }
 .dc__btn-q {
@@ -1323,11 +1337,11 @@ function toggleFilter(id: string) {
   cursor: pointer;
 }
 .dc__btn-q.is-on {
-  background: var(--black);
-  border-color: var(--black);
+  background: var(--coral-500);
+  border-color: var(--coral-500);
   color: var(--white);
   font-size: var(--text-sm);
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 .dc__legend {
   margin-top: var(--space-10);
@@ -1366,7 +1380,7 @@ function toggleFilter(id: string) {
   height: 2.75rem;
   display: grid;
   place-items: center;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: var(--black);
   color: var(--white);
 }
@@ -1495,7 +1509,7 @@ function toggleFilter(id: string) {
   padding: 0 var(--space-5);
   border: 0;
   border-radius: var(--radius-md);
-  background: var(--black);
+  background: var(--coral-500);
   color: var(--white);
   font: inherit;
   font-weight: var(--weight-medium);
@@ -1606,7 +1620,7 @@ function toggleFilter(id: string) {
   height: 2.25rem;
   flex: 0 0 auto;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: var(--color-bg-muted);
   font-size: var(--text-xl);
   line-height: 1;

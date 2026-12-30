@@ -1,21 +1,25 @@
 ---
 /**
- * Cabecera de sección. El título va en `title` o, si lleva una palabra de acento
- * (`<em>`), en el slot `title`.
+ * Cabecera de sección: título y, si hace falta, una línea de texto. Con `align="split"` el
+ * texto pasa a la derecha en escritorio, para que no todas las secciones empiecen igual.
  */
 interface Props {
-  eyebrow?: string;
   title?: string;
   text?: string;
-  align?: 'left' | 'center';
+  align?: 'left' | 'center' | 'split';
   as?: 'h1' | 'h2' | 'h3';
   class?: string;
 }
-const { eyebrow, title, text, align = 'left', as: Tag = 'h2', class: className = '' } = Astro.props;
+const { title, text, align = 'left', as: Tag = 'h2', class: className = '' } = Astro.props;
 ---
 
-<div class:list={['section-header', className, { 'is-center': align === 'center' }]}>
-  {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+<div
+  class:list={[
+    'section-header',
+    className,
+    { 'is-center': align === 'center', 'is-split': align === 'split' },
+  ]}
+>
   {Astro.slots.has('title') ? (
     <Tag>
       <slot name="title" />

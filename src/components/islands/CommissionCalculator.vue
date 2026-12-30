@@ -419,7 +419,6 @@ const fullHref = ctaHref({ to: 'calculadora', origen: props.origen });
   grid-column: 1 / -1;
 }
 .cc__num {
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 .cc__range {
@@ -445,15 +444,13 @@ const fullHref = ctaHref({ to: 'calculadora', origen: props.origen });
   border-radius: var(--radius-md);
   background: var(--white);
   box-shadow: var(--shadow-device);
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
   color: var(--color-text-strong);
 }
 .cc__head {
   font-size: var(--text-xs);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
   color: var(--color-text-muted);
 }
 .cc__ticket dl {

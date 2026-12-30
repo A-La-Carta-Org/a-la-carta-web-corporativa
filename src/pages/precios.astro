@@ -91,7 +91,6 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
 >
   <PageHero
     variant="center"
-    eyebrow="Precios"
     title="Un precio por local. Sin comisiones, sin permanencia."
     text={`Cuota fija al mes por cada local, con lo que necesites: de la barra al almacén. Ni comisión por reserva, ni por pedido online, ni por pago con QR. ${TRIAL_DAYS} días de prueba sin tarjeta y el precio garantizado ${PRICE_LOCK_MONTHS} meses.`}
   />
@@ -113,7 +112,6 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
   <section class="section has-rule" id="monta">
     <div class="container">
       <SectionHeader
-        eyebrow="Monta tu Entremesas"
         title="Pide a la carta y mira el ticket"
         text="Marca lo que necesitas, como en una carta. El ticket se escribe solo, te dice qué plan te sale más barato y lo puedes compartir o recibir por correo."
       />
@@ -126,7 +124,6 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
   <section class="section has-rule" id="comparativa">
     <div class="container">
       <SectionHeader
-        eyebrow="Herramientas sueltas o Entremesas"
         title="Lo que cuesta montarlo por piezas"
         text="Lo que se paga en el mercado por cada pieza contratada por separado, con precios públicos. Un mismo restaurante suele juntar cuatro o cinco de estas cuotas, más las comisiones."
       />
@@ -176,7 +173,6 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
   <section class="section has-rule" id="comisiones">
     <div class="container">
       <SectionHeader
-        eyebrow="Calculadora de comisiones"
         title="¿Cuánto se te va en comisiones?"
         text="Con tus pedidos a domicilio de un mes, una cuenta rápida. La versión completa suma también las reservas por comensal y los pagos con QR."
       />
@@ -192,7 +188,6 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
   <section class="section is-soft" id="modulos">
     <div class="container">
       <SectionHeader
-        eyebrow="Qué incluye cada plan"
         title="Módulo a módulo"
         text={`Agrupado por familias. Lo que no va dentro de un plan se puede añadir, salvo lo que está en camino. ${PRICE_NOTE}`}
       />
@@ -292,7 +287,6 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
   <section class="section" id="complementos">
     <div class="container">
       <SectionHeader
-        eyebrow="Complementos"
         title="Para cualquier plan, con su precio"
         text={`Se suman al plan que tengas. Lo que está en camino enseña su precio previsto: hoy no se contrata ni se cobra.`}
       />
@@ -323,7 +317,6 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
               <div class="addon__links">
                 <a href={`/soluciones/${s.slug}`} class="link-arrow">
                   Cómo funciona
-                  <Icon name="arrow-right" size={14} />
                 </a>
                 <a
                   href={
@@ -352,7 +345,6 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
     <div class="container pricing-cols">
       <div>
         <SectionHeader
-          eyebrow="Equipamiento"
           title="Dispositivos, kits y placas"
           text={`No se paga por dispositivo: el ${plans[0]!.name} admite hasta ${ESENCIAL_DEVICES} por local entre TPV, comanderos y pantallas, y el ${completo.name} no tiene límite. El equipo se presupuesta contigo, o usas el tuyo.`}
         />
@@ -382,16 +374,15 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
         </ul>
         <p class="price-list__links">
           <a href="/hardware" class="link-arrow">
-            Hardware <Icon name="arrow-right" size={14} />
+            Hardware
           </a>
           <a href="/hardware/placas-qr" class="link-arrow">
-            Placas QR <Icon name="arrow-right" size={14} />
+            Placas QR
           </a>
         </p>
       </div>
       <div>
         <SectionHeader
-          eyebrow="Puesta en marcha"
           title="Para empezar bien"
           text="La configuración remota está incluida en todos los planes. Lo presencial se contrata aparte; los locales fundadores lo tienen incluido."
         />
@@ -410,7 +401,7 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
         </ul>
         <p class="price-list__links">
           <a href="/puesta-en-marcha" class="link-arrow">
-            Cómo es la puesta en marcha <Icon name="arrow-right" size={14} />
+            Cómo es la puesta en marcha
           </a>
         </p>
       </div>
@@ -419,15 +410,11 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
 
   <section class="section is-soft">
     <div class="container">
-      <SectionHeader
-        eyebrow="Lo que no cobramos"
-        title="Cero comisiones, de verdad"
-        align="center"
-      />
+      <SectionHeader title="Cero comisiones, de verdad" align="center" />
       <ul role="list" class="zero-grid">
         <li class="column">
           <h3>0 % por reserva</h3>
-          <p>Las reservas desde tu web o Google no llevan coste por comensal.</p>
+          <p>Las reservas desde tu web no llevan coste por comensal.</p>
         </li>
         <li class="column">
           <h3>0 % por pedido online</h3>
@@ -453,7 +440,6 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
     <div class="container founders">
       <div class="founders__copy">
         <SectionHeader
-          eyebrow="Locales fundadores"
           title={`${FOUNDER_SPOTS} locales para construirlo con ellos`}
           text="Entremesas es nuevo y no tiene clientes que enseñarte todavía. A los primeros locales que lo usen en su servicio y nos cuenten qué falla les damos condiciones de fundador. Son plazas reales, sin cuenta atrás ni fecha límite."
         />
@@ -465,7 +451,7 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
             Quiero ser local fundador
           </a>
           <a href="/locales-fundadores" class="link-arrow">
-            Cómo funciona <Icon name="arrow-right" size={14} />
+            Cómo funciona
           </a>
         </div>
       </div>
@@ -531,8 +517,6 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
   .cmp thead th {
     font-size: var(--text-xs);
     font-weight: var(--weight-medium);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
     color: var(--color-text-muted);
     background: var(--color-bg-soft);
   }
@@ -593,8 +577,6 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
   .plan-table thead th {
     font-size: var(--text-xs);
     font-weight: var(--weight-medium);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
     color: var(--color-text-muted);
     background: var(--color-bg-soft);
   }
@@ -607,8 +589,6 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
     background: var(--color-bg-soft);
     font-size: var(--text-xs);
     font-weight: var(--weight-medium);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
     color: var(--color-text-muted);
   }
   .plan-table__family span {
@@ -857,8 +837,6 @@ const description = `Planes por local y mes, sin permanencia ni comisiones: ${pl
       display: block;
       font-size: var(--text-xs);
       font-weight: var(--weight-medium);
-      letter-spacing: var(--tracking-wide);
-      text-transform: uppercase;
       color: var(--color-text-muted);
     }
 

@@ -398,7 +398,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
         <b>La IA propone, tú decides.</b> Llamadas con IA está en camino: esto es una simulación sin
         audio, con un restaurante ficticio. ¿Te contamos cómo atendería tu teléfono?
       </p>
-      <a :href="demoHref" class="link-arrow">Solicitar demo <span aria-hidden="true">→</span></a>
+      <a :href="demoHref" class="link-arrow">Pedir una demo</a>
     </div>
     <p class="sr-only" role="status" aria-live="polite">{{ live }}</p>
   </div>
@@ -438,7 +438,7 @@ onBeforeUnmount(() => cancelAnimationFrame(raf));
   min-height: 2.5rem;
   padding: 0 var(--space-4);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: var(--white);
   font: inherit;
   font-size: var(--text-sm);

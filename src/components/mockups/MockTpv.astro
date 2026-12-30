@@ -1,9 +1,12 @@
 ---
 /**
- * TPV: ticket a la izquierda, carta a la derecha, cobro abajo. `mode` cambia el contenido según
+ * Comanda del TPV: el ticket a la izquierda, partido en lo que falta por enviar, lo que está en
+ * cocina y lo servido; la carta con fotos a la derecha. `mode` cambia el contenido según
  * el tipo de local (docs/auditoria/12 §2.1): sala (por defecto), barra, mostrador, grifos y noche.
  * El modo noche se pinta en oscuro desde `Mockup` (clase `is-night`).
  */
+import Foto from '@/components/ui/Foto.astro';
+import MkTop from './MkTop.astro';
 import type { TpvMode } from './modes';
 
 interface Props {
@@ -17,11 +20,16 @@ interface Line {
   sub?: string;
   /** Importe de la línea en euros */
   price: number;
+  /** Dónde está: sin indicar, por enviar */
+  at?: 'cocina' | 'servido';
 }
 interface Tile {
   name: string;
   price: number;
-  sel?: boolean;
+  /** Foto de `src/assets/fotos` */
+  photo?: string;
+  /** Cuántos hay por enviar */
+  sel?: number;
   off?: boolean;
 }
 interface ModeData {
@@ -32,66 +40,64 @@ interface ModeData {
   badge?: [number, number];
   ticket: string;
   sub: string;
-  pill: string;
   lines: Line[];
-  pay: [string, string, string];
+  /** Botón claro y botón principal */
+  pay: [string, string];
   cats: string[];
   tiles: Tile[];
 }
 
 const modes: Record<TpvMode, ModeData> = {
   sala: {
-    tabs: ['Sala', 'Barra', 'Pedidos', 'Reservas'],
+    tabs: ['Sala', 'Barra', 'Pedidos', 'Reservas', 'Caja'],
     on: 0,
     badge: [2, 3],
     ticket: 'Mesa 12',
-    sub: '4 comensales · 42 min',
-    pill: 'Abierta',
+    sub: '4 personas, 42 min',
     lines: [
-      { q: 2, name: 'Ensalada de burrata', sub: 'sin cebolla', price: 25 },
-      { q: 1, name: 'Entrecot 300 g', sub: 'al punto · guarnición patata', price: 24.5 },
-      { q: 1, name: 'Arroz meloso de setas', price: 16 },
-      { q: 3, name: 'Agua 1 l', price: 8.7 },
-      { q: 1, name: 'Vino tinto crianza', price: 19 },
+      { q: 1, name: 'Entrecot', sub: 'Al punto', price: 24.5 },
+      { q: 3, name: 'Agua', price: 7.5 },
+      { q: 1, name: 'Secreto a la brasa', sub: '9 min', price: 18, at: 'cocina' },
+      { q: 2, name: 'Ensalada de ventresca', sub: 'Una sin cebolla', price: 25, at: 'servido' },
+      { q: 1, name: 'Tabla de ibéricos', price: 18, at: 'servido' },
     ],
-    pay: ['Dividir', 'Tarjeta', 'Cobrar'],
-    cats: ['Entrantes', 'Carnes', 'Arroces', 'Postres', 'Bebidas', 'Menú del día'],
+    pay: ['Cobrar', 'Enviar 4'],
+    cats: ['Entrantes', 'Carnes', 'Pescados', 'Postres', 'Bebidas', 'Vinos'],
     tiles: [
-      { name: 'Ensalada de burrata', price: 12.5, sel: true },
-      { name: 'Croquetas de jamón', price: 9 },
-      { name: 'Pulpo a la brasa', price: 18 },
-      { name: 'Tartar de atún', price: 16.5 },
-      { name: 'Alcachofas confitadas', price: 11, off: true },
-      { name: 'Bravas de la casa', price: 7.5 },
-      { name: 'Jamón ibérico', price: 22 },
-      { name: 'Tabla de quesos', price: 14 },
-      { name: 'Pan y alioli', price: 2.5 },
+      { name: 'Ensalada de ventresca', price: 12.5, photo: 'ensalada-ventresca' },
+      { name: 'Salmorejo', price: 7, photo: 'salmorejo' },
+      { name: 'Tabla de ibéricos', price: 18, photo: 'tabla-ibericos' },
+      { name: 'Entrecot', price: 24.5, photo: 'entrecot', sel: 1 },
+      { name: 'Bruschetta', price: 8.5, photo: 'bruschetta' },
+      { name: 'Salmón a la plancha', price: 17, photo: 'salmon' },
+      { name: 'Tomate de temporada', price: 9.5, photo: 'tomate', off: true },
+      { name: 'Costillas', price: 16, photo: 'costillas' },
+      { name: 'Tarta de queso', price: 6.5, photo: 'tarta-queso' },
     ],
   },
   barra: {
     tabs: ['Barra', 'Terraza', 'Sala', 'Pedidos'],
     on: 0,
     ticket: 'Barra',
-    sub: 'Cobro directo · sin abrir mesa',
-    pill: 'Rápido',
+    sub: 'Sin abrir mesa',
     lines: [
       { q: 2, name: 'Caña', price: 4.8 },
-      { q: 1, name: 'Tinto de verano', price: 3 },
-      { q: 1, name: 'Pincho de tortilla', sub: 'caliente', price: 3.2 },
-      { q: 1, name: 'Ración de bravas', price: 6.5 },
+      { q: 1, name: 'Vino tinto', price: 3 },
+      { q: 1, name: 'Pincho de tortilla', sub: 'Caliente', price: 3.2 },
+      { q: 1, name: 'Tabla de ibéricos', price: 12 },
     ],
-    pay: ['Efectivo', 'Tarjeta', 'Cobrar'],
+    pay: ['Efectivo', 'Cobrar'],
     cats: ['Favoritos', 'Cervezas', 'Vinos', 'Tapas', 'Raciones', 'Cafés'],
     tiles: [
-      { name: 'Caña', price: 2.4, sel: true },
-      { name: 'Doble', price: 3.2 },
-      { name: 'Tercio', price: 2.8 },
-      { name: 'Tinto de verano', price: 3 },
-      { name: 'Vermut', price: 3.5 },
-      { name: 'Pincho de tortilla', price: 3.2 },
-      { name: 'Bravas', price: 6.5 },
-      { name: 'Boquerones', price: 8, off: true },
-      { name: 'Café solo', price: 1.4 },
+      { name: 'Caña', price: 2.4, photo: 'cana', sel: 2 },
+      { name: 'Vino tinto', price: 3, photo: 'tinto', sel: 1 },
+      { name: 'Pincho de tortilla', price: 3.2, photo: 'pincho-tortilla', sel: 1 },
+      { name: 'Tabla de ibéricos', price: 12, photo: 'tabla-ibericos', sel: 1 },
+      { name: 'Bocadillo de lomo', price: 6, photo: 'bocadillo-lomo' },
+      { name: 'Limonada', price: 3.5, photo: 'limonada' },
+      { name: 'Café solo', price: 1.4, photo: 'cafe-solo' },
+      { name: 'Zumo de naranja', price: 3, photo: 'zumo', off: true },
+      { name: 'Agua', price: 2, photo: 'agua' },
     ],
   },
   mostrador: {
@@ -99,34 +105,32 @@ const modes: Record<TpvMode, ModeData> = {
     on: 0,
     badge: [2, 2],
     ticket: 'Ticket 214',
-    sub: 'Para llevar · Ana, 9 de 10 cafés',
-    pill: 'Mostrador',
+    sub: 'Para llevar',
     lines: [
-      { q: 1, name: 'Café con leche', sub: 'avena · grande · para llevar', price: 2.3 },
-      { q: 1, name: 'Cruasán a la plancha', sub: 'con mantequilla', price: 2.2 },
+      { q: 1, name: 'Café con leche', sub: 'Avena, grande', price: 2.3 },
+      { q: 1, name: 'Cruasán', sub: 'A la plancha', price: 2.2 },
       { q: 1, name: 'Zumo de naranja', price: 3 },
-      { q: 1, name: 'Tostada con tomate', price: 2.5 },
+      { q: 1, name: 'Tostada de aguacate', price: 5.5 },
     ],
-    pay: ['Efectivo', 'Tarjeta', 'Cobrar'],
-    cats: ['Cafés', 'Tés', 'Bollería', 'Tostadas', 'Zumos', 'Para llevar'],
+    pay: ['Efectivo', 'Cobrar'],
+    cats: ['Cafés', 'Tés', 'Bollería', 'Tostadas', 'Zumos'],
     tiles: [
-      { name: 'Café con leche', price: 1.8, sel: true },
-      { name: 'Cortado', price: 1.5 },
-      { name: 'Americano', price: 1.6 },
-      { name: 'Capuchino', price: 2.2 },
-      { name: 'Flat white', price: 2.6 },
-      { name: 'Matcha latte', price: 3.2, off: true },
-      { name: 'Descafeinado', price: 1.7 },
-      { name: 'Chai latte', price: 2.8 },
-      { name: 'Colacao', price: 1.9 },
+      { name: 'Café con leche', price: 1.8, photo: 'cafe-leche', sel: 1 },
+      { name: 'Cortado', price: 1.5, photo: 'cortado' },
+      { name: 'Capuchino', price: 2.2, photo: 'capuchino' },
+      { name: 'Latte', price: 2.6, photo: 'latte' },
+      { name: 'Matcha latte', price: 3.2, photo: 'matcha', off: true },
+      { name: 'Cruasán', price: 2.2, photo: 'croissant', sel: 1 },
+      { name: 'Tostada de aguacate', price: 5.5, photo: 'tostada-aguacate', sel: 1 },
+      { name: 'Muffin', price: 2.8, photo: 'muffin' },
+      { name: 'Zumo de naranja', price: 3, photo: 'zumo', sel: 1 },
     ],
   },
   grifos: {
     tabs: ['Sala', 'Barra', 'Terraza', 'Pedidos'],
     on: 2,
     ticket: 'Mesa T6',
-    sub: '8 personas · 3 rondas',
-    pill: 'Abierta',
+    sub: '8 personas, 3 rondas',
     lines: [
       { q: 4, name: 'Pinta IPA', sub: 'ronda 3', price: 22 },
       { q: 3, name: 'Caña rubia', sub: 'ronda 3', price: 7.5 },
@@ -134,12 +138,12 @@ const modes: Record<TpvMode, ModeData> = {
       { q: 2, name: 'Patatas de la casa', price: 11 },
       { q: 1, name: 'Tabla de embutidos', price: 13 },
     ],
-    pay: ['Dividir', 'Tarjeta', 'Cobrar'],
+    pay: ['Dividir', 'Cobrar'],
     cats: ['Grifos', 'Botellas', 'Raciones', 'Tapas', 'Sin alcohol'],
     tiles: [
       { name: 'Caña rubia', price: 2.5 },
       { name: 'Pinta rubia', price: 4.5 },
-      { name: 'Pinta IPA', price: 5.5, sel: true },
+      { name: 'Pinta IPA', price: 5.5, sel: 4 },
       { name: 'Caña tostada', price: 2.8 },
       { name: 'Pinta tostada', price: 4.9 },
       { name: 'Jarra 1 l', price: 9 },
@@ -152,19 +156,18 @@ const modes: Record<TpvMode, ModeData> = {
     tabs: ['Barra', 'Cuentas', 'Reservas'],
     on: 0,
     badge: [1, 4],
-    ticket: 'Cuenta · Laura',
-    sub: '6 personas · desde 23:40',
-    pill: 'Abierta',
+    ticket: 'Cuenta de Laura',
+    sub: '6 personas, desde 23:40',
     lines: [
-      { q: 2, name: 'Gin tonic', sub: 'premium · pepino', price: 22 },
+      { q: 2, name: 'Gin tonic', sub: 'Con pepino', price: 22 },
       { q: 2, name: 'Mojito', price: 18 },
       { q: 1, name: 'Ron cola', price: 8 },
-      { q: 1, name: 'Chupito', sub: 'invitación · cumpleaños · Marta', price: 0 },
+      { q: 1, name: 'Chupito', sub: 'Invitación', price: 0 },
     ],
-    pay: ['Dividir', 'Tarjeta', 'Cobrar'],
+    pay: ['Dividir', 'Cobrar'],
     cats: ['Cócteles', 'Combinados', 'Cervezas', 'Chupitos', 'Sin alcohol'],
     tiles: [
-      { name: 'Gin tonic', price: 11, sel: true },
+      { name: 'Gin tonic', price: 11, sel: 1 },
       { name: 'Mojito', price: 9 },
       { name: 'Margarita', price: 9.5 },
       { name: 'Negroni', price: 10 },
@@ -180,85 +183,69 @@ const modes: Record<TpvMode, ModeData> = {
 const d = modes[mode];
 const eur = (n: number) => n.toFixed(2).replace('.', ',');
 const total = d.lines.reduce((s, l) => s + l.price, 0);
-// IVA del 10 % incluido (hostelería), solo para que la maqueta cuadre
-const vat = total - total / 1.1;
+const groups = [
+  { title: 'Por enviar', lines: d.lines.filter((l) => !l.at), fresh: true },
+  { title: 'En cocina', lines: d.lines.filter((l) => l.at === 'cocina') },
+  { title: 'Servido', lines: d.lines.filter((l) => l.at === 'servido') },
+].filter((g) => g.lines.length);
+// En barra y mostrador se cobra en el acto: no hay nada «por enviar»
+const direct = !d.lines.some((l) => l.at);
 ---
 
 <div class="mk mk-tpv">
-  <div class="mk-topbar">
-    <span class="mk-logo">
-      <i></i>
-      <i></i>
-      <i></i>
-      <i></i>
-    </span>
-    <div class="mk-tabs">
-      {d.tabs.map((t, i) => (
-        <span class:list={['mk-tab', { 'is-on': i === d.on }]}>
-          {t}
-          {d.badge && d.badge[0] === i && <b class="mk-pill is-dark num">{d.badge[1]}</b>}
-        </span>
-      ))}
-    </div>
-    <div class="mk-right">
-      <span class="mk-pill is-ok">
-        <i class="mk-dot"></i> Conectado
-      </span>
-      <span class="mk-avatar">MR</span>
-    </div>
-  </div>
+  <MkTop tabs={d.tabs} on={d.on} badge={d.badge} time={mode === 'noche' ? '00:52' : '21:38'} />
   <div class="mk-tpv__body">
     <aside class="mk-tpv__ticket">
       <div class="mk-tpv__head">
-        <div>
-          <div class="mk-strong">{d.ticket}</div>
-          <div class="mk-muted">{d.sub}</div>
-        </div>
-        <span class="mk-pill">{d.pill}</span>
+        <b>{d.ticket}</b>
+        <span class="mk-muted">{d.sub}</span>
       </div>
       <div class="mk-tpv__lines">
-        {d.lines.map((l) => (
-          <div class="mk-row">
-            <span class="num mk-muted">{l.q}</span>
-            <span class="grow">
-              {l.name}
-              {l.sub && <span class="sub">{l.sub}</span>}
-            </span>
-            <span class="num">{eur(l.price)}</span>
+        {groups.map((g) => (
+          <div class="mk-tpv__group">
+            {!direct && <p class:list={[{ 'is-fresh': g.fresh }]}>{g.title}</p>}
+            {g.lines.map((l) => (
+              <div class="mk-line">
+                <span class:list={['mk-qty', { 'is-new': g.fresh }]}>{l.q}</span>
+                <span class="grow">
+                  {l.name}
+                  {l.sub && <small>{l.sub}</small>}
+                </span>
+                <b>{eur(l.price)}</b>
+              </div>
+            ))}
           </div>
         ))}
       </div>
-      <div class="mk-tpv__total">
-        <div class="mk-row">
-          <span class="grow mk-muted">Subtotal</span>
-          <span class="num">{eur(total)}</span>
-        </div>
-        <div class="mk-row">
-          <span class="grow mk-muted">IVA incl.</span>
-          <span class="num mk-muted">{eur(vat)}</span>
-        </div>
+      <div class="mk-tpv__foot">
         <div class="mk-tpv__sum">
           <span>Total</span>
-          <span class="num">{eur(total)} €</span>
+          <b>{eur(total)} €</b>
         </div>
-      </div>
-      <div class="mk-tpv__pay">
-        <span class="mk-btn is-soft">{d.pay[0]}</span>
-        <span class="mk-btn is-soft">{d.pay[1]}</span>
-        <span class="mk-btn is-dark">{d.pay[2]}</span>
+        <div class="mk-tpv__pay">
+          <span class="mk-btn">{d.pay[0]}</span>
+          <span class="mk-btn is-main">{d.pay[1]}</span>
+        </div>
       </div>
     </aside>
     <section class="mk-tpv__menu">
-      <div class="mk-tpv__cats">
+      <div class="mk-cats">
         {d.cats.map((c, i) => (
-          <span class:list={['mk-tab', { 'is-on': i === 0 }]}>{c}</span>
+          <span class:list={[{ 'is-on': i === 0 }]}>{c}</span>
         ))}
       </div>
-      <div class="mk-grid mk-tpv__tiles">
+      <div class="mk-tpv__tiles">
         {d.tiles.map((t) => (
-          <span class:list={['mk-tile', { 'is-sel': t.sel, 'is-off': t.off }]}>
-            {t.name} <span class="num">{eur(t.price)}</span>
-          </span>
+          <div class:list={['mk-prod', { 'is-off': t.off, 'has-photo': t.photo }]}>
+            {t.photo && (
+              <span class="mk-prod__photo">
+                <Foto name={t.photo} width={200} />
+              </span>
+            )}
+            {t.sel && <b class="mk-qty is-new">{t.sel}</b>}
+            <span class="mk-prod__name">{t.name}</span>
+            <span class="mk-muted">{t.off ? 'Agotado' : `${eur(t.price)} €`}</span>
+          </div>
         ))}
       </div>
     </section>
@@ -268,65 +255,130 @@ const vat = total - total / 1.1;
 <style>
   .mk-tpv__body {
     display: grid;
-    grid-template-columns: 38% 1fr;
-    min-height: 300px;
+    grid-template-columns: 35% minmax(0, 1fr);
+    min-height: 33em;
   }
   .mk-tpv__ticket {
-    border-right: 1px solid var(--gray-200);
     display: flex;
     flex-direction: column;
-    padding: 12px;
-    gap: 10px;
+    border-right: 1px solid var(--gray-200);
   }
   .mk-tpv__head {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
+    align-items: baseline;
+    gap: 0.8em;
+    padding: 0.9em 1.1em;
+    border-bottom: 1px solid var(--gray-200);
+  }
+  .mk-tpv__head b {
+    font: 500 1.65em/1.1 var(--font-display);
+    letter-spacing: -0.02em;
   }
   .mk-tpv__lines {
     flex: 1 1 auto;
   }
-  .mk-tpv__total {
-    border-top: 1px dashed var(--gray-300);
-    padding-top: 4px;
+  .mk-tpv__group {
+    padding: 0.8em 1.1em;
+  }
+  .mk-tpv__group + .mk-tpv__group {
+    border-top: 1px solid var(--gray-200);
+  }
+  .mk-tpv__group p {
+    margin-bottom: 0.2em;
+    font-size: 0.88em;
+    font-weight: 600;
+    color: var(--gray-500);
+  }
+  .mk-tpv__group p.is-fresh {
+    color: var(--mk-coral-text, var(--coral-600));
+  }
+  .mk-tpv__foot {
+    padding: 0.9em 1.1em 1.1em;
+    border-top: 1px solid var(--gray-200);
   }
   .mk-tpv__sum {
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 0.7em;
     font-weight: 600;
-    font-size: 13px;
-    padding-top: 6px;
+  }
+  .mk-tpv__sum b {
+    font: 500 2em/1 var(--font-display);
+    letter-spacing: -0.03em;
   }
   .mk-tpv__pay {
     display: grid;
-    grid-template-columns: 1fr 1fr 1.4fr;
-    gap: 6px;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6em;
+  }
+  .mk-tpv__pay .mk-btn {
+    padding-block: 1em;
   }
   .mk-tpv__menu {
-    padding: 12px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 0.9em;
+    padding: 0.9em;
     background: var(--gray-50);
   }
-  .mk-tpv__cats {
-    display: flex;
-    gap: 2px;
-    flex-wrap: wrap;
-  }
   .mk-tpv__tiles {
-    grid-template-columns: repeat(3, 1fr);
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75em;
+  }
+  .mk-prod {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.1em;
+    padding: 0.7em 0.8em 0.75em;
+    border-radius: 9px;
+    background: var(--white);
+    box-shadow: 0 0 0 1px var(--gray-200);
+    overflow: hidden;
+  }
+  .mk-prod:not(.has-photo) {
+    justify-content: flex-end;
+  }
+  .mk-prod__photo {
+    flex: 1 1 5.6em;
+    min-height: 5.6em;
+    height: 0;
+    margin: -0.7em -0.8em 0.55em;
+    overflow: hidden;
+  }
+  .mk-prod__name {
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .mk-prod > .mk-qty {
+    position: absolute;
+    top: 0.6em;
+    right: 0.6em;
+    width: 1.9em;
+    height: 1.9em;
+  }
+  .mk-prod.is-off {
+    background: transparent;
+    color: var(--gray-500);
+  }
+  .mk-prod.is-off .mk-prod__photo {
+    filter: grayscale(1);
+    opacity: 0.4;
   }
   @container (max-width: 520px) {
     .mk-tpv__body {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     .mk-tpv__ticket {
       border-right: 0;
       border-bottom: 1px solid var(--gray-200);
     }
-    .mk-tpv__tiles {
-      grid-template-columns: repeat(2, 1fr);
+    .mk-prod:nth-child(n + 4) {
+      display: none;
     }
   }
 </style>

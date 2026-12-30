@@ -1,6 +1,6 @@
 ---
 /**
- * Cierre de página (docs/auditoria/11 §7): una banda oscura con el titular y **tres salidas** en
+ * Cierre de página (docs/auditoria/11 §7): el titular, un plato y **tres salidas** en
  * escalera de compromiso — pruébalo (sin datos), calcula o configura (precio al momento) y habla
  * con nosotros (solicitar demo o te llamamos). Todos los enlaces salen de `ctaHref()` y llevan el
  * `origen` de la página.
@@ -9,6 +9,8 @@
  * Monta tu Entremesas con el producto o el sector preseleccionado. Cada salida se puede cambiar o
  * quitar (`null`) por página.
  */
+import Foto from '@/components/ui/Foto.astro';
+import { sectorFoto, solutionFoto } from '@/data/fotos';
 import Icon from '@/components/ui/Icon.astro';
 import type { IconName } from '@/components/ui/icons';
 import { DEMO_MINUTES, TRIAL_DAYS } from '@/data/site';
@@ -35,7 +37,7 @@ interface Props {
   tryLink?: Exit | null;
   /** Salida «Calcula». `null` la quita */
   calcLink?: Exit | null;
-  /** Botón principal de «Habla con nosotros» (por defecto, Solicitar demo) */
+  /** Botón principal de «Habla con nosotros» (por defecto, Pedir una demo) */
   primary?: { label: string; href: string };
   /** Texto de «Habla con nosotros» */
   talkText?: string;
@@ -44,6 +46,11 @@ interface Props {
   /** Enlace pequeño bajo los botones («Escríbenos», «Cómo funciona el programa»…) */
   extraLink?: { label: string; href: string };
 }
+
+const nextFoto = (name: string) => {
+  const all = Object.values(solutionFoto);
+  return all[(all.indexOf(name) + 4) % all.length]!;
+};
 
 const { modulo, sector, origen, call = true, extraLink } = Astro.props;
 
@@ -68,9 +75,16 @@ const {
   text = `En una videollamada corta repasamos tu carta, tus canales y tu equipo, y te enseñamos la plataforma con un caso como el tuyo. Después, ${TRIAL_DAYS} días de prueba sin tarjeta.`,
   tryLink = defaultTry,
   calcLink = defaultCalc,
-  primary = { label: 'Solicitar demo', href: ctaHref({ to: 'demo', modulo, sector, origen }) },
+  primary = { label: 'Pedir una demo', href: ctaHref({ to: 'demo', modulo, sector, origen }) },
   talkText = `Una demo de ${DEMO_MINUTES} minutos con tu caso, o te llamamos cuando te venga bien.`,
 } = Astro.props;
+const productFoto = (solutionFoto as Record<string, string | undefined>)[modulo ?? ''];
+/* En el cierre de un producto, otra foto que la de arriba: la del producto siguiente */
+const fotoName = sector
+  ? sectorFoto[sector].name
+  : productFoto
+    ? nextFoto(productFoto)
+    : 'tabla-ibericos';
 const callHref = ctaHref({ to: 'llamada', modulo, sector, origen });
 
 const exits: { kicker: string; icon: IconName; exit: Exit }[] = [
@@ -79,11 +93,14 @@ const exits: { kicker: string; icon: IconName; exit: Exit }[] = [
 ];
 ---
 
-<section class="section is-dark cta-band">
+<section class="section is-soft cta-band">
   <div class="container cta-band__inner">
     <div class="cta-band__copy">
       <h2>{title}</h2>
       <p class="muted">{text}</p>
+    </div>
+    <div class="cta-band__foto">
+      <Foto name={fotoName} width={520} sizes="(max-width: 1024px) 100vw, 520px" />
     </div>
     <ul role="list" class:list={['cta-band__exits', `has-${exits.length + 1}`]}>
       {exits.map(({ kicker, icon, exit }) => (
@@ -95,7 +112,6 @@ const exits: { kicker: string; icon: IconName; exit: Exit }[] = [
           {exit.text && <p class="cta-band__text">{exit.text}</p>}
           <a href={exit.href} class="cta-band__link">
             {exit.label}
-            <Icon name="arrow-right" size={16} />
           </a>
         </li>
       ))}
@@ -106,12 +122,11 @@ const exits: { kicker: string; icon: IconName; exit: Exit }[] = [
         </p>
         <p class="cta-band__text">{talkText}</p>
         <div class="cta-band__actions">
-          <a href={primary.href} class="btn is-inverse is-lg">
+          <a href={primary.href} class="btn is-primary is-lg">
             {primary.label}
-            <Icon name="arrow-right" size={16} class="btn-arrow" />
           </a>
           {call && (
-            <a href={callHref} class="btn is-inverse-outline is-lg">
+            <a href={callHref} class="btn is-secondary is-lg">
               <Icon name="ai-call" size={16} />
               Te llamamos
             </a>
@@ -120,7 +135,6 @@ const exits: { kicker: string; icon: IconName; exit: Exit }[] = [
         {extraLink && (
           <a href={extraLink.href} class="cta-band__link is-small">
             {extraLink.label}
-            <Icon name="arrow-right" size={16} />
           </a>
         )}
       </li>
@@ -131,7 +145,19 @@ const exits: { kicker: string; icon: IconName; exit: Exit }[] = [
 <style>
   .cta-band__inner {
     display: grid;
-    gap: var(--space-12);
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: var(--space-10) var(--space-16);
+  }
+  .cta-band__foto {
+    position: relative;
+    grid-area: 1 / 2 / 3 / 3;
+    min-height: 26rem;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+  }
+  .cta-band__foto :global(img) {
+    position: absolute;
+    inset: 0;
   }
   .cta-band__copy {
     display: grid;
@@ -143,11 +169,11 @@ const exits: { kicker: string; icon: IconName; exit: Exit }[] = [
   }
   .cta-band__exits {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.5fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-8);
   }
-  .cta-band__exits.has-2 {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  .cta-band__exits.has-3 .is-main {
+    grid-column: 1 / -1;
   }
   .cta-band__exits.has-1 {
     grid-template-columns: minmax(0, 1fr);
@@ -158,10 +184,10 @@ const exits: { kicker: string; icon: IconName; exit: Exit }[] = [
     align-items: flex-start;
     gap: var(--space-3);
     padding-top: var(--space-5);
-    border-top: 1px solid var(--color-border-inverse);
+    border-top: 1px solid var(--color-border-strong);
   }
   .cta-band__exit.is-main {
-    border-top-color: var(--white);
+    border-top: 2px solid var(--coral-450);
   }
   .cta-band__kicker {
     display: inline-flex;
@@ -169,13 +195,11 @@ const exits: { kicker: string; icon: IconName; exit: Exit }[] = [
     gap: var(--space-2);
     font-size: var(--text-xs);
     font-weight: var(--weight-medium);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-wide);
-    color: var(--color-text-inverse);
+    color: var(--color-text-strong);
   }
   .cta-band__text {
     font-size: var(--text-sm);
-    color: var(--color-text-inverse-muted);
+    color: var(--color-text-muted);
     line-height: var(--leading-relaxed);
     max-width: 30rem;
   }
@@ -186,9 +210,9 @@ const exits: { kicker: string; icon: IconName; exit: Exit }[] = [
     margin-top: auto;
     font-size: var(--text-base);
     font-weight: var(--weight-medium);
-    color: var(--color-text-inverse);
+    color: var(--color-text-strong);
     text-decoration: underline;
-    text-decoration-color: var(--color-border-inverse);
+    text-decoration-color: var(--color-border-strong);
     text-underline-offset: 4px;
   }
   .cta-band__link:hover {
@@ -197,10 +221,10 @@ const exits: { kicker: string; icon: IconName; exit: Exit }[] = [
   .cta-band__link.is-small {
     font-size: var(--text-sm);
     margin-top: 0;
-    color: var(--color-text-inverse-muted);
+    color: var(--color-text-muted);
   }
   .cta-band__link.is-small:hover {
-    color: var(--color-text-inverse);
+    color: var(--color-text-strong);
   }
   .cta-band__actions {
     display: flex;
@@ -209,20 +233,20 @@ const exits: { kicker: string; icon: IconName; exit: Exit }[] = [
     margin-top: var(--space-1);
   }
   @media (max-width: 1024px) {
-    .cta-band__exits,
-    .cta-band__exits.has-2 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .cta-band__inner {
+      grid-template-columns: minmax(0, 1fr);
     }
-    .cta-band__exit.is-main {
-      grid-column: 1 / -1;
+    .cta-band__foto {
+      grid-area: auto;
+      order: 3;
+      min-height: 15rem;
     }
   }
   @media (max-width: 640px) {
     .cta-band__inner {
       gap: var(--space-8);
     }
-    .cta-band__exits,
-    .cta-band__exits.has-2 {
+    .cta-band__exits {
       grid-template-columns: 1fr;
       gap: var(--space-6);
     }

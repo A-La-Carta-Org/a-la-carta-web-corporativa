@@ -1,0 +1,38 @@
+---
+/** Barra de arriba de las pantallas de sala: local, apartados, hora y quién atiende. */
+interface Props {
+  tabs: string[];
+  /** Pestaña activa */
+  on?: number;
+  /** Pestaña con algo pendiente y cuántos */
+  badge?: [number, number];
+  user?: [string, string];
+  time?: string;
+}
+const { tabs, on = 0, badge, user = ['MS', 'Marta'], time = '21:38' } = Astro.props;
+---
+
+<div class="mk-topbar">
+  <span class="mk-logo">
+    <i></i>
+    <i></i>
+    <i></i>
+    <i></i>
+  </span>
+  <span class="mk-place">La Plaza</span>
+  <div class="mk-tabs">
+    {tabs.map((t, i) => (
+      <span class:list={['mk-tab', { 'is-on': i === on }]}>
+        {t}
+        {badge && badge[0] === i && <b class="mk-count">{badge[1]}</b>}
+      </span>
+    ))}
+  </div>
+  <div class="mk-right">
+    <slot>
+      <b class="mk-time">{time}</b>
+      <span class="mk-avatar">{user[0]}</span>
+      <span class="mk-user">{user[1]}</span>
+    </slot>
+  </div>
+</div>

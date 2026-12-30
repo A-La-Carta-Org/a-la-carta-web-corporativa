@@ -5,7 +5,6 @@
  * escanear la pantalla: el pie cambia a un enlace «Abrir la carta de ejemplo».
  */
 import QrCode from '@/components/ui/QrCode.astro';
-import Icon from '@/components/ui/Icon.astro';
 import { DEMO_CARTA_URL } from '@/data/navigation';
 
 interface Props {
@@ -43,7 +42,6 @@ const {
       <span class="plate-stage__desk">Escanéala con tu móvil: abre la carta de ejemplo.</span>
       <a href={href} class="link-arrow">
         Abrir la carta de ejemplo
-        <Icon name="arrow-right" size={14} />
       </a>
     </p>
   )}

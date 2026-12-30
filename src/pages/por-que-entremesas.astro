@@ -79,7 +79,7 @@ const compare: Row[] = [
   {
     topic: 'Equipo',
     typical: 'El cuadrante en un grupo de WhatsApp y las firmas en una hoja.',
-    ours: 'Fichaje, turnos y vacaciones, y el mes cerrado para la gestoría.',
+    ours: 'Fichaje con PIN primero; turnos, vacaciones y cierre del mes después.',
     piece: 'rrhh',
   },
   {
@@ -91,7 +91,7 @@ const compare: Row[] = [
   {
     topic: 'Datos',
     typical: 'Exportar de tres sitios y cruzarlo en una hoja.',
-    ours: 'Un solo registro: ventas, clientes y horas en el mismo sitio.',
+    ours: 'Un solo registro: ventas, clientes y compras en el mismo sitio.',
   },
   {
     topic: 'Varios locales',
@@ -105,7 +105,7 @@ const ideas: { icon: IconName; title: string; text: string; href: string; label:
   {
     icon: 'layers',
     title: 'Un solo sistema',
-    text: 'La carta, las mesas, los clientes, las ventas y las horas del equipo son el mismo dato en todas las piezas. Lo que apuntas una vez llega a todas partes, sin integraciones que se rompan.',
+    text: 'La carta, las mesas, los clientes, las ventas y las compras son el mismo dato en todas las piezas. Lo que apuntas una vez llega a todas partes, sin integraciones que se rompan.',
     href: '/soluciones',
     label: 'Ver el ecosistema',
   },
@@ -177,18 +177,15 @@ const commitments: { icon: IconName; title: string; text: string }[] = [
   <PageHero
     variant="compact"
     breadcrumbs={crumbs}
-    eyebrow="Por qué Entremesas"
-    eyebrowIcon="layers"
     title="Por qué un solo sistema y no siete herramientas"
     text="La mayoría de locales trabaja con varias herramientas que no se hablan: el TPV de uno, las reservas de otro, la carta QR de un tercero, el fichaje en otra app y los agregadores aparte. Cada una cobra, cada una tiene su carta y ninguna ve el negocio entero. Entremesas es el ecosistema que lo junta."
-    primary={{ label: 'Solicitar demo', href: ctaHref({ to: 'demo', origen: `${origen}-hero` }) }}
+    primary={{ label: 'Pedir una demo', href: ctaHref({ to: 'demo', origen: `${origen}-hero` }) }}
     secondary={{ label: 'Ver qué hay y qué viene', href: '/novedades' }}
   />
 
   <section class="section is-sm">
     <div class="container">
       <SectionHeader
-        eyebrow="Comparado"
         title="Lo habitual y lo nuestro"
         text="Necesidad por necesidad. Lo que todavía está en camino lleva su chip: preferimos que lo sepas ahora."
       />
@@ -227,7 +224,7 @@ const commitments: { icon: IconName; title: string; text: string }[] = [
 
   <section class="section has-rule">
     <div class="container">
-      <SectionHeader eyebrow="Tres ideas" title="Lo que hace distinto a Entremesas" />
+      <SectionHeader title="Lo que hace distinto a Entremesas" />
       <ul role="list" class="ideas">
         {ideas.map((i) => (
           <li class="column idea">
@@ -236,7 +233,6 @@ const commitments: { icon: IconName; title: string; text: string }[] = [
             <p>{i.text}</p>
             <a href={i.href} class="link-arrow">
               {i.label}
-              <Icon name="arrow-right" size={14} />
             </a>
           </li>
         ))}
@@ -248,7 +244,6 @@ const commitments: { icon: IconName; title: string; text: string }[] = [
     <div class="container why-split">
       <div>
         <SectionHeader
-          eyebrow="Diseño del producto"
           title="Una interfaz que no estorba"
           text="Todas las piezas comparten un mismo lenguaje: fondo blanco, negro para lo importante, gris para lo secundario y color solo para avisar."
         />
@@ -262,11 +257,7 @@ const commitments: { icon: IconName; title: string; text: string }[] = [
 
   <section class="section">
     <div class="container">
-      <SectionHeader
-        eyebrow="Compromisos"
-        title="Lo que puedes esperar de nosotros"
-        align="center"
-      />
+      <SectionHeader title="Lo que puedes esperar de nosotros" align="center" />
       <ul role="list" class="commit-grid">
         {commitments.map((c) => (
           <li>
@@ -281,10 +272,7 @@ const commitments: { icon: IconName; title: string; text: string }[] = [
 
   <section class="section is-sm has-rule">
     <div class="container why-honest">
-      <SectionHeader
-        eyebrow="En qué punto estamos"
-        title="Una empresa nueva, contada con honestidad"
-      />
+      <SectionHeader title="Una empresa nueva, contada con honestidad" />
       <div class="prose">
         <p>
           Entremesas es una empresa nueva. No tenemos todavía clientes que enseñarte ni premios que
@@ -293,9 +281,10 @@ const commitments: { icon: IconName; title: string; text: string }[] = [
           datos, y un modelo de precios que no depende de cobrar por cada reserva o cada pedido.
         </p>
         <p>
-          Parte del ecosistema está en camino: la app propia, las llamadas con IA, el ERP y algunas
-          conexiones, como los agregadores o la contabilidad. Cada pieza lleva su estado en la web,
-          y si algo que necesitas no está, te lo diremos en la demo antes de que firmes nada.
+          Parte del ecosistema está en camino: la app propia, las llamadas con IA, el ERP, Equipo y
+          RRHH y algunas conexiones, como los agregadores o la contabilidad. Cada pieza lleva su
+          estado en la web, y si algo que necesitas no está, te lo diremos en la demo antes de que
+          firmes nada.
         </p>
         <p>
           Los primeros locales que lo usen serán{' '}
@@ -306,7 +295,6 @@ const commitments: { icon: IconName; title: string; text: string }[] = [
         <p>
           <a href="/novedades" class="link-arrow">
             Ver qué hay y qué está en camino
-            <Icon name="arrow-right" size={14} />
           </a>
         </p>
       </div>
@@ -317,7 +305,6 @@ const commitments: { icon: IconName; title: string; text: string }[] = [
     <section class="section has-rule" id="equipo">
       <div class="container">
         <SectionHeader
-          eyebrow="Quién hay detrás"
           title="Las personas que te van a atender"
           text="Sin centralita: quien te enseña la demo es quien te acompaña después."
         />
@@ -367,8 +354,6 @@ const commitments: { icon: IconName; title: string; text: string }[] = [
   .cmp thead th {
     font-size: var(--text-xs);
     font-weight: var(--weight-medium);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
     color: var(--color-text-muted);
     background: var(--color-bg-soft);
   }
@@ -518,8 +503,6 @@ const commitments: { icon: IconName; title: string; text: string }[] = [
       content: attr(data-label);
       display: block;
       font-size: var(--text-xs);
-      letter-spacing: var(--tracking-wide);
-      text-transform: uppercase;
       color: var(--color-text-muted);
       margin-bottom: var(--space-1);
     }

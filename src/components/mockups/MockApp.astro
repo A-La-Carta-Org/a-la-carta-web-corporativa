@@ -4,6 +4,7 @@
  * mis puntos), el último pedido para repetir y la barra de pestañas. App web instalable.
  */
 import Icon from '@/components/ui/Icon.astro';
+import Foto from '@/components/ui/Foto.astro';
 ---
 
 <div class="mk mk-app">
@@ -17,6 +18,10 @@ import Icon from '@/components/ui/Icon.astro';
     Hola, Marta
     <span class="mk-muted">Hoy cocina hasta las 23:30</span>
   </p>
+
+  <div class="mk-app__photo">
+    <Foto name="menu" width={300} />
+  </div>
 
   <div class="mk-app__actions">
     <span class="mk-app__action is-main">
@@ -52,11 +57,11 @@ import Icon from '@/components/ui/Icon.astro';
     <span class="mk-muted">Tu último pedido</span>
     <div class="mk-row">
       <span class="grow mk-strong">
-        Arroz negro y croquetas<span class="sub">Recogido el viernes · 2 personas</span>
+        Arroz negro y croquetas<span class="sub">Recogido el viernes</span>
       </span>
       <span class="num">32,50 €</span>
     </div>
-    <span class="mk-btn is-dark is-block">Repetir pedido</span>
+    <span class="mk-btn is-block">Repetir pedido</span>
   </div>
 
   <div class="mk-app__tabs">
@@ -82,7 +87,7 @@ import Icon from '@/components/ui/Icon.astro';
   }
   .mk-app__logo {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 500;
     font-size: 15px;
     letter-spacing: -0.03em;
   }
@@ -100,6 +105,12 @@ import Icon from '@/components/ui/Icon.astro';
     font-weight: 400;
     font-size: 10px;
     letter-spacing: 0;
+  }
+  .mk-app__photo {
+    height: 76px;
+    margin: 0 14px 8px;
+    border-radius: 10px;
+    overflow: hidden;
   }
   .mk-app__actions {
     display: grid;
@@ -127,12 +138,12 @@ import Icon from '@/components/ui/Icon.astro';
   }
   .mk-app__action.is-main {
     grid-column: 1 / -1;
-    background: var(--black);
-    border-color: var(--black);
-    color: var(--white);
+    background: var(--coral-500);
+    border-color: var(--coral-500);
+    color: #fff;
   }
   .mk-app__action.is-main span {
-    color: var(--gray-300);
+    color: #fff;
   }
   .mk-app__points {
     margin: 10px 14px 0;
@@ -147,8 +158,8 @@ import Icon from '@/components/ui/Icon.astro';
     display: block;
     width: var(--w);
     height: 100%;
-    background: var(--black);
-    border-radius: 999px;
+    background: var(--coral-450);
+    border-radius: var(--radius-pill);
   }
   .mk-app__last {
     flex: 1 1 auto;

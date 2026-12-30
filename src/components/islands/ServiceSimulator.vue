@@ -36,6 +36,7 @@ import {
   type OrderLineSeed,
   type TableState,
 } from '@/data/demo';
+import { plato } from '@/data/platos';
 import { ctaHref } from '@/lib/cta';
 import { markDemoDone } from '@/lib/attribution';
 import { useTweened } from '@/lib/tween';
@@ -604,6 +605,16 @@ const panelAttrs = (s: Screen) =>
                   class="mk-row"
                   :class="{ 'is-off': d.soldOut }"
                 >
+                  <img
+                    v-if="plato(d.id)"
+                    :src="plato(d.id)"
+                    alt=""
+                    class="sim__foto"
+                    width="40"
+                    height="40"
+                    loading="lazy"
+                  />
+                  <span v-else class="sim__foto" aria-hidden="true"></span>
                   <span class="grow">
                     {{ d.short }}
                     <span class="sub"
@@ -663,7 +674,7 @@ const panelAttrs = (s: Screen) =>
               </div>
               <button
                 type="button"
-                class="mk-btn is-dark is-block sim__send"
+                class="mk-btn is-main is-block sim__send"
                 :disabled="!ready || !draft.length"
                 @click="send()"
               >
@@ -724,7 +735,7 @@ const panelAttrs = (s: Screen) =>
                 <p v-if="barLines.length" class="sim__bar-note mk-muted">
                   + {{ barLines.reduce((n, l) => n + l.qty, 0) }} bebida(s): van a barra
                 </p>
-                <button type="button" class="mk-btn is-dark is-block" @click="kitchenReady">
+                <button type="button" class="mk-btn is-main is-block" @click="kitchenReady">
                   Listo
                 </button>
               </article>
@@ -900,7 +911,7 @@ const panelAttrs = (s: Screen) =>
                       </div>
                       <button
                         type="button"
-                        class="mk-btn is-dark is-block sim__go"
+                        class="mk-btn is-main is-block sim__go"
                         @click="payPart"
                       >
                         {{
@@ -983,7 +994,7 @@ const panelAttrs = (s: Screen) =>
                 mano. ¿Quieres verlo con tu carta?
               </p>
               <div class="sim__end-actions">
-                <a :href="ctaDemo" class="btn is-primary">Solicitar demo</a>
+                <a :href="ctaDemo" class="btn is-primary">Pedir una demo</a>
                 <button type="button" class="btn is-secondary" @click="restart">
                   Volver a empezar
                 </button>
@@ -1035,7 +1046,7 @@ const panelAttrs = (s: Screen) =>
   min-height: 2.5rem;
   padding: 0 var(--space-4) 0 var(--space-2);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: var(--white);
   font: inherit;
   font-size: var(--text-sm);
@@ -1054,7 +1065,7 @@ const panelAttrs = (s: Screen) =>
   height: 1.6rem;
   display: grid;
   place-items: center;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: var(--color-bg-muted);
   font-size: var(--text-xs);
   color: var(--color-text-strong);
@@ -1182,7 +1193,7 @@ const panelAttrs = (s: Screen) =>
   max-width: 17.5rem;
   height: 36rem;
   padding: 8px;
-  border-radius: 2.2rem;
+  border-radius: 1.75rem;
   background: var(--gray-900);
   box-shadow: var(--shadow-device);
 }
@@ -1212,7 +1223,7 @@ const panelAttrs = (s: Screen) =>
   height: 100%;
   display: flex;
   flex-direction: column;
-  border-radius: 1.75rem;
+  border-radius: 1.3rem;
   overflow: hidden;
   padding-top: 26px;
 }
@@ -1264,6 +1275,14 @@ const panelAttrs = (s: Screen) =>
 /* gray-500 con opacidad no llega a AA (INF-1359) */
 .sim__menu .is-off .sub {
   color: var(--gray-600);
+}
+.sim__foto {
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 8px;
+  background: var(--gray-100);
+  object-fit: cover;
 }
 .sim__add {
   width: 2.25rem;
@@ -1360,8 +1379,6 @@ const panelAttrs = (s: Screen) =>
 .sim__col-title {
   font-size: 10.5px;
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 .sim__cards {
   display: grid;
@@ -1464,8 +1481,7 @@ const panelAttrs = (s: Screen) =>
   color: var(--black);
 }
 .sim__table.is-ocupada {
-  background: var(--gray-100);
-  border-color: var(--gray-100);
+  border-color: var(--gray-400);
 }
 .sim__table.is-reservada {
   border-style: dashed;
@@ -1473,7 +1489,7 @@ const panelAttrs = (s: Screen) =>
 }
 .sim__table.is-cuenta {
   background: var(--color-warn-soft);
-  border-color: var(--color-warn-soft);
+  border-color: var(--ochre-400);
   color: var(--color-warn);
 }
 .sim__table.is-focus {
@@ -1576,7 +1592,6 @@ const panelAttrs = (s: Screen) =>
   color: var(--color-text-strong);
 }
 .sim__stats .num {
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.03em;
 }

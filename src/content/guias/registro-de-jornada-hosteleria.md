@@ -8,8 +8,8 @@ related: ['rrhh', 'backoffice']
 moments: ['abrir-un-local']
 cta:
   modulo: 'rrhh'
-  title: 'Mira cómo ficha tu equipo'
-  text: 'Te enseñamos el fichaje, el cuadrante y el cierre del mes con un equipo como el tuyo. Equipo y RRHH funciona también sin el TPV.'
+  title: 'Cuéntanos cómo organizas a tu equipo'
+  text: 'Equipo y RRHH está en camino. Te enseñamos en qué punto está y te avisamos cuando se pueda usar.'
 ---
 
 > **Estado revisado el 17 de noviembre de 2026.** El registro de jornada es obligatorio desde 2019. El real decreto que lo haría **digital** está en tramitación: a esta fecha **no está aprobado ni publicado en el BOE**. Actualizaremos esta guía cuando se publique.
@@ -73,17 +73,15 @@ Con lo que exige hoy la ley y lo que apunta el borrador, un buen sistema de regi
 
 ## Cómo lo lleva Entremesas
 
-Equipo y RRHH es la parte de Entremesas para tu equipo, y funciona también sin el TPV:
+Equipo y RRHH es la parte de Entremesas para tu equipo y **está en camino**: todavía no se puede contratar y no tiene fecha cerrada. Esto es lo que va a llevar, por orden:
 
-- **Fichaje desde el móvil**, también sin cobertura, o en una **tablet en la entrada con PIN** para quien no quiera usar su teléfono. Geocerca opcional.
-- **Un registro que no se borra**: cada corrección queda con su motivo y su autor.
+- **Fichaje con PIN** en un dispositivo del local, con entrada, pausas y salida.
+- **Un registro que no se borra**: cada corrección la hace un responsable y queda con su motivo y su autor.
 - **Cuadrante de turnos**, vacaciones y ausencias en el mismo sitio.
-- **Cierre del mes** con horas, extras y ausencias, firmado por cada persona, y **registro exportable** para una inspección.
+- **Cierre del mes** con horas, extras y ausencias para tu gestoría, que sigue calculando la nómina.
 - **Sin biometría**: ni huella ni reconocimiento facial.
 
-Está pensado para el registro digital que prepara el Gobierno, pero la obligación de registrar la jornada es de la empresa: el sistema te lo pone fácil, no la cumple por ti. Cuando se publique el real decreto, revisaremos qué cambia y te lo contaremos. La nómina la sigue calculando tu gestoría, que recibe el mes cerrado.
-
-Lo que está **en camino**: fichar desde el propio TPV al empezar el turno y ver el coste de personal frente a las ventas, hora a hora.
+La obligación de registrar la jornada es de la empresa: un sistema te lo pone fácil, no la cumple por ti. Mientras tanto, una hoja firmada cada día sirve, siempre que esté completa. Cuando se publique el real decreto, revisaremos qué cambia y te lo contaremos.
 
 ## Fuentes
 

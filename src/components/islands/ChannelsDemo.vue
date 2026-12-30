@@ -11,6 +11,7 @@
  */
 import { computed, onMounted, reactive, ref } from 'vue';
 import { allergens, channelDishes, dishes, eur } from '@/data/demo';
+import { plato } from '@/data/platos';
 import { ctaHref } from '@/lib/cta';
 
 const props = withDefaults(defineProps<{ origen?: string }>(), { origen: 'demo-cambio-canales' });
@@ -175,6 +176,7 @@ onMounted(() => {
             <!-- TPV: botones de producto -->
             <div v-if="c.id === 'tpv'" class="cd__tiles">
               <span v-for="it in items" :key="it.id" class="mk-tile" :class="{ 'is-off': it.off }">
+                <img :src="plato(it.id)" alt="" class="cd__img" loading="lazy" />
                 {{ it.name }}
                 <Transition enter-active-class="t-flash" leave-active-class="cd-gone">
                   <span :key="it.off ? 'off' : it.price" class="num">{{
@@ -186,6 +188,7 @@ onMounted(() => {
             <!-- Carta QR: lista con precio -->
             <div v-else-if="c.id === 'carta'" class="cd__list">
               <div v-for="it in items" :key="it.id" class="mk-row" :class="{ 'is-off': it.off }">
+                <img :src="plato(it.id)" alt="" class="cd__thumb" loading="lazy" />
                 <span class="grow"
                   >{{ it.name }}<span class="sub">{{ it.off ? 'Agotado hoy' : it.al }}</span></span
                 >
@@ -197,6 +200,7 @@ onMounted(() => {
             <!-- Tienda online: con botón de añadir -->
             <div v-else-if="c.id === 'tienda'" class="cd__list">
               <div v-for="it in items" :key="it.id" class="mk-row" :class="{ 'is-off': it.off }">
+                <img :src="plato(it.id)" alt="" class="cd__thumb" loading="lazy" />
                 <span class="grow"
                   >{{ it.name
                   }}<Transition enter-active-class="t-flash" leave-active-class="cd-gone"
@@ -211,7 +215,7 @@ onMounted(() => {
             <!-- App propia: tarjetas -->
             <div v-else class="cd__cards">
               <span v-for="it in items" :key="it.id" class="cd__card" :class="{ 'is-off': it.off }">
-                <span class="cd__img"></span>
+                <img :src="plato(it.id)" alt="" class="cd__img" loading="lazy" />
                 <span class="mk-strong">{{ it.name }}</span>
                 <Transition enter-active-class="t-flash" leave-active-class="cd-gone">
                   <span :key="it.off ? 'off' : it.price" class="num">{{
@@ -235,7 +239,7 @@ onMounted(() => {
         vez y lo ve el camarero, el cliente en la mesa y quien pide desde casa. ¿Quieres verlo con
         tu carta?
       </p>
-      <a :href="href" class="link-arrow">Solicitar demo <span aria-hidden="true">→</span></a>
+      <a :href="href" class="link-arrow">Pedir una demo</a>
     </div>
     <p class="sr-only" role="status" aria-live="polite">{{ live }}</p>
   </div>
@@ -363,7 +367,7 @@ onMounted(() => {
   width: 30px;
   height: 18px;
   padding: 2px;
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   background: var(--gray-300);
   transition: background-color var(--dur) var(--ease);
 }
@@ -477,9 +481,17 @@ onMounted(() => {
 }
 .cd__img {
   display: block;
-  height: 26px;
+  width: 100%;
+  height: 44px;
   border-radius: 5px;
-  background: var(--gray-100);
+  object-fit: cover;
+}
+.cd__thumb {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  object-fit: cover;
 }
 
 @media (max-width: 960px) {

@@ -30,20 +30,11 @@ interface Props {
   text: string;
   /** Origen de los CTA de dentro de la demo («sector-bares-demo») */
   origen: string;
-  eyebrow?: string;
   /** Ancla de la sección */
   id?: string;
   soft?: boolean;
 }
-const {
-  demo,
-  title,
-  text,
-  origen,
-  eyebrow = 'Pruébalo',
-  id = 'pruebalo',
-  soft = false,
-} = Astro.props;
+const { demo, title, text, origen, id = 'pruebalo', soft = false } = Astro.props;
 const ia = getSolution('llamadas-ia');
 ---
 
@@ -51,7 +42,7 @@ const ia = getSolution('llamadas-ia');
   {demo === 'carta' ? (
     <div class="container dmb-carta">
       <div class="dmb-carta__copy">
-        <SectionHeader eyebrow={eyebrow} title={title} text={text} />
+        <SectionHeader title={title} text={text} />
         <div class="dmb-carta__qr">
           <QrCode url={DEMO_CARTA_URL} size={152} label="Código QR que abre la carta de ejemplo" />
           <p>
@@ -60,7 +51,6 @@ const ia = getSolution('llamadas-ia');
         </div>
         <a href={ctaHref({ to: 'carta', origen })} class="btn is-primary dmb-carta__btn">
           Abrir la carta de ejemplo
-          <Icon name="arrow-right" size={16} class="btn-arrow" />
         </a>
       </div>
       <div class="dmb-carta__phone">
@@ -69,7 +59,7 @@ const ia = getSolution('llamadas-ia');
     </div>
   ) : (
     <div class="container">
-      <SectionHeader eyebrow={eyebrow} title={title} text={text}>
+      <SectionHeader title={title} text={text}>
         {demo === 'llamada' && (
           <p class="dmb-status">
             <StatusChip status={ia.status} /> Es una demo de cómo funcionará. {ia.statusNote}

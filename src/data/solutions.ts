@@ -43,6 +43,7 @@ export type EcosystemSlug = SolutionSlug | EquipmentSlug;
 export type SolutionStatus = 'disponible' | 'piloto' | 'en-camino';
 
 export type MockupKey =
+  | 'plano'
   | 'tpv'
   | 'comandero'
   | 'kds'
@@ -220,7 +221,7 @@ export const families: Family[] = [
     name: 'Gestión del negocio',
     shortName: 'Gestión',
     claim: 'Controlar el negocio',
-    text: 'Ventas, compras, stock, facturas y horas de tu equipo en el mismo sitio.',
+    text: 'Ventas, compras, stock y coste de cada plato en el mismo sitio.',
     icon: 'briefcase',
     order: 3,
   },
@@ -265,7 +266,7 @@ export const solutions: Solution[] = [
     description:
       'TPV táctil para restaurantes y bares: mesas, tickets, cobros divididos, cierre de caja y facturación, conectado con comandero, cocina y gestión.',
     intro:
-      'Pantalla táctil para abrir mesas, mandar a cocina, cobrar como quiera el cliente y cerrar el día con la caja cuadrada. Funciona en el equipo que ya tienes y sigue cobrando si se cae internet.',
+      'Pantalla táctil para abrir mesas, mandar a cocina, cobrar como quiera el cliente y cerrar el día con la caja cuadrada. Funciona en el equipo que ya tienes y, si se cae internet, sigues tomando nota.',
     mockup: 'tpv',
     heroVariant: 'device',
     demo: 'simulador',
@@ -274,10 +275,9 @@ export const solutions: Solution[] = [
       'Cuadrar la caja a mano',
       'Copiar los precios en tres sitios',
       'Pagar licencia por cada caja de la terraza',
-      'Quedarte sin cobrar si se cae internet',
+      'Perder comandas cuando se corta internet',
     ],
-    outcome:
-      'Cobras rápido, cierras con la caja cuadrada y sigues vendiendo aunque falle la conexión.',
+    outcome: 'Cobras rápido, cierras con la caja cuadrada y no se pierde ninguna comanda.',
     features: [
       {
         title: 'Plano de sala y modo barra',
@@ -300,8 +300,8 @@ export const solutions: Solution[] = [
         text: 'Tickets y facturas simplificadas con los requisitos de la normativa española, preparados para los sistemas de registro de facturación (VeriFactu).',
       },
       {
-        title: 'Funciona sin internet',
-        text: 'Si se corta la conexión, el TPV sigue cobrando e imprimiendo. Sincroniza en cuanto vuelve.',
+        title: 'Si se corta internet',
+        text: 'Sigues tomando nota: las comandas se guardan y salen hacia cocina en cuanto vuelve la red. Para cobrar hace falta conexión, porque cada ticket se numera y se firma al momento.',
       },
     ],
     connections: [
@@ -359,7 +359,7 @@ export const solutions: Solution[] = [
       },
       {
         q: '¿Qué pasa si se cae internet?',
-        a: 'El TPV sigue funcionando en modo local: abre mesas, cobra e imprime. Cuando vuelve la conexión, sincroniza con el resto de dispositivos y con la gestión.',
+        a: 'Sigues tomando nota en las mesas y las comandas se envían solas cuando vuelve. Cobrar necesita conexión, porque cada ticket se numera y se firma en el momento. Un móvil compartiendo datos basta para seguir cobrando.',
       },
       {
         q: '¿Puedo tener varios TPV en el mismo local?',
@@ -371,7 +371,7 @@ export const solutions: Solution[] = [
       },
       {
         q: '¿Se puede fichar desde el TPV?',
-        a: 'Todavía no: el fichaje desde el TPV está en camino. Hoy el equipo ficha con Equipo y RRHH, desde el móvil o en una tablet en la entrada.',
+        a: 'Todavía no: el fichaje desde el TPV está en camino. Llegará con Equipo y RRHH, con el PIN de cada persona.',
       },
     ],
     closingTitle: 'Ver el TPV con tu carta',
@@ -421,7 +421,7 @@ export const solutions: Solution[] = [
       },
       {
         title: 'Cobro en mesa',
-        text: 'Con un datáfono compatible, el camarero cobra sin que el cliente tenga que acercarse a la barra.',
+        text: 'El camarero cobra desde el móvil con el datáfono que ya tienes y apunta el pago en el momento.',
       },
       {
         title: 'Cualquier móvil',
@@ -557,8 +557,7 @@ export const solutions: Solution[] = [
       {
         to: 'erp',
         title: 'Con el ERP',
-        text: 'Lo que sale de cocina descuenta su receta del stock del almacén.',
-        status: 'en-camino',
+        text: 'Cada plato vendido descuenta su receta del stock, con Almacén y escandallos.',
       },
     ],
     faqs: [
@@ -629,9 +628,8 @@ export const solutions: Solution[] = [
         text: 'Con Pedidos online y tu pasarela de pago, el cliente paga su parte desde el móvil y la mesa se cierra en el TPV.',
       },
       {
-        title: 'Valoraciones y reseña en Google',
-        text: 'Después de pagar, una valoración que te llega a ti y una invitación a dejar tu reseña en Google.',
-        status: 'en-camino',
+        title: 'Valoraciones',
+        text: 'Después de pagar desde el móvil, el cliente puede dejar una valoración que lees en el panel. La invitación a dejar su reseña en Google está en camino.',
       },
     ],
     connections: [
@@ -719,19 +717,19 @@ export const solutions: Solution[] = [
       },
       {
         title: 'Confirmación y recordatorio',
-        text: 'Mensajes automáticos por correo o SMS el día antes. El cliente confirma o cancela con un toque.',
+        text: 'Mensajes automáticos el día antes. El cliente confirma o cancela con un toque.',
       },
       {
         title: 'Turnos y aforo',
         text: 'Defines turnos, duración por mesa y aforo por zona. El sistema solo ofrece lo que de verdad puedes servir.',
       },
       {
-        title: 'Garantía con tarjeta',
-        text: 'Para fechas señaladas o grupos, pide una tarjeta como garantía y aplica tu política de cancelación.',
+        title: 'Señal por adelantado',
+        text: 'Para fechas señaladas o grupos, pide una señal por persona, que se paga online y se descuenta de la cuenta.',
       },
       {
         title: 'Lista de espera',
-        text: 'Cuando no hay hueco, el cliente se apunta y recibe aviso si se libera una mesa.',
+        text: 'Cuando no hay hueco, apuntas a quien espera con su teléfono y lo sientas en cuanto se libera una mesa.',
       },
       {
         title: 'Historial del cliente',
@@ -789,7 +787,7 @@ export const solutions: Solution[] = [
       },
       {
         q: '¿Puedo seguir usando una plataforma de reservas de terceros?',
-        a: 'Sí. Las integraciones con plataformas externas están en nuestro plan de producto; mientras tanto, puedes anotar esas reservas en el mismo libro.',
+        a: 'Sí. No hay conexión directa con plataformas externas; mientras las uses, puedes anotar esas reservas en el mismo libro.',
       },
       {
         q: '¿Qué pasa con las reservas por teléfono?',
@@ -836,7 +834,7 @@ export const solutions: Solution[] = [
       },
       {
         title: 'Pago online',
-        text: 'Tarjeta, Apple Pay y Google Pay a través de tu pasarela. El dinero llega a tu cuenta, no a la de un intermediario.',
+        text: 'Tarjeta, Apple Pay y Google Pay a través de tu pasarela de pago. El dinero llega a tu cuenta, no a la de un intermediario.',
       },
       {
         title: 'Entrada directa a cocina',
@@ -866,7 +864,7 @@ export const solutions: Solution[] = [
       {
         to: 'clientes',
         title: 'Con clientes',
-        text: 'Cada pedido queda en la ficha del cliente, útil para campañas y fidelización.',
+        text: 'Cada pedido queda en la ficha del cliente, útil para premiar a quien vuelve.',
       },
       {
         to: 'app-propia',
@@ -963,7 +961,7 @@ export const solutions: Solution[] = [
       {
         to: 'clientes',
         title: 'Con clientes',
-        text: 'Los puntos y la ficha del cliente se comparten con la sala y el TPV.',
+        text: 'Los puntos y la ficha del cliente son los mismos en la app y en el local.',
       },
       {
         to: 'tpv',
@@ -1126,7 +1124,7 @@ export const solutions: Solution[] = [
     title: 'Una ficha de cliente que se llena con cada visita',
     seoTitle: 'Fidelización de clientes para restaurantes',
     description:
-      'Fidelización para hostelería: fichas de cliente a partir de reservas, pedidos y pagos, puntos digitales, campañas por correo y segmentos por hábitos.',
+      'Fidelización para hostelería: fichas de cliente a partir de reservas, pedidos y pagos, puntos por cada euro, etiquetas y opiniones de quien paga desde el móvil.',
     intro:
       'Las reservas, los pedidos online y los pagos en mesa ya dicen quién es cada cliente. Entremesas lo guarda en una ficha y te deja premiar a quien vuelve sin tarjetas de cartón ni sorteos.',
     mockup: 'clientes',
@@ -1134,9 +1132,9 @@ export const solutions: Solution[] = [
     replaces: [
       'Tarjetas de sellos que se pierden',
       'No saber quién no ha vuelto desde hace meses',
-      'Campañas a toda la base con el mismo mensaje',
+      'Las opiniones que solo ves cuando ya están en internet',
     ],
-    outcome: 'Sabes quién vuelve y quién no, y a cada uno le llega su mensaje.',
+    outcome: 'Sabes quién vuelve, qué pide y cuánto gasta, y puedes premiarlo.',
     features: [
       {
         title: 'Ficha automática',
@@ -1144,23 +1142,24 @@ export const solutions: Solution[] = [
       },
       {
         title: 'Programa de puntos',
-        text: 'Puntos por euro gastado o por visita, canjeables en el TPV o en la carta QR. Tú defines las reglas.',
+        text: 'Puntos por cada euro gastado, con las reglas que tú pongas. El cliente ve los suyos en su cuenta. Verlos y canjearlos al cobrar en el TPV está en camino.',
       },
       {
-        title: 'Campañas sencillas',
-        text: 'Correo a quien no viene desde hace dos meses, aviso de menú nuevo a quien pide los martes.',
-      },
-      {
-        title: 'Segmentos por hábitos',
-        text: 'Clientes de mediodía, de fin de semana, de take away. Cada grupo con su mensaje.',
+        title: 'Etiquetas',
+        text: 'Terraza, celíaco, empresa de al lado: marcas a cada cliente como te sirva y lo encuentras por ahí.',
       },
       {
         title: 'Opiniones',
-        text: 'Tras la visita, una petición de valoración que te llega a ti antes que a internet.',
+        text: 'Quien paga desde el móvil o pide online puede valorar la visita, y lo lees tú en el panel.',
       },
       {
         title: 'Protección de datos',
         text: 'Consentimientos registrados, baja en un clic y datos alojados en la Unión Europea.',
+      },
+      {
+        title: 'Campañas sencillas',
+        text: 'Un correo a quien no viene desde hace dos meses o un aviso de menú nuevo, siempre con su consentimiento.',
+        status: 'en-camino',
       },
     ],
     connections: [
@@ -1172,12 +1171,14 @@ export const solutions: Solution[] = [
       {
         to: 'tpv',
         title: 'Con el TPV',
-        text: 'Los puntos se acumulan y se canjean en el mismo cobro.',
+        text: 'Poner el cliente en la mesa y canjear sus puntos al cobrar.',
+        status: 'en-camino',
       },
       {
         to: 'app-propia',
         title: 'Con la app propia',
-        text: 'El cliente ve sus puntos y sus pedidos en tu app.',
+        text: 'El cliente verá sus puntos y sus pedidos en tu app.',
+        status: 'en-camino',
       },
       {
         to: 'carta-qr',
@@ -1199,7 +1200,7 @@ export const solutions: Solution[] = [
     faqs: [
       {
         q: '¿Cómo se identifica al cliente en sala?',
-        a: 'Por teléfono o correo al reservar, por su cuenta al pedir online o por el pago en mesa desde la carta QR. En barra, el camarero puede buscarlo o leer su tarjeta digital.',
+        a: 'Por teléfono o correo al reservar, por su cuenta al pedir online o por el pago en mesa desde la carta QR. Buscarlo al cobrar en el TPV está en camino.',
       },
       {
         q: '¿Cumple con la protección de datos?',
@@ -1210,8 +1211,8 @@ export const solutions: Solution[] = [
         a: 'Sí, desde un archivo CSV, siempre que tengas la base legal para seguir tratando esos datos.',
       },
       {
-        q: '¿Puedo mandar campañas por WhatsApp?',
-        a: 'Las campañas salen por correo. Otros canales, como SMS o mensajería, los valoramos contigo según el caso y siempre con el consentimiento del cliente.',
+        q: '¿Puedo mandar campañas?',
+        a: 'Todavía no: están en camino, y empezarán por correo. Lo que ya se guarda es el consentimiento de cada cliente y su baja.',
       },
     ],
     closingTitle: 'Ver lo que sabrías de tus clientes',
@@ -1458,7 +1459,7 @@ export const solutions: Solution[] = [
       },
       {
         q: '¿Y la contabilidad?',
-        a: 'Compras, facturas de proveedor, tesorería y contabilidad van en el ERP de Entremesas, que está en camino. Mientras tanto, el backoffice exporta ventas y cierres para tu gestoría.',
+        a: 'Las compras, las facturas de proveedor y el almacén ya están, con Almacén y escandallos. La contabilidad y la tesorería van en el ERP, que está en camino. Mientras tanto, el backoffice exporta ventas, IVA y cierres para tu gestoría.',
       },
       {
         q: '¿Se pueden comparar locales?',
@@ -1477,16 +1478,17 @@ export const solutions: Solution[] = [
     family: 'gestion',
     icon: 'erp',
     status: 'en-camino',
-    statusNote: 'En preparación para Entremesas, sin fecha cerrada.',
+    statusNote:
+      'Las compras, los proveedores y el almacén ya están, con Almacén y escandallos. La contabilidad y los bancos están en preparación, sin fecha cerrada.',
     navLabel: 'ERP',
     name: 'ERP para hostelería',
-    tagline: 'Compras, proveedores, stock, facturas y contabilidad.',
+    tagline: 'Contabilidad, bancos e impuestos, junto a tus compras y tu almacén.',
     title: 'Compras, proveedores, facturas y contabilidad, sin salir de Entremesas',
     seoTitle: 'ERP para hostelería: compras, stock y facturación',
     description:
       'ERP para restaurantes y grupos: proveedores, compras, almacén, facturas a empresas, tesorería, contabilidad y modelos de IVA, con acceso para tu gestoría.',
     intro:
-      'La parte administrativa del negocio en el mismo sistema: lo que compras, lo que tienes en el almacén, lo que facturas a empresas y lo que llega al banco. Tu gestoría entra con su propio acceso.',
+      'La parte administrativa del negocio en el mismo sistema. Lo que compras y lo que tienes en el almacén ya se lleva hoy con Almacén y escandallos, incluido en el Completo. La contabilidad, los bancos y los impuestos están en camino.',
     mockup: 'erp',
     heroVariant: 'device',
     replaces: [
@@ -1499,27 +1501,30 @@ export const solutions: Solution[] = [
     features: [
       {
         title: 'Proveedores y compras',
-        text: 'Proveedores con su fiscalidad, pedidos de compra, recepciones, facturas de proveedor y gastos recurrentes.',
+        text: 'Ya disponible con Almacén y escandallos: proveedores, pedidos de compra, recepciones y facturas de proveedor.',
       },
       {
         title: 'Almacén y stock',
-        text: 'Almacenes, traspasos entre locales, recuentos, stock mínimo y valoración a coste medio.',
+        text: 'Ya disponible con Almacén y escandallos: almacenes, traspasos entre locales, recuentos y stock mínimo.',
       },
       {
         title: 'Facturas a empresas',
-        text: 'Del presupuesto al pedido, el albarán y la factura, con facturas simplificadas y rectificativas.',
+        text: 'Presupuestos, albaranes y facturas a clientes de empresa, además de las que ya salen del TPV.',
+        status: 'en-camino',
       },
       {
         title: 'Tesorería y bancos',
         text: 'Cuentas, extractos bancarios en Norma 43, conciliación, remesas SEPA y previsión de cobros y pagos.',
+        status: 'en-camino',
       },
       {
         title: 'Contabilidad e impuestos',
         text: 'Plan general contable, asientos automáticos, libros y cierre. Libros de IVA y modelos 303, 111 y 347.',
+        status: 'en-camino',
       },
       {
         title: 'Acceso para la gestoría',
-        text: 'Tu asesoría entra con su usuario, consulta y exporta, con registro de quién hace qué.',
+        text: 'Ya disponible en el panel: tu asesoría entra con su usuario y descarga las ventas y el IVA del trimestre.',
       },
     ],
     forWho: [
@@ -1546,14 +1551,12 @@ export const solutions: Solution[] = [
       {
         to: 'backoffice',
         title: 'Con el backoffice',
-        text: 'Las compras alimentan el coste de cada escandallo, y el margen por plato se calcula con precios reales.',
-        status: 'en-camino',
+        text: 'Las compras alimentan el coste de cada escandallo, y el margen por plato sale de precios reales.',
       },
       {
         to: 'cocina',
         title: 'Con la cocina',
-        text: 'Lo que sale de cocina descuenta su receta del stock del almacén.',
-        status: 'en-camino',
+        text: 'Cada plato vendido descuenta su receta del stock, con Almacén y escandallos.',
       },
     ],
     faqs: [
@@ -1575,26 +1578,28 @@ export const solutions: Solution[] = [
       },
       {
         q: '¿Lee las facturas de proveedor automáticamente?',
-        a: 'No. De momento las facturas de proveedor se registran en el ERP. No prometemos lectura automática hasta tenerla funcionando.',
+        a: 'No. De momento las facturas de proveedor se registran a mano, con su archivo adjunto. No prometemos lectura automática hasta tenerla funcionando.',
       },
     ],
-    closingTitle: 'Ver el ERP con tus compras',
+    closingTitle: 'Ver las compras y el almacén con tus productos',
     related: ['backoffice', 'rrhh', 'tpv'],
   },
   {
     slug: 'rrhh',
     family: 'gestion',
     icon: 'team',
-    status: 'disponible',
+    status: 'en-camino',
+    statusNote:
+      'Primero llega el fichaje con PIN y su registro; los turnos, las vacaciones y el cierre del mes, después. Sin fecha cerrada.',
     navLabel: 'Equipo y RRHH',
     name: 'Equipo y RRHH',
     tagline: 'Fichajes, turnos y vacaciones, sin papeles ni grupos de WhatsApp.',
-    title: 'Fichajes, turnos y vacaciones de tu equipo, sin papeles ni grupos de WhatsApp',
+    title: 'Las horas y los turnos de tu equipo, en el mismo sistema que la sala',
     seoTitle: 'Control horario y turnos para hostelería',
     description:
-      'Fichaje en el móvil o en una tablet con PIN, cuadrante de turnos, vacaciones, horas extra y cierre del mes para la gestoría. Registro exportable.',
+      'En camino: fichaje con PIN en el local, registro de jornada exportable, cuadrante de turnos, vacaciones y cierre del mes para la gestoría.',
     intro:
-      'El registro de jornada es obligatorio desde 2019 y en hostelería los turnos cambian cada semana. Tu equipo ficha desde el móvil o en una tablet en la entrada, ve su cuadrante y pide vacaciones; tú lo apruebas y la gestoría recibe el mes cerrado.',
+      'El registro de jornada es obligatorio desde 2019 y en hostelería los turnos cambian cada semana. Estamos construyendo esta parte: primero, fichar con PIN en el propio TPV y tener el registro en regla; después, el cuadrante, las vacaciones y el mes cerrado para la gestoría.',
     mockup: 'rrhh',
     heroVariant: 'device',
     hardware: ['tablet-fichaje'],
@@ -1603,46 +1608,41 @@ export const solutions: Solution[] = [
       'Las hojas de firmas que se pierden',
       'Sumar a mano las horas de cada uno a fin de mes',
     ],
-    outcome:
-      'Cada uno ficha, ve su turno y pide sus días; tú apruebas y la gestoría recibe el mes cerrado.',
+    outcome: 'Las horas de cada uno, apuntadas en el momento y listas para la gestoría.',
     features: [
       {
-        title: 'Fichaje sin excusas',
-        text: 'Desde el móvil, también sin cobertura, o en una tablet en la entrada con PIN. Geocerca opcional y un registro que no se puede borrar, con rastro de cada corrección.',
+        title: 'Fichaje con PIN',
+        text: 'Cada persona ficha entrada, pausa y salida con su PIN en un dispositivo del local. Es lo primero que llega.',
+      },
+      {
+        title: 'Registro de jornada',
+        text: 'Las horas de cada uno por día. Las correcciones las hace un responsable, con su motivo, y dejan rastro.',
       },
       {
         title: 'Cuadrante de turnos',
-        text: 'Publicas la semana, el equipo intercambia turnos y coge turnos abiertos, con descansos y reglas de jornada.',
+        text: 'Publicar la semana, con turnos partidos y refuerzos, y que cada uno la vea en su móvil.',
       },
       {
         title: 'Vacaciones y ausencias',
-        text: 'Solicitudes con aprobación, cobertura mínima por puesto, festivos y calendarios por local.',
+        text: 'Pedirlas, aprobarlas y verlas en el mismo cuadrante.',
       },
       {
-        title: 'Horas extra y cierre del mes',
-        text: 'Bolsa de horas, horas extra y un cierre mensual firmado por cada persona. Registro exportable para una inspección.',
-      },
-      {
-        title: 'Lo que necesita la gestoría',
-        text: 'Las variables del mes listas para la nómina y el reparto de nóminas en PDF. La nómina la sigue calculando tu gestoría.',
-      },
-      {
-        title: 'Documentos y comunicación',
-        text: 'Documentos con firma, avisos internos, canal de denuncias, formación y prevención de riesgos.',
+        title: 'Cierre del mes',
+        text: 'Horas, extras y ausencias del mes, listas para tu gestoría. La nómina la sigue calculando ella.',
       },
     ],
     forWho: [
       {
         title: 'Locales con turnos que cambian',
-        text: 'Turnos partidos, refuerzos de fin de semana y temporada: el cuadrante se publica y se cambia sin llamar a nadie.',
+        text: 'Turnos partidos, refuerzos de fin de semana y temporada, sin perseguir a nadie por WhatsApp.',
       },
       {
-        title: 'Quien no quiere cambiar de TPV',
-        text: 'Equipo y RRHH funciona por su cuenta. Es una buena forma de empezar con Entremesas.',
+        title: 'Quien hoy ficha en papel',
+        text: 'Las horas quedan apuntadas en el momento, no de memoria a fin de mes.',
       },
       {
         title: 'Tu gestoría',
-        text: 'Recibe el mes cerrado con horas, extras y ausencias, en lugar de hojas sueltas.',
+        text: 'Recibirá las horas del mes en un archivo, en lugar de hojas sueltas.',
       },
     ],
     proofPoints: [
@@ -1686,26 +1686,22 @@ export const solutions: Solution[] = [
     faqs: [
       {
         q: '¿Es obligatorio el registro de jornada digital?',
-        a: 'El registro de jornada es obligatorio desde 2019 (Real Decreto-ley 8/2019). El real decreto que exigirá que sea digital no está aprobado ni publicado a 16 de noviembre de 2026. Equipo y RRHH está preparado para el registro digital y te avisaremos si cambia la norma.',
+        a: 'El registro de jornada es obligatorio desde 2019 (Real Decreto-ley 8/2019). El real decreto que exigirá que sea digital no está aprobado ni publicado a 16 de noviembre de 2026.',
       },
       {
-        q: '¿Calcula las nóminas?',
-        a: 'No. Prepara las variables del mes (horas, extras, ausencias) para tu gestoría y reparte las nóminas en PDF a cada persona. El cálculo lo hace tu gestoría.',
+        q: '¿Qué funciona hoy?',
+        a: 'Todavía no se contrata. El fichaje con PIN y el registro de jornada son lo primero que va a salir; los turnos, las vacaciones y el cierre del mes vienen detrás. Sin fecha cerrada.',
       },
       {
-        q: '¿Puedo usarlo sin el TPV de Entremesas?',
-        a: 'Sí. Equipo y RRHH funciona por su cuenta y es una buena forma de empezar. Cuando añadas el TPV, se conectan.',
-      },
-      {
-        q: '¿Y si alguien no tiene móvil o no quiere usarlo?',
-        a: 'Puede fichar en una tablet en la entrada del local con su PIN.',
+        q: '¿Calculará las nóminas?',
+        a: 'No. Preparará las horas, los extras y las ausencias del mes para tu gestoría, que es quien calcula la nómina.',
       },
       {
         q: '¿Usa huella o reconocimiento facial?',
-        a: 'No. Se ficha con el móvil o con un PIN; no se usan datos biométricos.',
+        a: 'No. Se ficha con un PIN; no se usan datos biométricos.',
       },
     ],
-    closingTitle: 'Ver el cuadrante con tu equipo',
+    closingTitle: 'Cuéntanos cómo organizas a tu equipo',
     related: ['backoffice', 'tpv', 'erp'],
   },
 ];
@@ -1811,7 +1807,7 @@ export const dataStories: DataStory[] = [
       { at: 'reservas', text: 'Entra en el libro por confirmar y tú la confirmas.' },
       { at: 'tpv', text: 'La mesa aparece reservada en el plano antes de que llegue.' },
       { at: 'clientes', text: 'La visita y el gasto suman en su ficha.' },
-      { at: 'clientes', text: 'Si pasa dos meses sin volver, le llega tu campaña.' },
+      { at: 'clientes', text: 'Al volver, la sala ya sabe quién es y qué suele pedir.' },
     ],
   },
   {
@@ -1824,21 +1820,25 @@ export const dataStories: DataStory[] = [
       { at: 'comandero', text: 'El camarero lo pide en la mesa.' },
       { at: 'cocina', text: 'Llega a su partida con la mesa, la hora y las notas.' },
       {
-        at: 'erp',
-        text: 'Su receta se descuenta del almacén y, si baja del mínimo, toca pedir al proveedor.',
-        status: 'en-camino',
+        at: 'backoffice',
+        text: 'Su receta se descuenta del almacén y, si baja del mínimo, te avisa para pedir.',
       },
     ],
   },
   {
     id: 'hora',
     title: 'Una hora de trabajo',
-    text: 'Del cuadrante al coste de personal.',
+    text: 'Del fichaje al coste de personal, cuando esté Equipo y RRHH.',
     steps: [
-      { at: 'rrhh', text: 'Publicas el cuadrante de la semana y cada uno ve su turno.' },
       {
         at: 'rrhh',
-        text: 'El equipo ficha al llegar, desde el móvil o en la tablet de la entrada.',
+        text: 'El responsable da de alta a cada persona, con su PIN.',
+        status: 'en-camino',
+      },
+      {
+        at: 'rrhh',
+        text: 'El equipo ficha con su PIN al llegar, en el propio TPV.',
+        status: 'en-camino',
       },
       { at: 'tpv', text: 'Esa hora el TPV registra lo que se vende.' },
       {

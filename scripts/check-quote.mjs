@@ -97,14 +97,14 @@ check('Cinco dispositivos: Completo, sin cobrar ninguno aparte', () => {
 check('Lo que está en camino se apunta sin sumar y no lleva al Total', () => {
   const q = quote({ modules: ['app-propia', 'llamadas-ia', 'erp', 'rrhh'] });
   assert.equal(q.plan, 'esencial');
-  assert.equal(q.monthly, 29 + 19);
-  assert.equal(q.lines.filter((l) => l.text === 'en camino' && l.amount === null).length, 3);
+  assert.equal(q.monthly, 29);
+  assert.equal(q.lines.filter((l) => l.text === 'en camino' && l.amount === null).length, 4);
   assert.equal(quote(configFromParams(new URLSearchParams('plan=total'))).plan, 'completo');
 });
 
-check('Equipo y RRHH: 20 personas dentro y 1 € por cada una más', () => {
-  assert.equal(quote({ modules: ['rrhh'], personas: 20 }).monthly, 29 + 19);
-  assert.equal(quote({ modules: ['rrhh'], personas: 25 }).monthly, 29 + 19 + 5);
+check('Equipo y RRHH está en camino: no suma, tampoco las personas de más', () => {
+  assert.equal(quote({ modules: ['rrhh'], personas: 20 }).monthly, 29);
+  assert.equal(quote({ modules: ['rrhh'], personas: 25 }).monthly, 29);
 });
 
 check('Varios locales y aviso de Grupos', () => {
@@ -113,10 +113,10 @@ check('Varios locales y aviso de Grupos', () => {
   assert.ok(q.notices.some((t) => t.includes('Grupos')));
 });
 
-check('Ya tengo TPV: solo RRHH y web, sin plan', () => {
+check('Ya tengo TPV: solo la web, sin plan', () => {
   const q = quote({ sinTpv: true, modules: ['rrhh', 'web-para-restaurantes', 'reservas'] });
   assert.equal(q.plan, 'ninguno');
-  assert.equal(q.monthly, 19 + 15);
+  assert.equal(q.monthly, 15);
   assert.ok(q.notices.length > 0, 'avisa de lo que necesita plan');
 });
 

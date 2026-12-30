@@ -154,7 +154,7 @@ const courses: Course[] = [
         name: 'Clientes y fidelización',
         module: 'clientes',
         slug: 'clientes',
-        desc: 'Fichas, puntos y campañas para que vuelvan.',
+        desc: 'Quién vuelve, qué pide, y puntos por cada euro.',
         price: fmtPrice(loose('clientes').monthly),
         unit: '/local',
       },
@@ -212,7 +212,7 @@ const courses: Course[] = [
         name: 'ERP',
         module: 'erp',
         slug: 'erp',
-        desc: 'Facturas, tesorería y contabilidad. Por empresa, no por local.',
+        desc: 'Contabilidad y bancos. Por empresa, no por local.',
         price: fmtPrice(add('erp').monthly),
         unit: '/empresa',
       },
@@ -221,7 +221,7 @@ const courses: Course[] = [
         name: 'Equipo y RRHH',
         module: 'rrhh',
         slug: 'rrhh',
-        desc: `Fichaje, turnos, vacaciones y variables para la gestoría. Hasta ${RRHH_PEOPLE_INCLUDED} personas por local.`,
+        desc: `Fichaje con PIN y, después, turnos y vacaciones. Hasta ${RRHH_PEOPLE_INCLUDED} personas por local.`,
         price: fmtPrice(add('rrhh').monthly),
         unit: '/local',
         qty: { key: 'personas', label: 'Personas por local' },
@@ -528,7 +528,7 @@ async function copyLink() {
           <span class="mt__box" aria-hidden="true"></span>
           <span>
             Ya tengo TPV: solo quiero gestión o web
-            <small>Equipo y RRHH y la web se pueden contratar sin plan.</small>
+            <small>La web se puede contratar sin plan.</small>
           </span>
         </label>
 
@@ -774,8 +774,6 @@ async function copyLink() {
 .mt__global-label {
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
   color: var(--color-text-muted);
 }
 .mt__jump {
@@ -800,8 +798,6 @@ async function copyLink() {
   font-family: var(--font-body);
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
   color: var(--color-text-muted);
 }
 .mt__dishes {
@@ -843,7 +839,7 @@ label.mt__dish-row {
 }
 .mt__dish-price {
   flex: 0 0 auto;
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--text-sm);
   color: var(--color-text-strong);
 }
@@ -990,7 +986,7 @@ label.mt__dish-row:hover .mt__box,
   border: 0;
   border-inline: 1px solid var(--color-border);
   text-align: center;
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--text-sm);
   color: var(--color-text-strong);
   background: var(--white);
@@ -1028,7 +1024,7 @@ label.mt__dish-row:hover .mt__box,
   border-bottom: 0;
   border-radius: var(--radius-md) var(--radius-md) 0 0;
   box-shadow: var(--shadow-device);
-  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: var(--text-sm);
   font-variant-numeric: tabular-nums;
   color: var(--color-text-strong);
@@ -1061,8 +1057,6 @@ label.mt__dish-row:hover .mt__box,
 }
 .tk__meta {
   font-size: var(--text-xs);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
   color: var(--color-text-muted);
 }
 .tk__lines {
@@ -1118,12 +1112,9 @@ label.mt__dish-row:hover .mt__box,
   padding-block: var(--space-2);
   font-size: var(--text-lg);
   font-weight: var(--weight-semibold);
-  text-transform: uppercase;
 }
 .tk__section {
   font-size: var(--text-xs);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
   color: var(--color-text-muted);
 }
 .tk__note {
@@ -1195,7 +1186,7 @@ label.mt__dish-row:hover .mt__box,
     gap: var(--space-2);
     margin-left: auto;
     padding: 0.4rem 0.8rem;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-sm);
     background: var(--color-ink);
     color: var(--white);
     font-size: var(--text-sm);

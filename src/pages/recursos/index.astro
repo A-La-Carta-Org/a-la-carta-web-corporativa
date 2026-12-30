@@ -108,8 +108,6 @@ const company = [
   <PageHero
     variant="compact"
     breadcrumbs={crumbs}
-    eyebrow="Recursos"
-    eyebrowIcon="book"
     title="Para decidir con criterio"
     text="Guías con su fecha de revisión, herramientas que hacen la cuenta con tus números y respuestas directas. Sirven aunque no contrates Entremesas, y ninguna te pide el correo."
   />
@@ -118,10 +116,6 @@ const company = [
   <section class="section is-sm" id="aprende">
     <div class="container">
       <div class="res-head">
-        <span class="eyebrow has-icon">
-          <Icon name="book" size={16} />
-          Aprende
-        </span>
         <h2>Guías sin relleno</h2>
         <p class="muted">
           Escribimos sobre lo que sabemos. Las que dependen de una norma llevan la fecha en que
@@ -151,7 +145,6 @@ const company = [
       </ul>
       <a href="/recursos/guias" class="link-arrow res-more">
         Todas las guías
-        <Icon name="arrow-right" size={14} />
       </a>
     </div>
   </section>
@@ -160,7 +153,6 @@ const company = [
   <section class="section is-soft" id="herramientas">
     <div class="container">
       <SectionHeader
-        eyebrow="Herramientas"
         title="Haz la cuenta con tus números"
         text="Funcionan en el navegador, no guardan nada y no te piden datos para usarlas."
       />
@@ -173,10 +165,7 @@ const company = [
               </span>
               <h3>{t.title}</h3>
               <p class="muted">{t.text}</p>
-              <span class="link-arrow">
-                {t.label}
-                <Icon name="arrow-right" size={14} />
-              </span>
+              <span class="link-arrow">{t.label}</span>
             </a>
           </li>
         ))}
@@ -187,7 +176,7 @@ const company = [
   <!-- Ayuda -->
   <section class="section" id="ayuda">
     <div class="container">
-      <SectionHeader eyebrow="Ayuda" title="Si tienes una duda" />
+      <SectionHeader title="Si tienes una duda" />
       <ul role="list" class="help-cols">
         {help.map((h) => (
           <li class="column help-col">
@@ -196,7 +185,6 @@ const company = [
             <p class="muted">{h.text}</p>
             <a href={h.href} class="link-arrow">
               {h.label}
-              <Icon name="arrow-right" size={14} />
             </a>
           </li>
         ))}
@@ -223,14 +211,6 @@ const company = [
 <style>
   section[id] {
     scroll-margin-top: var(--header-h);
-  }
-  .eyebrow.has-icon::before {
-    display: none;
-  }
-  .eyebrow.has-icon {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
   }
   .res-head {
     display: grid;

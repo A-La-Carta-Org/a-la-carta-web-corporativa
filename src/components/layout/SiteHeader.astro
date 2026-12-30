@@ -1,7 +1,7 @@
 ---
 /**
  * Cabecera: logo, megamenús (Soluciones, Sectores, Recursos), enlaces directos (Hardware,
- * Precios) y dos acciones: «Pruébalo» y «Solicitar demo». En móvil, menú a pantalla completa con
+ * Precios) y dos acciones: «Pruébalo» y «Pedir una demo». En móvil, menú a pantalla completa con
  * las acciones arriba y los grupos como acordeones. Modelo y contenido: docs/auditoria/02.
  */
 import Logo from '@/components/ui/Logo.astro';
@@ -101,7 +101,6 @@ const groupActive = (g: (typeof mainNav)[number]) =>
                         <p class="mega__featured-text">{item.featured.text}</p>
                         <a href={item.featured.href} class="link-arrow">
                           {item.featured.label}
-                          <Icon name="arrow-right" size={14} />
                         </a>
                         {item.featured.qr && (
                           <a href={item.featured.qr.href} class="mega__qr">
@@ -121,7 +120,6 @@ const groupActive = (g: (typeof mainNav)[number]) =>
                       {item.footerLinks.map((l) => (
                         <a href={l.href} class="link-arrow">
                           {l.label}
-                          <Icon name="arrow-right" size={14} />
                         </a>
                       ))}
                     </div>
@@ -149,7 +147,7 @@ const groupActive = (g: (typeof mainNav)[number]) =>
         {headerActions.try.label}
       </a>
       {variant === 'default' && (
-        <a href={headerActions.demo.href} class="btn is-primary is-sm site-header__demo">
+        <a href={headerActions.demo.href} class="btn is-ink is-sm site-header__demo">
           {headerActions.demo.label}
         </a>
       )}
@@ -219,7 +217,6 @@ const groupActive = (g: (typeof mainNav)[number]) =>
                           {item.footerLinks.map((l) => (
                             <a href={l.href} class="link-arrow">
                               {l.label}
-                              <Icon name="arrow-right" size={14} />
                             </a>
                           ))}
                         </div>
@@ -511,8 +508,6 @@ const groupActive = (g: (typeof mainNav)[number]) =>
   .mega__title {
     font-size: var(--text-xs);
     font-weight: var(--weight-medium);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
     color: var(--color-text-muted);
     padding: 0 var(--space-2) var(--space-3);
   }
@@ -763,8 +758,6 @@ const groupActive = (g: (typeof mainNav)[number]) =>
   .mobile-menu__title {
     font-size: var(--text-xs);
     font-weight: var(--weight-medium);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
     color: var(--color-text-muted);
     margin-bottom: var(--space-2);
   }

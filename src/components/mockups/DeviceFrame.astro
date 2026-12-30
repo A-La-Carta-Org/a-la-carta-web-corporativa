@@ -48,13 +48,13 @@ const { kind = 'browser', url, class: className = '', shadow = true } = Astro.pr
     border-radius: var(--radius-lg);
   }
   .device.is-tablet {
-    border-radius: var(--radius-xl);
-    padding: 10px;
-    background: var(--gray-900);
-    border-color: var(--gray-900);
+    border-radius: 1.25rem;
+    padding: clamp(5px, 0.8vw, 10px);
+    background: var(--black);
+    border-color: var(--black);
   }
   .device.is-tablet .device__screen {
-    border-radius: calc(var(--radius-xl) - 8px);
+    border-radius: 0.7rem;
     overflow: hidden;
     background: var(--white);
   }
@@ -62,14 +62,14 @@ const { kind = 'browser', url, class: className = '', shadow = true } = Astro.pr
     width: 100%;
     max-width: 17rem;
     aspect-ratio: 9 / 18.5;
-    border-radius: 2.2rem;
-    padding: 8px;
+    border-radius: 1.5rem;
+    padding: 6px;
     background: var(--gray-900);
     border-color: var(--gray-900);
   }
   .device.is-phone .device__screen {
     height: 100%;
-    border-radius: 1.75rem;
+    border-radius: 1.15rem;
     overflow: hidden;
     background: var(--white);
   }

@@ -2,7 +2,6 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/blocks/PageHero.astro';
 import CtaBand from '@/components/blocks/CtaBand.astro';
-import Icon from '@/components/ui/Icon.astro';
 import { solutions } from '@/data/solutions';
 import { REPLY_HOURS, SUPPORT_EMAIL } from '@/data/site';
 import { breadcrumbJsonLd } from '@/lib/seo';
@@ -23,7 +22,6 @@ const crumbs = [
   <PageHero
     variant="compact"
     breadcrumbs={crumbs}
-    eyebrow="Centro de ayuda"
     title="Documentación de la plataforma"
     text="Guías de uso por módulo, para el equipo del local y para el responsable. Se publica junto con la plataforma; mientras tanto, el soporte está disponible por correo."
   />
@@ -49,7 +47,6 @@ const crumbs = [
             </ul>
             <a href={`/soluciones/${s.slug}`} class="link-arrow">
               Ver el módulo
-              <Icon name="arrow-right" size={14} />
             </a>
           </li>
         ))}

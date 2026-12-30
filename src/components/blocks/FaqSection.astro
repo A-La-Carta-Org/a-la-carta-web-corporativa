@@ -7,37 +7,19 @@ interface Props {
   items: Faq[];
   title?: string;
   text?: string;
-  eyebrow?: string;
   allLink?: boolean;
   soft?: boolean;
 }
-const {
-  items,
-  title = 'Preguntas frecuentes',
-  text,
-  eyebrow = 'Dudas habituales',
-  allLink = true,
-  soft = false,
-} = Astro.props;
+const { items, title = 'Preguntas frecuentes', text, allLink = true, soft = false } = Astro.props;
 ---
 
 <section class:list={['section', { 'is-soft': soft }]}>
   <div class="container faq-section">
     <div class="faq-section__head">
-      <SectionHeader eyebrow={eyebrow} title={title} text={text} />
+      <SectionHeader title={title} text={text} />
       {allLink && (
         <a href="/recursos/preguntas-frecuentes" class="link-arrow">
           Todas las preguntas
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.75"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
         </a>
       )}
     </div>

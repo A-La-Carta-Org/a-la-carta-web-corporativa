@@ -1,4 +1,4 @@
-/* Primitivas compartidas: botones, antetítulos, chips, tarjetas, listas */
+/* Primitivas compartidas: botones, chips, tarjetas, listas */
 
 /* ── Botones ──────────────────────────────────────────────────────── */
 .btn {
@@ -6,10 +6,11 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  padding: 0.75rem 1.25rem;
+  min-height: 2.75rem;
+  padding: 0.75rem 1.15rem;
   border-radius: var(--radius-md);
-  font-weight: var(--weight-medium);
-  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  font-size: 0.9375rem;
   line-height: 1;
   border: 1px solid transparent;
   transition:
@@ -28,12 +29,22 @@
 .btn:hover {
   text-decoration: none;
 }
+/* Coral: la acción que quieres que pase. Una por vista; el resto, tinta o borde */
 .btn.is-primary {
+  background: var(--coral-500);
+  color: var(--white);
+  border-color: var(--coral-500);
+}
+.btn.is-primary:hover {
+  background: var(--coral-600);
+  border-color: var(--coral-600);
+}
+.btn.is-ink {
   background: var(--color-ink);
   color: var(--white);
   border-color: var(--color-ink);
 }
-.btn.is-primary:hover {
+.btn.is-ink:hover {
   background: var(--color-ink-hover);
   border-color: var(--color-ink-hover);
 }
@@ -54,13 +65,15 @@
   background: var(--color-bg-muted);
 }
 .btn.is-lg {
-  padding: 0.95rem 1.5rem;
-  font-size: var(--text-base);
+  min-height: 3.375rem;
+  padding: 0.95rem 1.6rem;
+  font-size: var(--text-md);
   border-radius: var(--radius-lg);
 }
 .btn.is-sm {
-  padding: 0.5rem 0.875rem;
-  font-size: var(--text-xs);
+  min-height: 2.5rem;
+  padding: 0.5rem 0.95rem;
+  font-size: var(--text-sm);
   border-radius: var(--radius-sm);
 }
 .btn.is-inverse {
@@ -79,54 +92,24 @@
 .btn.is-inverse-outline:hover {
   border-color: var(--white);
 }
-.btn .btn-arrow {
-  width: 1em;
-  height: 1em;
-  transition: translate var(--dur) var(--ease);
-}
-.btn:hover .btn-arrow {
-  translate: 2px 0;
-}
-
-/* ── Enlace con flecha ────────────────────────────────────────────── */
+/* ── Enlace suelto ────────────────────────────────────────────────── */
 .link-arrow {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
   font-weight: var(--weight-medium);
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   color: var(--color-text-strong);
-}
-.link-arrow svg {
-  width: 1em;
-  height: 1em;
-  transition: translate var(--dur) var(--ease);
+  text-decoration: underline;
+  text-decoration-color: var(--gray-300);
+  text-underline-offset: 0.3em;
 }
 .link-arrow:hover {
-  text-decoration: none;
+  text-decoration-color: var(--coral-500);
 }
-.link-arrow:hover svg {
-  translate: 3px 0;
-}
-
-/* ── Antetítulo ───────────────────────────────────────────────────── */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-.eyebrow::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: var(--radius-pill);
-  background: currentColor;
-  opacity: 0.6;
+.is-dark .link-arrow {
+  color: var(--white);
+  text-decoration-color: var(--gray-600);
 }
 
 /* ── Chips / etiquetas ────────────────────────────────────────────── */
@@ -135,7 +118,7 @@
   align-items: center;
   gap: var(--space-1);
   padding: 0.3rem 0.65rem;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-tag);
   border: 1px solid var(--color-border);
   background: var(--white);
   font-size: var(--text-xs);
@@ -152,19 +135,18 @@
   color: var(--white);
   border-color: var(--black);
 }
-/* Estado de producto: pequeño, gris, sin color (solo se pinta si no está disponible) */
+/* Estado de producto: ocre, porque es algo que está por llegar (solo si no está disponible) */
 .chip.is-status {
-  padding: 0.1rem 0.45rem;
-  font-size: 0.6875rem;
-  line-height: 1.4;
-  background: var(--color-bg-muted);
+  padding: 0.15rem 0.45rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  background: var(--ochre-50);
   border-color: transparent;
-  color: var(--gray-600);
-  letter-spacing: 0.01em;
+  color: var(--ochre-700);
 }
 .is-dark .chip.is-status {
-  background: var(--gray-800);
-  color: var(--gray-300);
+  background: var(--ochre-300);
+  color: var(--ochre-ink);
 }
 
 /* ── Tarjeta sobria ───────────────────────────────────────────────── */
@@ -206,14 +188,12 @@
   width: 1.1rem;
   height: 1.1rem;
   margin-top: 0.1rem;
-  border-radius: var(--radius-pill);
-  background: var(--color-ink)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 10.5l2.6 2.5L14 7.5'/%3E%3C/svg%3E")
+  background: var(--coral-500);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 10.5l4 4 9-9'/%3E%3C/svg%3E")
     center / 100% no-repeat;
 }
 .is-dark .check-list li::before {
-  background-color: var(--white);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 10.5l2.6 2.5L14 7.5'/%3E%3C/svg%3E");
+  background: var(--coral-400);
 }
 
 /* ── Filete de columna (tres o cuatro cosas en paralelo) ──────────── */
@@ -246,6 +226,22 @@
   gap: var(--space-4);
   max-width: 44rem;
   margin-bottom: var(--space-12);
+}
+.section-header p {
+  text-wrap: pretty;
+}
+@media (min-width: 900px) {
+  .section-header.is-split {
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: end;
+    gap: var(--space-16);
+  }
+  .section-header.is-split > p {
+    justify-self: end;
+    max-width: 26rem;
+  }
 }
 .section-header.is-center {
   align-items: center;
@@ -295,7 +291,7 @@
   /* Borde negro de 2 px (1 px de borde + 1 px de sombra) y halo suave: foco bien visible */
   box-shadow:
     0 0 0 1px var(--color-ink),
-    0 0 0 4px rgb(11 11 10 / 0.08);
+    0 0 0 4px rgb(22 22 22 / 0.08);
 }
 .input[aria-invalid='true'],
 .select[aria-invalid='true'],
@@ -308,7 +304,7 @@
 }
 .select {
   appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23696963' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2366666a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.75rem center;
   padding-right: 2.5rem;
@@ -349,16 +345,6 @@
 .fade-up {
   animation: fade-up var(--dur-slow) var(--ease) both;
   animation-delay: var(--delay, 0ms);
-}
-
-/* ── Palabra de acento en titulares (serif en cursiva) ────────────── */
-:is(h1, h2, h3) em {
-  font-family: var(--font-accent);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.08em;
-  letter-spacing: -0.01em;
-  line-height: 1;
 }
 
 /* ── Aparición al hacer scroll (CSS nativo, sin JS) ───────────────── */

@@ -1,0 +1,38 @@
+---
+/** Menú lateral del backoffice, el mismo en todas sus pantallas. */
+import Icon, { type IconName } from '@/components/ui/Icon.astro';
+
+interface Props {
+  on: string;
+}
+const { on } = Astro.props;
+const items: [IconName, string][] = [
+  ['dashboard', 'Hoy'],
+  ['receipt', 'Ventas'],
+  ['calendar', 'Reservas'],
+  ['bag', 'Pedidos'],
+  ['book', 'Carta'],
+  ['package', 'Almacén'],
+  ['users', 'Clientes'],
+  ['team', 'Equipo'],
+  ['chart', 'Informes'],
+];
+---
+
+<aside class="mk-side">
+  <span class="mk-side__brand">
+    <span class="mk-logo">
+      <i></i>
+      <i></i>
+      <i></i>
+      <i></i>
+    </span>
+    Entremesas
+  </span>
+  {items.map(([icon, label]) => (
+    <span class:list={['mk-side__item', { 'is-on': label === on }]}>
+      <Icon name={icon} size={13} />
+      {label}
+    </span>
+  ))}
+</aside>

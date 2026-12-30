@@ -1,0 +1,43 @@
+---
+/** Foto de comida de `src/assets/fotos`, optimizada al ancho que se pide y recortada al hueco. */
+import { Image } from 'astro:assets';
+import { foto, type FotoName } from '@/data/fotos';
+
+interface Props {
+  name: FotoName;
+  /** Vacío si la foto es decorativa */
+  alt?: string;
+  /** Ancho máximo al que se va a ver, en px CSS */
+  width?: number;
+  sizes?: string;
+  /** Primera pantalla: se carga con prioridad */
+  eager?: boolean;
+  class?: string;
+}
+const { name, alt = '', width = 640, sizes, eager = false, class: className } = Astro.props;
+const src = foto(name);
+const max = Math.min(width * 2, src.width);
+const widths = [...new Set([Math.min(Math.round(width / 2), max), Math.min(width, max), max])];
+---
+
+<Image
+  src={src}
+  alt={alt}
+  widths={widths}
+  sizes={sizes ?? `${width}px`}
+  width={max}
+  height={Math.round((max * src.height) / src.width)}
+  quality={72}
+  loading={eager ? 'eager' : 'lazy'}
+  fetchpriority={eager ? 'high' : 'auto'}
+  decoding="async"
+  class:list={['foto', className]}
+/>
+
+<style is:global>
+  .foto {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

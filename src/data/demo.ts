@@ -279,44 +279,56 @@ export const dishes: Dish[] = [
     ],
   },
   {
-    id: 'burrata',
+    id: 'ensalada',
     category: 'picar',
-    name: { es: 'Ensalada de burrata', en: 'Burrata salad', fr: 'Salade de burrata' },
+    name: {
+      es: 'Ensalada de ventresca',
+      en: 'Tuna belly salad',
+      fr: 'Salade de ventrèche de thon',
+    },
     text: {
-      es: 'Tomate, albahaca, pesto',
-      en: 'Tomato, basil, pesto',
-      fr: 'Tomate, basilic, pesto',
+      es: 'Ventresca de atún, lechugas y aceitunas',
+      en: 'Tuna belly, leaves and olives',
+      fr: 'Ventrèche de thon, salades et olives',
     },
     price: 1250,
-    allergens: ['lacteos', 'frutos-cascara'],
-    vegetarian: true,
+    allergens: ['pescado'],
     station: 'frios',
-    short: 'Burrata',
+    short: 'Ensalada',
   },
   {
-    id: 'pulpo',
+    id: 'tabla',
     category: 'picar',
-    name: { es: 'Pulpo a la brasa', en: 'Chargrilled octopus', fr: 'Poulpe grillé' },
+    name: {
+      es: 'Tabla de ibéricos y quesos',
+      en: 'Cured meats and cheese',
+      fr: 'Charcuterie et fromages',
+    },
     text: {
-      es: 'Con parmentier de patata',
-      en: 'With potato parmentier',
-      fr: 'Avec parmentier de pommes de terre',
+      es: 'Para compartir, con fruta y frutos secos',
+      en: 'To share, with fruit and nuts',
+      fr: 'À partager, avec fruits et noix',
     },
     price: 1800,
-    allergens: ['moluscos', 'lacteos'],
-    station: 'calientes',
-    short: 'Pulpo brasa',
+    allergens: ['lacteos', 'frutos-cascara'],
+    station: 'frios',
+    short: 'Tabla ibéricos',
   },
   {
-    id: 'alcachofas',
+    id: 'salmorejo',
     category: 'picar',
-    name: { es: 'Alcachofas confitadas', en: 'Confit artichokes', fr: 'Artichauts confits' },
-    text: { es: 'Con jamón ibérico', en: 'With Iberian ham', fr: 'Au jambon ibérique' },
-    price: 1100,
-    allergens: [],
+    name: { es: 'Salmorejo', en: 'Salmorejo', fr: 'Salmorejo' },
+    text: {
+      es: 'Tomate, pan y semillas',
+      en: 'Tomato, bread and seeds',
+      fr: 'Tomate, pain et graines',
+    },
+    price: 700,
+    allergens: ['gluten'],
+    vegetarian: true,
     soldOut: true,
-    station: 'calientes',
-    short: 'Alcachofas',
+    station: 'frios',
+    short: 'Salmorejo',
   },
 
   /* Arroces */
@@ -381,14 +393,14 @@ export const dishes: Dish[] = [
     short: 'Secreto',
   },
   {
-    id: 'lubina',
+    id: 'salmon',
     category: 'principales',
-    name: { es: 'Lubina a la brasa', en: 'Chargrilled sea bass', fr: 'Bar grillé' },
+    name: { es: 'Salmón a la plancha', en: 'Grilled salmon', fr: 'Saumon grillé' },
     text: { es: 'Con verduras salteadas', en: 'With sautéed vegetables', fr: 'Légumes sautés' },
     price: 2100,
     allergens: ['pescado'],
     station: 'calientes',
-    short: 'Lubina',
+    short: 'Salmón',
   },
 
   /* Postres */
@@ -404,15 +416,15 @@ export const dishes: Dish[] = [
     short: 'Tarta queso',
   },
   {
-    id: 'coulant',
+    id: 'tiramisu',
     category: 'postres',
-    name: { es: 'Coulant de chocolate', en: 'Chocolate fondant', fr: 'Moelleux au chocolat' },
-    text: { es: 'Con helado de vainilla', en: 'With vanilla ice cream', fr: 'Glace vanille' },
+    name: { es: 'Tiramisú', en: 'Tiramisu', fr: 'Tiramisu' },
+    text: { es: 'Hecho en casa', en: 'Homemade', fr: 'Fait maison' },
     price: 700,
-    allergens: ['gluten', 'lacteos', 'huevo', 'soja'],
+    allergens: ['gluten', 'lacteos', 'huevo'],
     vegetarian: true,
     station: 'postres',
-    short: 'Coulant',
+    short: 'Tiramisú',
   },
   {
     id: 'fruta',
@@ -504,7 +516,7 @@ export const kitchenBacklog = {
   elapsed: 9 * 60,
   lines: [
     { qty: 2, name: 'Croquetas', note: '', done: true },
-    { qty: 1, name: 'Pulpo brasa', note: '', done: false },
+    { qty: 1, name: 'Tabla ibéricos', note: '', done: false },
     { qty: 1, name: 'Arroz setas', note: 'sin parmesano', done: false },
   ],
 };
@@ -513,7 +525,7 @@ export const kitchenBacklog = {
 export const sampleOrder: { dish: string; qty: number; mods?: Record<string, string> }[] = [
   { dish: 'croquetas', qty: 1 },
   { dish: 'entrecot', qty: 1, mods: { punto: 'al-punto' } },
-  { dish: 'burrata', qty: 1 },
+  { dish: 'ensalada', qty: 1 },
   { dish: 'agua', qty: 2 },
 ];
 
@@ -537,7 +549,7 @@ export const KITCHEN_LATE = 15 * 60;
 /* ── Un cambio, todos los canales (D2) ─────────────────────────────── */
 
 /** Tres platos del backoffice reducido */
-export const channelDishes = ['croquetas', 'senoret', 'tarta-queso'];
+export const channelDishes = ['entrecot', 'salmon', 'tarta-queso'];
 
 /* ── Llamada de ejemplo (D4) ──────────────────────────────────────── */
 

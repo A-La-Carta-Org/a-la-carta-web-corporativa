@@ -1,247 +1,180 @@
 ---
 /**
- * Equipo y RRHH: cuadrante semanal publicado (sala, barra y cocina) y los fichajes de hoy. Las
- * personas son nombres inventados como ejemplo de interfaz.
+ * Equipo: los fichajes de hoy, que es lo primero que llegará de Equipo y RRHH. Sin cuadrante ni
+ * vacaciones, porque todavía no existen. Las personas son nombres inventados.
  */
-const days = ['L 17', 'M 18', 'X 19', 'J 20', 'V 21', 'S 22', 'D 23'];
-const today = 4;
-type Cell = string | null;
-const people: { name: string; role: string; week: Cell[] }[] = [
-  {
-    name: 'Marta',
-    role: 'Sala',
-    week: ['12–16', '12–16', null, '20–24', '12–16 20–24', '20–24', '12–16'],
-  },
-  {
-    name: 'Iván',
-    role: 'Sala',
-    week: [null, '20–24', '20–24', '12–16', '20–24', '12–16 20–24', null],
-  },
-  {
-    name: 'Sara',
-    role: 'Barra',
-    week: ['8–16', '8–16', '8–16', null, '16–24', '16–24', 'vac'],
-  },
-  {
-    name: 'Lucía',
-    role: 'Cocina',
-    week: ['10–16', null, '10–16', '10–16 19–23', '10–16 19–23', '19–23', '10–16'],
-  },
-  {
-    name: 'Omar',
-    role: 'Cocina',
-    week: ['19–23', '19–23', null, '19–23', '12–16 19–23', '12–16', null],
-  },
+import MkSide from './MkSide.astro';
+
+type State = 'dentro' | 'pausa' | 'fuera';
+/** [nombre, puesto, inicio y fin en horas, estado, horas de hoy] */
+const people: [string, string, [number, number][], State, string][] = [
+  [
+    'Lucía',
+    'Cocina',
+    [
+      [10, 16],
+      [19, 21.6],
+    ],
+    'dentro',
+    '8 h 36',
+  ],
+  [
+    'Omar',
+    'Cocina',
+    [
+      [12, 16],
+      [19.2, 21.6],
+    ],
+    'dentro',
+    '6 h 24',
+  ],
+  [
+    'Marta',
+    'Sala',
+    [
+      [12, 16],
+      [20, 21.6],
+    ],
+    'dentro',
+    '5 h 36',
+  ],
+  [
+    'Iván',
+    'Sala',
+    [
+      [12.2, 16.3],
+      [20, 21.3],
+    ],
+    'pausa',
+    '5 h 24',
+  ],
+  ['Sara', 'Barra', [[8, 16.1]], 'fuera', '8 h 06'],
 ];
+const hours = [8, 12, 16, 20, 24];
+const pos = (h: number) => `${((h - 8) / 16) * 100}%`;
+const labels: Record<State, string> = { dentro: 'Dentro', pausa: 'En pausa', fuera: 'Ha salido' };
+const tones: Record<State, string> = { dentro: 'is-ok', pausa: 'is-warn', fuera: '' };
 ---
 
-<div class="mk mk-hr">
-  <div class="mk-topbar">
-    <span class="mk-logo">
-      <i></i>
-      <i></i>
-      <i></i>
-      <i></i>
-    </span>
-    <div class="mk-tabs">
-      <span class="mk-tab is-on">Cuadrante</span>
-      <span class="mk-tab">Fichajes</span>
-      <span class="mk-tab">Vacaciones</span>
-      <span class="mk-tab">Documentos</span>
-    </div>
-    <div class="mk-right">
-      <span class="mk-pill is-ok">Publicado</span>
-    </div>
-  </div>
-  <div class="mk-hr__body">
-    <section class="mk-hr__grid">
+<div class="mk mk-hr mk-shell">
+  <MkSide on="Equipo" />
+  <div class="mk-main">
+    <div class="mk-hr__body">
       <div class="mk-hr__head">
-        <span class="mk-strong">Semana 17–23 nov</span>
-        <span class="mk-muted">2 intercambios aprobados</span>
+        <div>
+          <div class="mk-strong mk-hr__title">Fichajes de hoy</div>
+          <div class="mk-muted">3 dentro, 1 en pausa</div>
+        </div>
+        <span class="mk-btn">Descargar registro</span>
       </div>
-      <div class="mk-hr__table" style={`--days:${days.length}`}>
-        <span class="mk-hr__corner"></span>
-        {days.map((d, i) => (
-          <span class:list={['mk-hr__day', { 'is-today': i === today }]}>{d}</span>
-        ))}
-        {people.map((p) => (
-          <>
-            <span class="mk-hr__who">
-              <b>{p.name}</b>
-              <span>{p.role}</span>
-            </span>
-            {p.week.map((c, i) => (
-              <span
-                class:list={[
-                  'mk-hr__cell',
-                  { 'is-off': c === null, 'is-vac': c === 'vac', 'is-today': i === today },
-                ]}
-              >
-                {c === null ? 'Libre' : c === 'vac' ? 'Vacac.' : c}
-              </span>
+      <div class="mk-hr__line is-scale">
+        <span></span>
+        <span class="mk-hr__track">
+          {hours.map((h) => (
+            <i style={`left:${pos(h)}`}>{h}</i>
+          ))}
+        </span>
+        <span></span>
+        <span></span>
+      </div>
+      {people.map(([name, role, spans, state, total]) => (
+        <div class="mk-hr__line">
+          <span>
+            <b>{name}</b>
+            <small>{role}</small>
+          </span>
+          <span class="mk-hr__track">
+            {spans.map(([a, b]) => (
+              <u class={`is-${state}`} style={`left:${pos(a)};width:${((b - a) / 16) * 100}%`} />
             ))}
-          </>
-        ))}
-      </div>
-    </section>
-    <aside class="mk-hr__side">
-      <div class="mk-panel mk-hr__clock">
-        <div class="mk-row">
-          <span class="grow mk-strong">Fichajes de hoy</span>
-          <span class="mk-muted">viernes</span>
-        </div>
-        <div class="mk-row">
-          <span class="grow">
-            Lucía<span class="sub">Tablet de la entrada</span>
           </span>
-          <span class="num">09:56</span>
-          <span class="mk-pill is-ok">Dentro</span>
-        </div>
-        <div class="mk-row">
-          <span class="grow">
-            Marta<span class="sub">Móvil</span>
+          <span class="num">{total}</span>
+          <span>
+            <span class:list={['mk-pill', tones[state]]}>{labels[state]}</span>
           </span>
-          <span class="num">11:58</span>
-          <span class="mk-pill is-ok">Dentro</span>
         </div>
-        <div class="mk-row">
-          <span class="grow">
-            Omar<span class="sub">Turno de 12:00</span>
-          </span>
-          <span class="num">—</span>
-          <span class="mk-pill is-warn">Sin fichar</span>
-        </div>
-        <div class="mk-row">
-          <span class="grow">
-            Sara<span class="sub">Turno de 16:00</span>
-          </span>
-          <span class="num">—</span>
-          <span class="mk-pill">Más tarde</span>
-        </div>
-      </div>
-      <div class="mk-panel is-soft mk-hr__kpi">
-        <span class="mk-muted">Horas esta semana</span>
-        <span class="num mk-hr__big">186 h</span>
-        <span class="mk-muted">de 192 h planificadas</span>
-      </div>
-    </aside>
+      ))}
+      <p class="mk-hr__note">
+        <b>Iván, salida corregida a las 16:18.</b> Se le olvidó fichar. Lo cambió Elena.
+      </p>
+    </div>
   </div>
 </div>
 
 <style>
   .mk-hr__body {
-    display: grid;
-    grid-template-columns: 1fr 32%;
+    padding: 14px;
     min-height: 290px;
-  }
-  .mk-hr__grid {
-    padding: 10px 12px;
-    min-width: 0;
   }
   .mk-hr__head {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
-    gap: 8px;
-    padding-bottom: 8px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
   }
-  .mk-hr__table {
+  .mk-hr__title {
+    font-family: var(--font-display);
+    font-size: 14px;
+    letter-spacing: -0.02em;
+  }
+  .mk-hr__line {
     display: grid;
-    grid-template-columns: 54px repeat(var(--days), minmax(0, 1fr));
-    gap: 3px;
+    grid-template-columns: 62px minmax(0, 1fr) 46px 62px;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    border-top: 1px solid var(--gray-150);
   }
-  .mk-hr__day {
-    padding: 2px 0 4px;
-    text-align: center;
-    font-size: 9px;
-    font-weight: 500;
+  .mk-hr__line.is-scale {
+    padding: 0 0 4px;
+    border: 0;
+  }
+  .mk-hr__line b {
+    display: block;
+    font-weight: 600;
+  }
+  .mk-hr__line small {
+    font-size: 9.5px;
     color: var(--gray-500);
   }
-  .mk-hr__day.is-today {
+  .mk-hr__track {
+    position: relative;
+    height: 16px;
+    border-radius: 4px;
+    background: var(--gray-50);
+  }
+  .is-scale .mk-hr__track {
+    background: none;
+  }
+  .mk-hr__track i {
+    position: absolute;
+    translate: -50% 0;
+    font-size: 9px;
+    font-style: normal;
+    color: var(--gray-500);
+  }
+  .mk-hr__track u {
+    position: absolute;
+    inset-block: 0;
+    border-radius: 4px;
+    background: var(--gray-300);
+  }
+  .mk-hr__track u.is-dentro:last-child {
+    background: var(--coral-450);
+  }
+  .mk-hr__track u.is-pausa:last-child {
+    background: var(--ochre-300);
+  }
+  .mk-hr__note {
+    margin-top: 10px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--gray-50);
+    color: var(--gray-600);
+  }
+  .mk-hr__note b {
     color: var(--black);
     font-weight: 600;
-  }
-  .mk-hr__who {
-    display: grid;
-    align-content: center;
-    line-height: 1.15;
-  }
-  .mk-hr__who b {
-    font-weight: 600;
-  }
-  .mk-hr__who span {
-    font-size: 9px;
-    color: var(--gray-500);
-  }
-  .mk-hr__cell {
-    display: grid;
-    place-items: center;
-    min-height: 34px;
-    padding: 3px 2px;
-    border-radius: 6px;
-    background: var(--gray-100);
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-    font-size: 8.5px;
-    line-height: 1.25;
-    text-align: center;
-    letter-spacing: -0.03em;
-  }
-  .mk-hr__cell.is-today {
-    background: var(--black);
-    color: var(--white);
-  }
-  .mk-hr__cell.is-off {
-    background: transparent;
-    border: 1px dashed var(--gray-200);
-    color: var(--gray-400);
-    font-family: var(--font-body);
-  }
-  .mk-hr__cell.is-vac {
-    background: var(--color-warn-soft);
-    color: var(--color-warn);
-    font-family: var(--font-body);
-  }
-  .mk-hr__side {
-    padding: 10px;
-    border-left: 1px solid var(--gray-200);
-    background: var(--gray-50);
-    display: grid;
-    gap: 8px;
-    align-content: start;
-  }
-  .mk-hr__clock {
-    padding: 4px 10px;
-  }
-  .mk-hr__kpi {
-    padding: 9px 10px;
-    display: grid;
-    gap: 2px;
-    background: var(--white);
-  }
-  .mk-hr__big {
-    font-size: 18px;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-  }
-  @container (max-width: 560px) {
-    .mk-hr__body {
-      grid-template-columns: 1fr;
-    }
-    .mk-hr__side {
-      border-left: 0;
-      border-top: 1px solid var(--gray-200);
-    }
-    .mk-hr__kpi {
-      display: none;
-    }
-    /* En estrecho, de lunes a viernes */
-    .mk-hr__table {
-      grid-template-columns: 44px repeat(5, minmax(0, 1fr));
-    }
-    .mk-hr__table > :nth-child(8n + 7),
-    .mk-hr__table > :nth-child(8n + 8) {
-      display: none;
-    }
   }
 </style>

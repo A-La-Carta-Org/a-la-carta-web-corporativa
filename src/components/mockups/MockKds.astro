@@ -4,6 +4,7 @@
  * contenido según el tipo de local (docs/auditoria/12 §2.1): restaurante (por defecto), pizzería
  * (una cola por hora de salida con el canal de cada pedido), hamburguesería y take away.
  */
+import MkTop from './MkTop.astro';
 import type { KdsMode } from './modes';
 
 interface Props {
@@ -14,7 +15,7 @@ const { mode = 'restaurante' } = Astro.props;
 interface Card {
   title: string;
   time: string;
-  pill?: 'danger' | 'ok';
+  pill?: 'warn' | 'ok';
   state?: 'late' | 'new';
   items: { text: string; sub?: string; done?: boolean }[];
   /** Botón (oscuro o claro) o texto al pie */
@@ -30,17 +31,17 @@ interface ModeData {
 const modes: Record<KdsMode, ModeData> = {
   restaurante: {
     tabs: ['Pase', 'Calientes', 'Fríos', 'Postres'],
-    summary: '6 comandas · media',
+    summary: '6 comandas, media',
     value: '11 min',
     cards: [
       {
         title: 'Mesa 4',
         time: '18:42',
-        pill: 'danger',
+        pill: 'warn',
         state: 'late',
         items: [
           { text: '2 Croquetas', done: true },
-          { text: '1 Pulpo brasa', done: true },
+          { text: '1 Tabla ibéricos', done: true },
           { text: '1 Arroz meloso', sub: 'sin setas' },
         ],
         foot: { btn: 'dark', text: 'Marchar' },
@@ -49,14 +50,14 @@ const modes: Record<KdsMode, ModeData> = {
         title: 'Mesa 12',
         time: '07:15',
         items: [
-          { text: '2 Burrata', sub: 'sin cebolla', done: true },
+          { text: '2 Ensalada', sub: 'sin cebolla', done: true },
           { text: '1 Entrecot', sub: 'al punto' },
           { text: '1 Arroz meloso' },
         ],
         foot: { btn: 'light', text: 'Listo' },
       },
       {
-        title: 'Recogida #214',
+        title: 'Recogida 214',
         time: '03:50',
         items: [
           { text: '1 Pizza margarita' },
@@ -65,7 +66,7 @@ const modes: Record<KdsMode, ModeData> = {
         foot: { text: 'Entrega 21:15' },
       },
       {
-        title: 'Mesa 2 · QR',
+        title: 'Mesa 2, QR',
         time: '00:40',
         pill: 'ok',
         state: 'new',
@@ -76,22 +77,22 @@ const modes: Record<KdsMode, ModeData> = {
   },
   pizzeria: {
     tabs: ['Horno', 'Mostrador', 'Reparto'],
-    summary: '9 pedidos · próxima salida',
+    summary: '9 pedidos, próxima salida',
     value: '21:15',
     cards: [
       {
-        title: 'Teléfono · 21:15',
+        title: 'Teléfono, 21:15',
         time: '12:30',
-        pill: 'danger',
+        pill: 'warn',
         state: 'late',
         items: [
           { text: '1 Barbacoa familiar', done: true },
-          { text: '1 Mitad 4 quesos', sub: 'mitad prosciutto · masa fina' },
+          { text: '1 Mitad 4 quesos', sub: 'mitad prosciutto, masa fina' },
         ],
         foot: { btn: 'dark', text: 'Al horno' },
       },
       {
-        title: 'Tienda online · 21:15',
+        title: 'Tienda online, 21:15',
         time: '08:05',
         items: [
           { text: '2 Margarita', sub: 'extra de albahaca', done: true },
@@ -100,39 +101,39 @@ const modes: Record<KdsMode, ModeData> = {
         foot: { btn: 'light', text: 'Lista' },
       },
       {
-        title: 'Mostrador · 21:20',
+        title: 'Mostrador, 21:20',
         time: '04:10',
         items: [{ text: '1 Carbonara', sub: 'masa integral' }, { text: '1 Calzone' }],
         foot: { text: 'Recoge Pablo' },
       },
       {
-        title: 'Reparto · 21:30',
+        title: 'Reparto, 21:30',
         time: '01:05',
         pill: 'ok',
         state: 'new',
         items: [{ text: '2 Cuatro estaciones' }, { text: '1 Tiramisú' }],
-        foot: { text: 'Zona Centro · Iván' },
+        foot: { text: 'Zona Centro, Iván' },
       },
     ],
   },
   hamburgueseria: {
     tabs: ['Plancha', 'Freidora', 'Recogida'],
-    summary: '7 pedidos · media',
+    summary: '7 pedidos, media',
     value: '9 min',
     cards: [
       {
-        title: '#45 · Mesa 6 QR',
+        title: '45, mesa 6',
         time: '11:20',
-        pill: 'danger',
+        pill: 'warn',
         state: 'late',
         items: [
-          { text: '1 Clásica', sub: 'al punto · sin pepinillo', done: true },
-          { text: '1 Menú doble', sub: 'patatas grandes · cola' },
+          { text: '1 Clásica', sub: 'al punto, sin pepinillo', done: true },
+          { text: '1 Menú doble', sub: 'patatas grandes, cola' },
         ],
         foot: { btn: 'dark', text: 'Listo' },
       },
       {
-        title: '#46 · Mostrador',
+        title: '46, mostrador',
         time: '06:40',
         items: [
           { text: '2 Smash', sub: 'extra de bacon', done: true },
@@ -141,13 +142,13 @@ const modes: Record<KdsMode, ModeData> = {
         foot: { btn: 'light', text: 'Listo' },
       },
       {
-        title: '#47 · Recoger 21:30',
+        title: '47, recoger 21:30',
         time: '02:15',
         items: [{ text: '1 Pollo crujiente' }, { text: '1 Veggie', sub: 'sin cebolla' }],
         foot: { text: 'Pedido online' },
       },
       {
-        title: '#48 · Mesa 2 QR',
+        title: '48, mesa 2',
         time: '00:35',
         pill: 'ok',
         state: 'new',
@@ -158,13 +159,13 @@ const modes: Record<KdsMode, ModeData> = {
   },
   takeaway: {
     tabs: ['Cocina', 'Para recoger', 'Reparto'],
-    summary: '11 pedidos · próxima salida',
+    summary: '11 pedidos, próxima salida',
     value: '20:45',
     cards: [
       {
-        title: 'App · Recoger 20:45',
+        title: 'App, Recoger 20:45',
         time: '14:10',
-        pill: 'danger',
+        pill: 'warn',
         state: 'late',
         items: [
           { text: '2 Poke salmón', done: true },
@@ -173,19 +174,19 @@ const modes: Record<KdsMode, ModeData> = {
         foot: { btn: 'dark', text: 'Listo' },
       },
       {
-        title: 'Tienda · Reparto 20:50',
+        title: 'Tienda, Reparto 20:50',
         time: '09:30',
         items: [{ text: '1 Ramen tonkotsu', done: true }, { text: '2 Bao de cerdo' }],
-        foot: { text: 'Zona Norte · 2,4 km' },
+        foot: { text: 'Zona Norte, 2,4 km' },
       },
       {
-        title: 'Mostrador · 20:55',
+        title: 'Mostrador, 20:55',
         time: '03:20',
         items: [{ text: '1 Yakisoba', sub: 'sin cacahuete' }, { text: '1 Mochi' }],
         foot: { btn: 'light', text: 'Listo' },
       },
       {
-        title: 'Tienda · Recoger 21:00',
+        title: 'Tienda, Recoger 21:00',
         time: '00:50',
         pill: 'ok',
         state: 'new',
@@ -200,24 +201,10 @@ const d = modes[mode];
 ---
 
 <div class="mk mk-kds">
-  <div class="mk-topbar">
-    <span class="mk-logo">
-      <i></i>
-      <i></i>
-      <i></i>
-      <i></i>
-    </span>
-    <div class="mk-tabs">
-      {d.tabs.map((t, i) => (
-        <span class:list={['mk-tab', { 'is-on': i === 0 }]}>{t}</span>
-      ))}
-    </div>
-    <div class="mk-right">
-      <span class="mk-muted">
-        {d.summary} <b class="num mk-strong">{d.value}</b>
-      </span>
-    </div>
-  </div>
+  <MkTop tabs={d.tabs}>
+    <span class="mk-muted">{d.summary}</span>
+    <b class="mk-time">{d.value}</b>
+  </MkTop>
   <div class="mk-kds__board">
     {d.cards.map((c) => (
       <article
@@ -260,7 +247,7 @@ const d = modes[mode];
     gap: 8px;
     padding: 10px;
     background: var(--gray-50);
-    min-height: 240px;
+    min-height: 26em;
   }
   .mk-kds__card {
     background: var(--white);
@@ -271,7 +258,11 @@ const d = modes[mode];
     flex-direction: column;
   }
   .mk-kds__card.is-late {
-    border-color: var(--gray-900);
+    border-color: var(--ochre-400);
+    box-shadow: 0 0 0 1px var(--ochre-400);
+  }
+  .mk-kds__card header .mk-strong {
+    font: 500 1.2em var(--font-display);
   }
   .mk-kds__card header {
     display: flex;

@@ -1,0 +1,316 @@
+---
+/**
+ * Plano de sala del TPV. Las mesas van en blanco y el color solo aparece cuando una necesita algo:
+ * verde si tiene un plato listo, ocre si pide la cuenta. Medidas en % del plano.
+ */
+import Icon from '@/components/ui/Icon.astro';
+import MkTop from './MkTop.astro';
+
+type State = 'libre' | 'ocupada' | 'reservada' | 'lista' | 'cuenta';
+/** [mesa, columna, ancho en columnas, estado, dato, nota] */
+const tables: [number, number, number, State, string?, string?][] = [
+  [1, 1, 1, 'libre'],
+  [2, 2, 1, 'ocupada', '24,60 €', '18 min'],
+  [3, 3, 1, 'reservada', '21:45', '4 personas'],
+  [4, 4, 2, 'lista', '80,50 €', 'Paella lista para salir'],
+  [5, 1, 1, 'ocupada', '62,30 €', '1 h 27'],
+  [6, 2, 1, 'libre'],
+  [7, 3, 1, 'cuenta', '125,10 €', 'Pide la cuenta'],
+  [8, 4, 2, 'ocupada', '148,00 €', '56 min'],
+  [9, 1, 1, 'libre'],
+  [10, 2, 1, 'reservada', '22:00', '2 personas'],
+  [11, 3, 1, 'ocupada', '31,00 €', '12 min'],
+  [12, 4, 2, 'libre'],
+];
+const legend: [State, string][] = [
+  ['libre', 'Libre'],
+  ['ocupada', 'Ocupada'],
+  ['reservada', 'Reservada'],
+  ['lista', 'Plato listo'],
+  ['cuenta', 'Pide la cuenta'],
+];
+const next = [
+  ['21:45', 'Lucía Ferrer', '4 personas, mesa 3'],
+  ['22:00', 'Andrés Gil', '2 personas, mesa 10'],
+  ['22:15', 'Nuria Sanz', '6 personas, sin mesa'],
+];
+---
+
+<div class="mk mk-plano">
+  <MkTop tabs={['Sala', 'Barra', 'Pedidos', 'Reservas', 'Caja']} badge={[2, 3]} />
+  <div class="mk-plano__body">
+    <section class="mk-plano__room">
+      <div class="mk-cats">
+        <span class="is-on">Sala 6/12</span>
+        <span>Terraza 3/8</span>
+        <span>Barra 2/6</span>
+      </div>
+      <div class="mk-plano__grid">
+        {tables.map(([n, col, span, state, value, note]) => (
+          <div
+            class:list={['mk-mesa', `is-${state}`]}
+            style={`grid-column:${col} / span ${span};--sillas:${span === 2 ? 3 : col === 3 ? 2 : 1}`}
+          >
+            <b>{n}</b>
+            {value && <span>{value}</span>}
+            {note && <small>{note}</small>}
+          </div>
+        ))}
+      </div>
+      <div class="mk-plano__legend">
+        {legend.map(([state, label]) => (
+          <span>
+            <i class:list={['mk-key', `is-${state}`]}></i>
+            {label}
+          </span>
+        ))}
+      </div>
+    </section>
+    <aside class="mk-plano__side">
+      <h4>Te esperan</h4>
+      <div class="mk-aviso">
+        <span class="mk-aviso__icon is-ok">
+          <Icon name="bell" size={14} />
+        </span>
+        <span>
+          <b>Mesa 4</b>
+          <small>Paella lista para salir</small>
+        </span>
+      </div>
+      <div class="mk-aviso">
+        <span class="mk-aviso__icon is-warn">
+          <Icon name="receipt" size={14} />
+        </span>
+        <span>
+          <b>Mesa 7</b>
+          <small>Pide la cuenta, con tarjeta</small>
+        </span>
+      </div>
+      <div class="mk-aviso">
+        <span class="mk-aviso__icon">
+          <Icon name="qr" size={14} />
+        </span>
+        <span>
+          <b>Terraza 3</b>
+          <small>Llama desde el QR</small>
+        </span>
+      </div>
+      <h4 class="is-second">Próximas reservas</h4>
+      {next.map(([time, name, note]) => (
+        <div class="mk-prox">
+          <b>{time}</b>
+          <span>
+            {name}
+            <small>{note}</small>
+          </span>
+        </div>
+      ))}
+      <span class="mk-btn is-main is-block">Nueva reserva</span>
+    </aside>
+  </div>
+</div>
+
+<style>
+  .mk-plano__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 25%;
+    min-height: 34em;
+  }
+  .mk-plano__room {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4em;
+    padding: 1.1em 1.3em;
+    background: var(--gray-50);
+  }
+  .mk-plano__grid {
+    flex: 1 1 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr 1.1fr 1.1fr;
+    grid-auto-rows: 1fr;
+    gap: 2.4em 2em;
+    padding: 0.8em 0.6em;
+  }
+  .mk-mesa {
+    --silla: var(--gray-300);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 6.4em;
+    padding: 0.7em 0.8em;
+    border-radius: 9px;
+    background: var(--white);
+    box-shadow: 0 0 0 1px var(--gray-200);
+    line-height: 1.25;
+  }
+  /* Sillas: rayas arriba y abajo, repartidas según el tamaño de la mesa */
+  .mk-mesa::before,
+  .mk-mesa::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 0.38em;
+    background: radial-gradient(circle, var(--silla), var(--silla)) center / 1.9em 100% no-repeat;
+    background: linear-gradient(
+        90deg,
+        transparent calc(50% - 0.95em),
+        var(--silla) calc(50% - 0.95em) calc(50% + 0.95em),
+        transparent calc(50% + 0.95em)
+      )
+      0 0 / calc(100% / var(--sillas)) 100%;
+  }
+  .mk-mesa::before {
+    top: -0.75em;
+  }
+  .mk-mesa::after {
+    bottom: -0.75em;
+  }
+  .mk-mesa b {
+    font: 500 1.25em var(--font-display);
+  }
+  .mk-mesa span {
+    margin-top: auto;
+    font: 500 1.1em var(--font-display);
+    white-space: nowrap;
+  }
+  .mk-mesa small {
+    font-size: 0.85em;
+    color: var(--gray-500);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mk-mesa.is-libre {
+    background: transparent;
+    color: var(--gray-500);
+    --silla: var(--gray-200);
+  }
+  .mk-mesa.is-reservada {
+    box-shadow: none;
+    outline: 1.4px dashed var(--gray-400);
+    outline-offset: -1px;
+    --silla: var(--gray-200);
+  }
+  .is-lista {
+    --silla: #9ccbb5;
+    background: var(--color-ok-soft);
+    box-shadow: 0 0 0 1.6px var(--color-ok);
+  }
+  .is-cuenta {
+    --silla: var(--ochre-200);
+    background: var(--ochre-50);
+    box-shadow: 0 0 0 1.6px var(--ochre-400);
+  }
+  .mk-mesa.is-lista small {
+    color: #12573b;
+    font-weight: 600;
+  }
+  .mk-mesa.is-cuenta small {
+    color: #6e4700;
+    font-weight: 600;
+  }
+  .mk-plano__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em 1.4em;
+    font-size: 0.85em;
+    color: var(--gray-600);
+  }
+  .mk-plano__legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+  }
+  .mk-key {
+    width: 0.95em;
+    height: 0.95em;
+    border-radius: 3px;
+  }
+  .mk-key.is-libre {
+    box-shadow: inset 0 0 0 1px var(--gray-300);
+  }
+  .mk-key.is-ocupada {
+    background: var(--white);
+    box-shadow: 0 0 0 1px var(--gray-400);
+  }
+  .mk-key.is-reservada {
+    border: 1.2px dashed var(--gray-450);
+  }
+  .mk-plano__side {
+    display: flex;
+    flex-direction: column;
+    padding: 1.2em;
+    border-left: 1px solid var(--gray-200);
+  }
+  .mk-plano__side h4 {
+    font: 500 1.25em var(--font-display);
+  }
+  .mk-plano__side h4.is-second {
+    margin-top: 0.6em;
+    padding: 0.9em 0 0.4em;
+    border-top: 1px solid var(--gray-200);
+  }
+  .mk-plano__side small {
+    display: block;
+    font-size: 0.88em;
+    font-weight: 400;
+    color: var(--gray-500);
+  }
+  .mk-aviso {
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+    padding: 0.8em 0;
+  }
+  .mk-aviso + .mk-aviso {
+    border-top: 1px solid var(--gray-150);
+  }
+  .mk-aviso__icon {
+    flex: 0 0 auto;
+    width: 2.4em;
+    height: 2.4em;
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    background: var(--gray-100);
+  }
+  .mk-aviso__icon.is-ok {
+    background: var(--color-ok-soft);
+    color: var(--color-ok);
+  }
+  .mk-aviso__icon.is-warn {
+    background: var(--ochre-50);
+    color: var(--ochre-700);
+  }
+  .mk-prox {
+    display: flex;
+    gap: 0.9em;
+    padding: 0.4em 0;
+    font-weight: 600;
+  }
+  .mk-prox b {
+    font: 500 1.05em var(--font-display);
+    width: 2.8em;
+  }
+  .mk-plano__side .mk-btn {
+    margin-top: auto;
+    padding: 0.95em;
+  }
+  @container (max-width: 700px) {
+    .mk-plano__body {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+    .mk-plano__side {
+      display: none;
+    }
+    .mk-plano__grid {
+      gap: 2.2em 1.1em;
+      padding-inline: 0;
+    }
+    .mk-mesa {
+      padding: 0.5em;
+    }
+  }
+</style>

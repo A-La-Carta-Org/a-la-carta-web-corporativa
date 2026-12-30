@@ -43,7 +43,6 @@ const list = only
           </span>
           {!compact && <span class="solution-card__text">{s.tagline}</span>}
         </span>
-        <Icon name="arrow-right" size={16} class="solution-card__arrow" />
       </a>
     </li>
   ))}
@@ -109,18 +108,6 @@ const list = only
     font-size: var(--text-sm);
     color: var(--color-text-muted);
     line-height: var(--leading-normal);
-  }
-  .solution-card :global(.solution-card__arrow) {
-    color: var(--color-text-subtle);
-    margin-top: 0.6rem;
-    transition: translate var(--dur-fast) var(--ease);
-  }
-  .is-compact :global(.solution-card__arrow) {
-    margin-top: 0;
-  }
-  .solution-card:hover :global(.solution-card__arrow) {
-    translate: 3px 0;
-    color: var(--color-text-strong);
   }
   @media (max-width: 1024px) {
     .solution-grid,

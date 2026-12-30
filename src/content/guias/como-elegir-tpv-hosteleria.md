@@ -29,7 +29,7 @@ El hardware estándar es más barato de reponer y no te ata a un proveedor. El p
 
 ## 3. Funcionamiento sin internet
 
-Un TPV en la nube debe seguir cobrando e imprimiendo si se corta la conexión, y sincronizar al volver. No todos lo hacen igual: algunos pierden la comunicación con cocina, otros no permiten abrir mesas nuevas.
+Si se corta la conexión, el servicio no puede pararse. Cada TPV lo resuelve a su manera: unos dejan seguir tomando nota, otros también cobrar, y otros se quedan en blanco. Entremesas guarda las comandas y las envía cuando vuelve la red, pero para cobrar necesita conexión, porque cada ticket se numera y se firma al momento. Tener un móvil listo para compartir datos lo soluciona casi siempre.
 
 **Qué preguntar:** ¿qué funciona exactamente sin internet? ¿Y entre dispositivos del mismo local?
 
@@ -59,4 +59,4 @@ Un TPV aislado obliga a mantener la carta en varios sitios y a exportar datos pa
 
 ## Resumen
 
-Un buen TPV para hostelería en 2026 funciona en hardware estándar, sigue cobrando sin internet, no cobra comisiones por usar tus propios canales, cumple la normativa de facturación y comparte datos con el resto del sistema. Lo demás es detalle.
+Un buen TPV para hostelería en 2026 funciona en hardware estándar, no pierde comandas si se corta internet, no cobra comisiones por usar tus propios canales, cumple la normativa de facturación y comparte datos con el resto del sistema. Lo demás es detalle.

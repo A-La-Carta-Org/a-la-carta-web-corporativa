@@ -10,6 +10,8 @@
  * - Dejar las comisiones: la calculadora en el centro y la estrategia de canal propio.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Foto from '@/components/ui/Foto.astro';
+import { momentFoto } from '@/data/fotos';
 import PageHero from '@/components/blocks/PageHero.astro';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
 import FeatureColumns from '@/components/blocks/FeatureColumns.astro';
@@ -79,23 +81,24 @@ const guides = await getCollection(
   jsonLd={[breadcrumbJsonLd(crumbs), faqJsonLd(m.faqs)]}
 >
   <PageHero
-    variant="compact"
     breadcrumbs={crumbs}
-    eyebrow={m.navLabel}
-    eyebrowIcon={m.icon}
     title={m.title}
     text={m.intro}
     primary={{
-      label: 'Solicitar demo',
+      label: 'Pedir una demo',
       href: ctaHref({ to: 'demo', origen: `${origen}-hero`, motivo }),
     }}
     secondary={secondary}
-  />
+  >
+    <div class="mom-foto">
+      <Foto name={momentFoto[m.slug]} width={620} sizes="(max-width: 1024px) 100vw, 620px" eager />
+    </div>
+  </PageHero>
 
   <!-- El problema -->
   <section class="section has-rule">
     <div class="container">
-      <SectionHeader eyebrow="Lo que preocupa" title="Es normal tener dudas" />
+      <SectionHeader title="Es normal tener dudas" />
       <FeatureColumns
         items={m.worries}
         columns={m.worries.length === 4 ? 4 : m.worries.length === 2 ? 2 : 3}
@@ -116,7 +119,7 @@ const guides = await getCollection(
   {m.channels && channelItems && (
     <section class="section has-rule">
       <div class="container">
-        <SectionHeader eyebrow="Tu canal propio" title={m.channels.title} text={m.channels.text} />
+        <SectionHeader title={m.channels.title} text={m.channels.text} />
         <ul role="list" class="mo-channels">
           {channelItems.map((c) => (
             <li class="column mo-channel">
@@ -128,7 +131,6 @@ const guides = await getCollection(
               <p>{c.text}</p>
               <a href={c.item.path} class="link-arrow">
                 {c.item.navLabel}
-                <Icon name="arrow-right" size={14} />
               </a>
             </li>
           ))}
@@ -144,11 +146,7 @@ const guides = await getCollection(
   {m.checklist && (
     <section class="section has-rule" id="checklist">
       <div class="container">
-        <SectionHeader
-          eyebrow="Checklist de apertura"
-          title={m.checklist.title}
-          text={m.checklist.text}
-        />
+        <SectionHeader title={m.checklist.title} text={m.checklist.text} />
         <p class="mo-legend">
           <span class="mo-legend__item">
             <span class="mo-mark is-on" aria-hidden="true"></span> Lo resolvemos nosotros
@@ -178,14 +176,13 @@ const guides = await getCollection(
   <!-- El plan, paso a paso -->
   <section class="section is-soft">
     <div class="container">
-      <SectionHeader eyebrow="Cómo lo hacemos" title={m.planTitle} text={m.planText} />
+      <SectionHeader title={m.planTitle} text={m.planText} />
       <div style={`--cols: ${m.plan.length}`}>
         <Steps steps={m.plan} />
       </div>
       {m.slug === 'abrir-un-local' && (
         <a href="/puesta-en-marcha" class="link-arrow mo-more">
           Cómo es la puesta en marcha
-          <Icon name="arrow-right" size={14} />
         </a>
       )}
     </div>
@@ -196,7 +193,6 @@ const guides = await getCollection(
     <section class="section">
       <div class="container">
         <SectionHeader
-          eyebrow="La migración"
           title="Qué traemos de tu TPV y qué no"
           text="Te lo decimos antes de empezar, con tu sistema delante. Sin sorpresas el día del cambio."
         />
@@ -233,7 +229,6 @@ const guides = await getCollection(
             </p>
             <a href="/recursos/guias/verifactu-restaurantes" class="link-arrow">
               Leer la guía de VeriFactu
-              <Icon name="arrow-right" size={14} />
             </a>
           </div>
         </aside>
@@ -244,7 +239,7 @@ const guides = await getCollection(
   {m.compare && compareRows && (
     <section class="section has-rule">
       <div class="container">
-        <SectionHeader eyebrow="Comparativa" title={m.compare.title} text={m.compare.text} />
+        <SectionHeader title={m.compare.title} text={m.compare.text} />
         <div class="mo-compare" role="table" aria-label={m.compare.title}>
           <div class="mo-compare__row is-head" role="row">
             <span role="columnheader">Lo que necesitas</span>
@@ -283,7 +278,7 @@ const guides = await getCollection(
   {m.setup && (
     <section class="section has-rule" id="configuracion">
       <div class="container">
-        <SectionHeader eyebrow="Configuración tipo" title={m.setup.title} />
+        <SectionHeader title={m.setup.title} />
         <RecommendedSetup
           config={m.setup.config}
           kits={m.setup.kits}
@@ -308,7 +303,6 @@ const guides = await getCollection(
   <section class="section has-rule">
     <div class="container">
       <SectionHeader
-        eyebrow="Lo que más te sirve ahora"
         title="Las piezas del sistema para este momento"
         text="Empieza por estas. El resto se conecta cuando lo necesites."
       />
@@ -338,7 +332,7 @@ const guides = await getCollection(
 
   <CtaBand
     origen={origen}
-    primary={{ label: 'Solicitar demo', href: ctaHref({ to: 'demo', origen, motivo }) }}
+    primary={{ label: 'Pedir una demo', href: ctaHref({ to: 'demo', origen, motivo }) }}
     tryLink={{
       label: m.slug === 'dejar-las-comisiones' ? 'Calcular mis comisiones' : 'Probar ahora',
       href: '#pruebalo',
@@ -348,6 +342,11 @@ const guides = await getCollection(
 </BaseLayout>
 
 <style>
+  .mom-foto {
+    height: clamp(15rem, 34vw, 30rem);
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+  }
   /* Guías del momento */
   .mo-reading {
     margin-top: var(--space-12);
@@ -473,7 +472,7 @@ const guides = await getCollection(
     width: 1.25rem;
     height: 1.25rem;
     margin-top: 0.1rem;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-sm);
     border: 1.5px solid var(--color-border-strong);
     background: var(--white);
   }
@@ -518,7 +517,7 @@ const guides = await getCollection(
     width: 1.1rem;
     height: 1.1rem;
     margin-top: 0.1rem;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-sm);
     border: 1.5px solid var(--color-border-strong);
   }
   .mo-notice {
@@ -536,7 +535,7 @@ const guides = await getCollection(
     height: 2.75rem;
     display: grid;
     place-items: center;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-sm);
     background: var(--color-bg-muted);
     color: var(--color-text-strong);
   }

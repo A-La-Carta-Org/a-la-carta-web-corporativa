@@ -5,6 +5,8 @@
  * momentos, el destacado de grupos, «Mismo sistema, distinta configuración» y «¿No ves tu tipo
  * de local?», que lleva al formulario. Sin islas.
  */
+import Foto from '@/components/ui/Foto.astro';
+import { sectorFoto } from '@/data/fotos';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/blocks/PageHero.astro';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
@@ -36,7 +38,7 @@ const groupPoints = [
   { text: 'Carta maestra con variantes por local, zona y canal' },
   { text: 'Roles y permisos comunes para todos los locales' },
   { text: 'Ventas, ticket medio y margen por local, comparados' },
-  { text: 'Turnos, fichajes y vacaciones de todos los centros' },
+  { text: 'Permisos por puesto y registro de quién cambia qué' },
   { text: 'ERP multiempresa: compras y facturas por sociedad', status: erp.status },
 ];
 ---
@@ -50,10 +52,9 @@ const groupPoints = [
   <PageHero
     variant="compact"
     breadcrumbs={crumbs}
-    eyebrow="Sectores"
     title="Una plataforma para cada tipo de local"
     text="Un bar de barrio y un grupo con doce restaurantes no trabajan igual, pero necesitan lo mismo: cobrar bien, servir rápido y saber qué pasa. Entremesas es un solo sistema que se configura para cada caso."
-    primary={{ label: 'Solicitar demo', href: ctaHref({ to: 'demo', origen: `${origen}-hero` }) }}
+    primary={{ label: 'Pedir una demo', href: ctaHref({ to: 'demo', origen: `${origen}-hero` }) }}
     secondary={{
       label: 'Monta tu Entremesas',
       href: ctaHref({ to: 'precios', origen: `${origen}-hero`, hash: 'monta' }),
@@ -68,8 +69,12 @@ const groupPoints = [
         {list.map((s) => (
           <li>
             <a href={sectorPath(s.slug)} class="card is-link sx-card">
-              <span class="sx-card__icon">
-                <Icon name={s.icon} size={24} />
+              <span class="sx-card__foto">
+                <Foto
+                  name={sectorFoto[s.slug].name}
+                  width={400}
+                  sizes="(max-width: 640px) 100vw, 400px"
+                />
               </span>
               <span class="sx-card__name">{s.name}</span>
               <span class="sx-card__text">{s.tagline}</span>
@@ -84,7 +89,6 @@ const groupPoints = [
                   </>
                 )}
               </span>
-              <Icon name="arrow-right" size={16} class="sx-card__arrow" />
             </a>
           </li>
         ))}
@@ -100,7 +104,6 @@ const groupPoints = [
   <section class="section has-rule">
     <div class="container sx-moments-wrap">
       <SectionHeader
-        eyebrow="Tu momento"
         title="¿En qué momento estás?"
         text="A veces lo que pesa no es el tipo de local, sino lo que te está pasando: abres, cambias de sistema o te has cansado de pagar comisiones."
       />
@@ -115,7 +118,6 @@ const groupPoints = [
                 <span class="sx-moment__name">{m.navLabel}</span>
                 <span class="muted">{m.tagline}</span>
               </span>
-              <Icon name="arrow-right" size={16} class="sx-moment__arrow" />
             </a>
           </li>
         ))}
@@ -127,11 +129,7 @@ const groupPoints = [
   <section class="section has-rule">
     <div class="container sx-groups">
       <div class="sx-groups__copy">
-        <SectionHeader
-          eyebrow="Grupos y cadenas"
-          title="¿Tienes varios locales?"
-          text={groups.intro}
-        />
+        <SectionHeader title="¿Tienes varios locales?" text={groups.intro} />
         <ul role="list" class="sx-groups__list">
           {groupPoints.map((p) => (
             <li>
@@ -144,7 +142,6 @@ const groupPoints = [
         <div class="sx-groups__actions">
           <a href={sectorPath(groups.slug)} class="btn is-primary">
             Ver Entremesas para grupos
-            <Icon name="arrow-right" size={16} class="btn-arrow" />
           </a>
           <a
             href={ctaHref({
@@ -168,7 +165,6 @@ const groupPoints = [
   <section class="section is-soft">
     <div class="container">
       <SectionHeader
-        eyebrow="Cómo lo hacemos"
         title="Mismo sistema, distinta configuración"
         text="Lo que cambia entre sectores no es el programa, son las piezas activas, el flujo de cobro y la forma de la carta."
       />
@@ -209,7 +205,6 @@ const groupPoints = [
       </ul>
       <a href={ctaHref({ to: 'demo', origen: `${origen}-otro-local` })} class="btn is-secondary">
         Cuéntanos cómo trabajas
-        <Icon name="arrow-right" size={16} class="btn-arrow" />
       </a>
     </div>
   </section>
@@ -233,21 +228,18 @@ const groupPoints = [
     gap: var(--space-2);
     align-content: start;
     height: 100%;
-    padding: var(--space-6) var(--space-12) var(--space-6) var(--space-6);
-    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
   }
   .sx-card:hover {
     text-decoration: none;
   }
-  .sx-card__icon {
-    width: 3rem;
-    height: 3rem;
-    display: grid;
-    place-items: center;
-    margin-bottom: var(--space-2);
-    border-radius: var(--radius-md);
-    background: var(--color-bg-muted);
-    color: var(--color-text-strong);
+  .sx-card__foto {
+    display: block;
+    height: 11rem;
+    margin: calc(var(--space-6) * -1) calc(var(--space-6) * -1) var(--space-3);
+    overflow: hidden;
   }
   .sx-card__name {
     font-family: var(--font-display);
@@ -268,18 +260,8 @@ const groupPoints = [
     color: var(--color-text-muted);
   }
   .sx-card__price b {
-    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
     font-weight: var(--weight-medium);
-    color: var(--color-text-strong);
-  }
-  .sx-card :global(.sx-card__arrow) {
-    position: absolute;
-    top: var(--space-6);
-    right: var(--space-6);
-    color: var(--color-text-subtle);
-    transition: transform var(--dur-fast) var(--ease);
-  }
-  .sx-card:hover :global(.sx-card__arrow) {
     color: var(--color-text-strong);
   }
   .sx-note {
@@ -330,10 +312,6 @@ const groupPoints = [
     font-size: var(--text-lg);
     letter-spacing: var(--tracking-snug);
     color: var(--color-text-strong);
-  }
-  .sx-moment :global(.sx-moment__arrow) {
-    flex: 0 0 auto;
-    color: var(--color-text-subtle);
   }
 
   .sx-groups {

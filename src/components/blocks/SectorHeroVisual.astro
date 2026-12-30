@@ -8,19 +8,30 @@
  * pantallazo no sea un collage ilegible.
  */
 import Mockup from '@/components/mockups/Mockup.astro';
+import Foto from '@/components/ui/Foto.astro';
+import { sectorFoto } from '@/data/fotos';
 import Icon from '@/components/ui/Icon.astro';
 import StatusChip from '@/components/ui/StatusChip.astro';
 import { getItem } from '@/data/solutions';
-import type { SectorHero } from '@/data/sectors';
+import type { SectorHero, SectorSlug } from '@/data/sectors';
 
 interface Props {
   hero: SectorHero;
+  sector: SectorSlug;
 }
-const { hero } = Astro.props;
+const { hero, sector } = Astro.props;
 const product = hero.card.product ? getItem(hero.card.product) : null;
 ---
 
 <div class:list={['shv', { 'has-phone': hero.phone }]} role="img" aria-label={hero.alt}>
+  <div class="shv__foto" aria-hidden="true">
+    <Foto
+      name={sectorFoto[sector].name}
+      width={640}
+      sizes="(max-width: 1024px) 100vw, 640px"
+      eager
+    />
+  </div>
   <div class="shv__main" aria-hidden="true">
     <Mockup kind={hero.main} tpvMode={hero.tpvMode} kdsMode={hero.kdsMode} />
   </div>
@@ -47,17 +58,27 @@ const product = hero.card.product ? getItem(hero.card.product) : null;
 <style>
   .shv {
     position: relative;
-    padding: var(--space-12) 0 var(--space-8);
+    padding: 11rem 0 0;
   }
   .shv.has-phone {
-    padding-bottom: var(--space-12);
+    padding-bottom: var(--space-8);
   }
   /* Con móvil, la maqueta se aparta a la derecha para que el teléfono tape lo mínimo */
   .shv.has-phone .shv__main {
-    margin-left: 3rem;
+    margin-left: 4rem;
   }
+  /* Reducida con zoom: conserva sus columnas de escritorio en medio ancho */
   .shv__main {
     position: relative;
+    margin-inline: 1.5rem;
+    zoom: 0.78;
+  }
+  .shv__foto {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 24rem;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
   }
   /* El móvil se dibuja a su tamaño natural y se reduce con zoom, para que su maqueta no se
      reorganice como si fuera una pantalla estrecha */
@@ -71,8 +92,8 @@ const product = hero.card.product ? getItem(hero.card.product) : null;
   }
   .shv__card {
     position: absolute;
-    top: 0;
-    right: 0;
+    top: var(--space-5);
+    right: var(--space-5);
     z-index: 3;
     display: flex;
     gap: var(--space-3);
@@ -90,7 +111,7 @@ const product = hero.card.product ? getItem(hero.card.product) : null;
     height: 2.25rem;
     display: grid;
     place-items: center;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-sm);
     background: var(--black);
     color: var(--white);
   }
@@ -115,7 +136,7 @@ const product = hero.card.product ? getItem(hero.card.product) : null;
     color: var(--color-text);
   }
   .shv__card-meta {
-    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
     font-size: var(--text-xs);
     color: var(--color-text-muted);
   }
@@ -129,7 +150,7 @@ const product = hero.card.product ? getItem(hero.card.product) : null;
   @media (max-width: 720px) {
     .shv,
     .shv.has-phone {
-      padding: 5.5rem 0 0;
+      padding: 9rem 0 0;
     }
     .shv__phone {
       display: none;
@@ -142,7 +163,11 @@ const product = hero.card.product ? getItem(hero.card.product) : null;
       zoom: 0.8;
       margin-inline: auto;
     }
+    .shv__foto {
+      height: 17rem;
+    }
     .shv__card {
+      top: var(--space-3);
       right: var(--space-3);
       width: auto;
       max-width: calc(100% - var(--space-6));

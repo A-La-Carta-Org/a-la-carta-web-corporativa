@@ -13,6 +13,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/blocks/PageHero.astro';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
 import CtaBand from '@/components/blocks/CtaBand.astro';
+import Foto from '@/components/ui/Foto.astro';
 import QrCode from '@/components/ui/QrCode.astro';
 import Icon from '@/components/ui/Icon.astro';
 import type { IconName } from '@/components/ui/icons';
@@ -84,8 +85,6 @@ const more: {
   <PageHero
     variant="compact"
     breadcrumbs={crumbs}
-    eyebrow="Pruébalo"
-    eyebrowIcon="play"
     title="Pruébalo sin registrarte"
     text="Sin formularios ni comerciales. La Plaza es un restaurante ficticio: toma una comanda y síguela hasta la caja, cambia un precio y míralo en todos los canales o abre su carta en tu móvil."
   />
@@ -93,7 +92,6 @@ const more: {
   <section class="section is-sm demo-sim" id="simulador">
     <div class="container">
       <SectionHeader
-        eyebrow="Simulador del servicio"
         title="Una comanda, de la mesa a la caja"
         text="Haces de camarero, de cocina y de caja. Son tres pantallas del mismo sistema: lo que tocas en una aparece en las otras, sin copiar nada."
       />
@@ -104,7 +102,6 @@ const more: {
   <section class="section is-soft" id="canales">
     <div class="container">
       <SectionHeader
-        eyebrow="Un cambio, todos los canales"
         title="Cambia un precio. Mira dónde cambia."
         text="Un backoffice reducido con tres platos. Sube un precio o marca un plato como agotado: el TPV, la carta QR, la tienda online y la app lo ven a la vez."
       />
@@ -115,15 +112,14 @@ const more: {
   <section class="section">
     <div class="container">
       <SectionHeader
-        eyebrow="Más demos"
         title="Todo lo que puedes tocar"
         text="Con el mismo restaurante de ejemplo. Ninguna pide tus datos."
       />
-      <div class="card demo-carta">
+      <div class="demo-carta">
+        <div class="demo-carta__foto">
+          <Foto name="salmorejo" width={420} sizes="(max-width: 860px) 100vw, 420px" />
+        </div>
         <div class="demo-carta__copy">
-          <span class="eyebrow has-icon">
-            <Icon name="qr" size={16} /> Carta QR de ejemplo
-          </span>
           <h3>La carta de La Plaza, en tu móvil</h3>
           <p class="muted">
             Lo que ve tu cliente al sentarse: idiomas, alérgenos y filtros, menú del día por
@@ -132,7 +128,6 @@ const more: {
           </p>
           <a href={ctaHref({ to: 'carta', origen: 'demo-indice' })} class="btn is-primary">
             Abrir la carta de ejemplo
-            <Icon name="arrow-right" size={16} class="btn-arrow" />
           </a>
         </div>
         <div class="demo-carta__qr">
@@ -153,10 +148,7 @@ const more: {
                 {d.soon && <span class="chip is-status">En camino</span>}
               </span>
               <span class="muted demo-more__text">{d.text}</span>
-              <span class="link-arrow">
-                {d.label}
-                <Icon name="arrow-right" size={14} />
-              </span>
+              <span class="link-arrow">{d.label}</span>
             </a>
           </li>
         ))}
@@ -179,11 +171,23 @@ const more: {
 <style>
   .demo-carta {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr) auto;
     gap: var(--space-10);
     align-items: center;
-    padding: var(--space-10);
+    padding-right: var(--space-10);
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--gray-50);
     margin-bottom: var(--space-8);
+  }
+  .demo-carta__foto {
+    align-self: stretch;
+    position: relative;
+    min-height: 20rem;
+  }
+  .demo-carta__foto :global(img) {
+    position: absolute;
+    inset: 0;
   }
   .demo-carta__copy {
     display: grid;
@@ -199,7 +203,7 @@ const more: {
     justify-items: center;
     gap: var(--space-2);
     padding: var(--space-4);
-    border: 1px solid var(--color-border);
+    background: var(--white);
     border-radius: var(--radius-lg);
     font-size: var(--text-xs);
     color: var(--color-text-muted);
@@ -225,7 +229,7 @@ const more: {
     height: 2.5rem;
     display: grid;
     place-items: center;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-sm);
     background: var(--color-bg-muted);
     color: var(--color-text-strong);
   }
@@ -245,6 +249,13 @@ const more: {
   @media (max-width: 720px) {
     .demo-carta {
       grid-template-columns: 1fr;
+      gap: 0;
+      padding: 0;
+    }
+    .demo-carta__foto {
+      min-height: 13rem;
+    }
+    .demo-carta__copy {
       padding: var(--space-6);
     }
     .demo-carta__qr {

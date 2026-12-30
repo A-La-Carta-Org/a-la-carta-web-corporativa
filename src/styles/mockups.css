@@ -1,7 +1,8 @@
 /*
  * Maquetas del producto. Son HTML y CSS, no imágenes: pesan poco, se leen nítidas en
  * cualquier pantalla y comparten el lenguaje visual que tendrá el producto real
- * (fondo blanco, negro como color fuerte, grises para superficies, estados discretos).
+ * (blanco y grises, tinta para lo elegido, coral en la acción principal, verde y ocre solo cuando
+ * algo pide atención).
  * Prefijo `mk-`. Todo el texto es decorativo (aria-hidden en el marco).
  */
 .mk {
@@ -18,7 +19,6 @@
   box-sizing: border-box;
 }
 .mk .num {
-  font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
 }
@@ -30,37 +30,66 @@
   color: var(--black);
 }
 
-/* Barra superior de la app: navegación horizontal limpia, sin sidebar */
+/* Barra superior de las pantallas de sala */
 .mk-topbar {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 8px 12px;
+  gap: 0.8em;
+  height: 3.9em;
+  padding: 0 1.1em;
   border-bottom: 1px solid var(--gray-200);
   background: var(--white);
   overflow: hidden;
   white-space: nowrap;
 }
-.mk-topbar .mk-logo {
+.mk .mk-logo {
   width: 14px;
   height: 14px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 2px;
 }
-.mk-topbar .mk-logo i {
+.mk .mk-logo i {
   display: block;
   border-radius: 2px;
   border: 1.2px solid var(--black);
 }
-.mk-topbar .mk-logo i:first-child {
-  background: var(--black);
+.mk .mk-logo i:first-child {
+  border-color: var(--coral-450);
+  background: var(--coral-450);
 }
 .mk-tabs {
   display: flex;
-  gap: 2px;
-  flex: 0 1 auto;
+  align-self: stretch;
+  margin-inline: auto;
   overflow: hidden;
+}
+.mk-place {
+  font: 500 1.05em var(--font-display);
+}
+.mk-time {
+  font: 500 1.15em var(--font-display);
+}
+.mk-user {
+  font-weight: 600;
+}
+.mk-topbar .mk-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0 0.95em;
+  border-bottom: 2px solid transparent;
+  font-weight: 600;
+}
+.mk-topbar .mk-tab.is-on {
+  border-color: var(--black);
+}
+.mk-count {
+  padding: 0 0.45em;
+  border-radius: 5px;
+  background: var(--coral-50);
+  color: var(--coral-600);
+  font-size: 0.85em;
 }
 .mk-tab {
   padding: 4px 9px;
@@ -69,24 +98,123 @@
   font-weight: 500;
 }
 .mk-tab.is-on {
-  background: var(--gray-100);
   color: var(--black);
+  font-weight: 600;
 }
 .mk-topbar .mk-right {
-  margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.6em;
 }
 .mk-avatar {
   width: 18px;
   height: 18px;
-  border-radius: 999px;
+  border-radius: var(--radius-tag);
   background: var(--gray-200);
   display: grid;
   place-items: center;
   font-size: 8px;
   font-weight: 600;
+}
+
+/* Filtros y categorías: el elegido, en tinta */
+.mk-cats {
+  display: flex;
+  gap: 0.5em;
+  overflow: hidden;
+}
+.mk-cats span {
+  flex: 0 0 auto;
+  padding: 0.65em 0.95em;
+  border-radius: 7px;
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--gray-200);
+  font-weight: 600;
+}
+.mk-cats .is-on {
+  background: var(--black);
+  color: var(--white);
+  box-shadow: none;
+}
+
+/* Línea de comanda y su cantidad: en coral mientras no se ha enviado */
+.mk-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7em;
+  padding: 0.4em 0;
+  font-weight: 500;
+}
+.mk-line .grow {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.mk-line b {
+  font-weight: 600;
+}
+.mk-line small {
+  display: block;
+  font-size: 0.88em;
+  font-weight: 400;
+  color: var(--gray-500);
+}
+.mk .mk-qty {
+  flex: 0 0 auto;
+  width: 1.65em;
+  height: 1.65em;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  background: var(--gray-100);
+  color: var(--black);
+  font-weight: 600;
+}
+.mk .mk-qty.is-new {
+  background: var(--coral-500);
+  color: #fff;
+}
+
+/* Backoffice: menú lateral y contenido */
+.mk-shell {
+  display: grid;
+  grid-template-columns: 10.5em minmax(0, 1fr);
+}
+.mk-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1em;
+  padding: 1.1em 0.7em;
+  background: var(--gray-50);
+  border-right: 1px solid var(--gray-200);
+}
+.mk-side__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0 0.6em 1em;
+  font: 500 1.05em var(--font-display);
+}
+.mk-side__item {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.55em 0.7em;
+  border-radius: 7px;
+  color: var(--gray-600);
+  font-weight: 500;
+}
+.mk-side__item.is-on {
+  background: var(--white);
+  box-shadow: 0 0 0 1px var(--gray-200);
+  color: var(--black);
+  font-weight: 600;
+}
+.mk-side__item.is-on svg {
+  color: var(--coral-500);
+}
+.mk-main {
+  min-width: 0;
+  container-type: inline-size;
 }
 
 /* Botones */
@@ -107,6 +235,12 @@
   color: var(--white);
   border-color: var(--black);
 }
+/* La acción principal de la pantalla: una, en coral, como en el producto */
+.mk-btn.is-main {
+  background: var(--coral-500);
+  color: #fff;
+  border-color: var(--coral-500);
+}
 .mk-btn.is-soft {
   background: var(--gray-100);
   border-color: transparent;
@@ -123,7 +257,7 @@
   align-items: center;
   gap: 4px;
   padding: 2px 7px;
-  border-radius: 999px;
+  border-radius: var(--radius-tag);
   font-size: 9px;
   font-weight: 500;
   background: var(--gray-100);
@@ -192,8 +326,8 @@
 .mk-tile {
   padding: 8px;
   border-radius: 8px;
-  background: var(--gray-50);
-  border: 1px solid var(--gray-150);
+  background: var(--white);
+  border: 1px solid var(--gray-200);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -257,7 +391,7 @@
   height: var(--h, 40%);
 }
 .mk-bars i.is-on {
-  background: var(--black);
+  background: var(--coral-450);
 }
 
 /* Teclado de cobro */
@@ -277,17 +411,29 @@
 /* Modo noche del TPV (pubs y coctelerías): la misma maqueta con la escala invertida. Los tokens
    se redefinen solo dentro del marco, así que el resto de la página no cambia. */
 .device.is-night {
-  --white: #161615;
-  --black: #f4f4f1;
-  --gray-50: #1e1e1c;
-  --gray-100: #2a2a27;
-  --gray-150: #2c2c29;
-  --gray-200: #353531;
-  --gray-300: #4c4c47;
-  --gray-500: #9d9d96;
-  --gray-700: #c9c9c3;
-  --gray-900: #ecece8;
+  --white: #161616;
+  --black: #f5f5f6;
+  --gray-50: #1e1e20;
+  --gray-100: #2a2a2c;
+  --gray-150: #2c2c2e;
+  --gray-200: #363639;
+  --gray-300: #4c4c50;
+  --gray-500: #9d9da3;
+  --gray-700: #c9c9cd;
+  --gray-900: #ececef;
   --color-ok: #7ccfa1;
   --color-ok-soft: #1b3326;
-  border-color: #2a2a27;
+  --mk-coral-text: var(--coral-400);
+  border-color: #2a2a2c;
+}
+
+/* Solo el contenido en teléfonos: el menú lateral no cabe */
+@media (max-width: 720px) {
+  .mk-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mk-side,
+  .mk-topbar :is(.mk-place, .mk-user) {
+    display: none;
+  }
 }

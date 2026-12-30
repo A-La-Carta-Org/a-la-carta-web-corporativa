@@ -1,28 +1,26 @@
 /*
- * Tokens de diseño de Entremesas. Todo valor de color, espacio, radio, sombra o tiempo
- * sale de aquí. Ver docs/DISENO.md para el porqué de cada decisión.
+ * Tokens de la web de Entremesas. Los valores salen de la guía común a todas las apps
+ * (alacarta-docs/DISENO.md y diseno/tokens.css, versión 3.0.0); aquí solo cambian los nombres.
  *
- * La base es monocroma: blanco, negro y una escala de grises neutros muy ligeramente
- * cálidos. Encima hay un único acento cálido («pimentón») que se usa con cuentagotas: puntos
- * de antetítulo, detalles activos, la impresión de comandas. Nunca como relleno de secciones
- * ni en botones principales (esos siguen en negro). Los estados (correcto / aviso / error)
- * viven dentro de las maquetas del producto.
+ * Grises sin tinte de base, coral para la marca y la acción principal, ocre para lo que espera.
+ * El color siempre significa algo: si no dice nada, va en gris.
  */
 :root {
   /* ── Escala neutra ─────────────────────────────────────────────── */
   --white: #ffffff;
-  --gray-50: #f8f8f7;
-  --gray-100: #f1f1ef;
-  --gray-150: #ebebe8;
-  --gray-200: #e3e3df;
-  --gray-300: #cfcfca;
-  --gray-400: #a4a49e;
-  --gray-500: #696963; /* 4,9:1 sobre gray-100, 5,5:1 sobre blanco (AA) */
-  --gray-600: #55554f;
-  --gray-700: #3a3a36;
-  --gray-800: #242422;
-  --gray-900: #151514;
-  --black: #0b0b0a;
+  --gray-50: #f6f6f6;
+  --gray-100: #f0f0f1;
+  --gray-150: #e9e9ea;
+  --gray-200: #e3e3e5;
+  --gray-300: #cfcfd1;
+  --gray-400: #a3a3a7;
+  --gray-450: #88888d;
+  --gray-500: #66666a;
+  --gray-600: #525256;
+  --gray-700: #39393c;
+  --gray-800: #2a2a2c;
+  --gray-900: #1c1c1e;
+  --black: #161616;
 
   /* ── Alias semánticos ──────────────────────────────────────────── */
   --color-bg: var(--white);
@@ -46,20 +44,40 @@
   --color-ink: var(--black);
   --color-ink-hover: var(--gray-800);
 
-  /* Acento de marca: pimentón. 4,8:1 sobre blanco (vale para texto); sobre negro se usa
-     la variante clara (7:1). Tono más anaranjado que --color-danger para no confundirse. */
-  --accent: #c8471a;
-  --accent-hover: #a93a13;
-  --accent-soft: #fbece4;
-  --accent-on-dark: #f2794d;
+  /* Coral de marca. El 450 es el del símbolo y las fotos con luz: nunca lleva texto encima ni
+     se usa como texto. El 500 es el del botón principal y los enlaces (AA sobre blanco). */
+  --coral-50: #fdf0ed;
+  --coral-100: #fadcd5;
+  --coral-400: #ff8570;
+  --coral-450: #f0553f;
+  --coral-500: #ca3c29;
+  --coral-600: #ad3221;
+  --coral-700: #8f281a;
+  --accent: var(--coral-500);
+  --accent-hover: var(--coral-600);
+  --accent-soft: var(--coral-50);
+  --accent-on-dark: var(--coral-400);
+
+  /* Ocre: solo cuando algo espera (una cuenta pedida, un precio previsto, algo en camino) */
+  --ochre-50: #fbf3e2;
+  --ochre-200: #ead5a6;
+  --ochre-300: #e5bb68;
+  --ochre-400: #d9a441;
+  --ochre-700: #855a0a;
+  --ochre-ink: #291b00;
+
+  /* La única pieza con luz: del tamaño de una foto, una por página como mucho */
+  --glow:
+    radial-gradient(80% 80% at 90% 0%, #ffc2ac 0%, #fb8a72 32%, transparent 72%),
+    linear-gradient(205deg, #f0553f 25%, #c43523 100%);
 
   /* Estados: solo dentro del producto (maquetas) y en formularios */
   --color-ok: #1f7a4d;
   --color-ok-soft: #e6f3ec;
-  --color-warn: #946009; /* 4,7:1 sobre warn-soft */
-  --color-warn-soft: #f8efdc;
-  --color-danger: #b42318;
-  --color-danger-soft: #fbe9e7;
+  --color-warn: var(--ochre-700);
+  --color-warn-soft: var(--ochre-50);
+  --color-danger: #9c1c36;
+  --color-danger-soft: #f9e9ec;
 
   --color-focus: var(--black);
 
@@ -69,11 +87,8 @@
   --wood-700: #6b5137;
 
   /* ── Tipografía ────────────────────────────────────────────────── */
-  --font-display: 'Manrope', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  /* Serif en cursiva solo para palabras de acento dentro de titulares, nunca para párrafos */
-  --font-accent: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --font-display: 'Funnel Display', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-body: 'Funnel Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --text-xs: 0.75rem; /* 12 */
   --text-sm: 0.875rem; /* 14 */
@@ -82,18 +97,17 @@
   --text-lg: 1.1875rem; /* 19 */
   --text-xl: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
   --text-2xl: clamp(1.5rem, 1.25rem + 0.9vw, 1.9375rem);
-  --text-3xl: clamp(1.875rem, 1.5rem + 1.4vw, 2.5rem);
-  --text-4xl: clamp(2.25rem, 1.7rem + 2.2vw, 3.375rem);
-  --text-5xl: clamp(2.625rem, 1.9rem + 3.2vw, 4.25rem);
+  --text-3xl: clamp(1.875rem, 1.4rem + 1.9vw, 3rem);
+  --text-4xl: clamp(2.25rem, 1.7rem + 2.2vw, 3.5rem);
+  --text-5xl: clamp(2.625rem, 1.8rem + 3.4vw, 4.75rem);
 
-  --leading-tight: 1.08;
-  --leading-snug: 1.2;
+  --leading-tight: 1.02;
+  --leading-snug: 1.12;
   --leading-normal: 1.5;
   --leading-relaxed: 1.65;
 
   --tracking-tight: -0.03em;
   --tracking-snug: -0.015em;
-  --tracking-wide: 0.06em;
 
   --weight-regular: 400;
   --weight-medium: 500;
@@ -127,17 +141,18 @@
 
   /* ── Radios ────────────────────────────────────────────────────── */
   --radius-xs: 4px;
-  --radius-sm: 6px;
+  --radius-tag: 6px;
+  --radius-sm: 8px;
   --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
-  --radius-2xl: 28px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  /* Solo interruptores, puntos y barras de progreso */
   --radius-pill: 999px;
 
   /* ── Sombras (muy contenidas) ──────────────────────────────────── */
-  --shadow-sm: 0 1px 2px rgb(11 11 10 / 0.05), 0 1px 1px rgb(11 11 10 / 0.03);
-  --shadow-md: 0 4px 16px rgb(11 11 10 / 0.07), 0 1px 3px rgb(11 11 10 / 0.05);
-  --shadow-device: 0 24px 60px -20px rgb(11 11 10 / 0.25), 0 8px 20px -10px rgb(11 11 10 / 0.12);
+  --shadow-sm: 0 1px 2px rgb(22 22 22 / 0.05), 0 1px 1px rgb(22 22 22 / 0.03);
+  --shadow-md: 0 4px 16px rgb(22 22 22 / 0.07), 0 1px 3px rgb(22 22 22 / 0.05);
+  --shadow-device: 0 40px 70px -35px rgb(22 22 22 / 0.28);
 
   /* ── Tiempos ───────────────────────────────────────────────────── */
   /* Curvas: salida suave por defecto (quint), entrada-salida para cambios de estado largos */

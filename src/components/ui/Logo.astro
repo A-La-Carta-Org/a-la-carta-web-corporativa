@@ -3,8 +3,8 @@
  * Logotipo de Entremesas.
  *
  * Símbolo: una rejilla de 2×2 módulos con esquinas suaves, uno de ellos relleno. Dice
- * «elige los módulos que necesitas». Monocromo, funciona a 16 px.
- * Palabra: «Entremesas» en Manrope semibold con la C en mayúscula como única marca de ritmo.
+ * «elige los módulos que necesitas». El relleno es siempre coral; funciona a 16 px.
+ * Palabra: «Entremesas» en Funnel Display.
  */
 interface Props {
   variant?: 'full' | 'mark' | 'word';
@@ -13,7 +13,7 @@ interface Props {
   class?: string;
 }
 const { variant = 'full', inverse = false, size = 28, class: className = '' } = Astro.props;
-const color = inverse ? '#ffffff' : '#0b0b0a';
+const color = inverse ? '#ffffff' : '#161616';
 ---
 
 <span class:list={['logo', className, { 'is-inverse': inverse }]} style={`--logo-h:${size}px`}>
@@ -26,7 +26,7 @@ const color = inverse ? '#ffffff' : '#0b0b0a';
       aria-hidden="true"
       focusable="false"
     >
-      <rect x="2" y="2" width="12.5" height="12.5" rx="3.5" fill={color} />
+      <rect x="2" y="2" width="12.5" height="12.5" rx="3.5" fill="#f0553f" />
       <rect
         x="17.5"
         y="2"
@@ -78,8 +78,8 @@ const color = inverse ? '#ffffff' : '#0b0b0a';
   }
   .logo-word {
     font-family: var(--font-display);
-    font-weight: var(--weight-semibold);
+    font-weight: var(--weight-medium);
     font-size: calc(var(--logo-h) * 0.82);
-    letter-spacing: -0.035em;
+    letter-spacing: -0.02em;
   }
 </style>

@@ -6,6 +6,7 @@
 import type { MockupKey } from '@/data/solutions';
 import DeviceFrame from './DeviceFrame.astro';
 import MockTpv from './MockTpv.astro';
+import MockPlano from './MockPlano.astro';
 import MockComandero from './MockComandero.astro';
 import MockKds from './MockKds.astro';
 import type { KdsMode, TpvMode } from './modes';
@@ -36,6 +37,7 @@ const night = kind === 'tpv' && tpvMode === 'noche';
 const phones: MockupKey[] = ['comandero', 'carta', 'tienda-online', 'app'];
 const isPhone = phones.includes(kind);
 const urls: Partial<Record<MockupKey, string>> = {
+  plano: 'tpv.entremesas.app/sala',
   tpv: `tpv.entremesas.app/${tpvMode === 'barra' || tpvMode === 'noche' ? 'barra' : tpvMode === 'mostrador' ? 'mostrador' : 'sala'}`,
   kds: 'cocina.entremesas.app/pase',
   reservas: 'app.entremesas.app/reservas',
@@ -56,6 +58,7 @@ const urls: Partial<Record<MockupKey, string>> = {
   shadow={shadow}
 >
   {kind === 'tpv' && <MockTpv mode={tpvMode} />}
+  {kind === 'plano' && <MockPlano />}
   {kind === 'comandero' && <MockComandero />}
   {kind === 'kds' && <MockKds mode={kdsMode} />}
   {kind === 'carta' && <MockCarta />}

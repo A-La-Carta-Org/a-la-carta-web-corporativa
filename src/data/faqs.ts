@@ -50,7 +50,7 @@ export const faqGroups: FaqGroup[] = [
     items: [
       {
         q: '¿Qué pasa si se cae internet?',
-        a: 'El TPV sigue cobrando e imprimiendo en modo local y sincroniza cuando vuelve la conexión. Los módulos que dependen de internet por naturaleza, como los pedidos online, se reanudan solos.',
+        a: 'Sigues tomando nota en las mesas: las comandas se guardan y salen hacia cocina en cuanto vuelve la red. Cobrar necesita conexión, porque cada ticket se numera y se firma al momento; con un móvil compartiendo datos basta. Los pedidos online se reanudan solos.',
       },
       fromSolution('tpv', '¿Puedo tener varios TPV en el mismo local?'),
       fromSolution('comandero', '¿Los camareros necesitan formación?'),
@@ -96,7 +96,7 @@ export const faqGroups: FaqGroup[] = [
       fromSolution('backoffice', '¿Y la contabilidad?'),
       fromSolution('erp', '¿Tengo que dejar a mi gestoría?'),
       fromSolution('rrhh', '¿Es obligatorio el registro de jornada digital?'),
-      fromSolution('rrhh', '¿Calcula las nóminas?'),
+      fromSolution('rrhh', '¿Calculará las nóminas?'),
       fromSolution('rrhh', '¿Usa huella o reconocimiento facial?'),
     ],
   },
@@ -159,7 +159,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: '¿Qué lleva el plan Total?',
-        a: `Todo lo del plan Completo más Equipo y RRHH hasta ${RRHH_PEOPLE_INCLUDED} personas, la app propia, las llamadas con IA (${IA_MINUTES_INCLUDED} minutos al mes) y el ERP para una empresa. Costará ${fmtPrice(getPlan('total').monthly as number)} al mes, frente a ${fmtPrice(totalAsSeparate)} por separado. Todavía no se puede contratar: la app, las llamadas y el ERP están en camino. Mientras tanto, puedes tener el Completo con Equipo y RRHH.`,
+        a: `Todo lo del plan Completo más Equipo y RRHH hasta ${RRHH_PEOPLE_INCLUDED} personas, la app propia, las llamadas con IA (${IA_MINUTES_INCLUDED} minutos al mes) y el ERP para una empresa. Costará ${fmtPrice(getPlan('total').monthly as number)} al mes, frente a ${fmtPrice(totalAsSeparate)} por separado. Todavía no se puede contratar: la app, las llamadas, Equipo y RRHH y el ERP están en camino. Mientras tanto, puedes tener el Completo con Equipo y RRHH.`,
       },
       {
         q: '¿El ERP va por local o por empresa?',
@@ -167,7 +167,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: '¿Puedo contratar solo Equipo y RRHH?',
-        a: `Sí. Equipo y RRHH y la web se pueden contratar sin plan de TPV. Equipo y RRHH cuesta ${fmtPrice(getAddon('rrhh')!.monthly)} al mes por local hasta ${RRHH_PEOPLE_INCLUDED} personas, y ${fmtPrice(RRHH_EXTRA_PERSON)} al mes por cada persona más.`,
+        a: `Todavía no: está en camino. Se podrá contratar sin plan de TPV, y el precio previsto es de ${fmtPrice(getAddon('rrhh')!.monthly)} al mes por local hasta ${RRHH_PEOPLE_INCLUDED} personas, y ${fmtPrice(RRHH_EXTRA_PERSON)} al mes por cada persona más. La web sí se puede contratar ya sin TPV.`,
       },
       {
         q: '¿El hardware es en propiedad?',
@@ -179,7 +179,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: '¿Cómo funciona el plan para grupos?',
-        a: `A partir de ${MIN_LOCATIONS_GROUP} locales preparamos una propuesta a medida: incluye todo lo del plan Completo en cada local, Equipo y RRHH, la carta maestra, los roles centrales y un gestor de cuenta.`,
+        a: `A partir de ${MIN_LOCATIONS_GROUP} locales preparamos una propuesta a medida: incluye todo lo del plan Completo en cada local, la carta maestra, los roles centrales y un gestor de cuenta.`,
       },
       {
         q: '¿Qué es un local fundador?',
@@ -198,7 +198,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: '¿Tengo que contratarlo todo?',
-        a: 'No. Empiezas por lo que necesitas hoy, por ejemplo el TPV y la carta QR, y añades el resto cuando el local lo pida. Como todo comparte la misma carta y los mismos datos, lo que sumas después llega ya conectado. Equipo y RRHH y la web se pueden contratar incluso sin el TPV.',
+        a: 'No. Empiezas por lo que necesitas hoy, por ejemplo el TPV y la carta QR, y añades el resto cuando el local lo pida. Como todo comparte la misma carta y los mismos datos, lo que sumas después llega ya conectado. La web se puede contratar incluso sin el TPV.',
       },
       {
         q: '¿Sirve para mi tipo de local?',

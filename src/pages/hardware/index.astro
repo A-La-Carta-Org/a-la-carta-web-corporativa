@@ -76,8 +76,6 @@ const install = [
 >
   <PageHero
     breadcrumbs={crumbs}
-    eyebrow="Equipamiento"
-    eyebrowIcon="printer"
     title="El equipo para tu local, configurado y listo. O usa el que ya tienes."
     text="Entremesas funciona en el navegador, sin hardware propietario. Si ya tienes tablets, un ordenador o una impresora de tickets estándar, lo normal es que te sirvan. Si prefieres que llegue todo listo para enchufar, te lo enviamos con tu carta cargada."
     primary={{
@@ -92,7 +90,6 @@ const install = [
   <section class="section is-sm has-rule">
     <div class="container">
       <SectionHeader
-        eyebrow="Dos caminos"
         title="Con tu equipo o con el nuestro, el mismo sistema"
         text="Puedes mezclar: aprovechar la tablet que ya tienes y pedirnos solo la impresora o la pantalla de cocina."
       />
@@ -110,7 +107,6 @@ const install = [
           </ul>
           <a href="#comprobador" class="link-arrow hw-path__foot">
             Comprueba si te sirve en cuatro preguntas
-            <Icon name="arrow-right" size={14} />
           </a>
         </article>
         <article class="card hw-path">
@@ -131,7 +127,6 @@ const install = [
           </ol>
           <a href="#kits" class="link-arrow hw-path__foot">
             Ver los kits
-            <Icon name="arrow-right" size={14} />
           </a>
         </article>
       </div>
@@ -141,7 +136,6 @@ const install = [
   <section class="section is-soft" id="kits">
     <div class="container">
       <SectionHeader
-        eyebrow="Kits"
         title="Un kit por tipo de local"
         text="Composición orientativa. Ajustamos cada kit a tu sala, quitamos lo que ya tengas y te damos el precio en la propuesta."
       />
@@ -172,7 +166,6 @@ const install = [
   <section class="section">
     <div class="container">
       <SectionHeader
-        eyebrow="Dispositivos"
         title="También por separado"
         text="Si solo te falta una pieza, te la enviamos configurada. Y si ya la tienes, te decimos cuándo te sirve la tuya."
       />
@@ -195,7 +188,6 @@ const install = [
             {d.slug === 'placas-qr' && (
               <a href="/hardware/placas-qr" class="link-arrow">
                 Diseña tu placa
-                <Icon name="arrow-right" size={14} />
               </a>
             )}
           </li>
@@ -212,7 +204,6 @@ const install = [
     <div class="container hw-check">
       <div class="hw-check__copy">
         <SectionHeader
-          eyebrow="Comprobador de equipo"
           title="¿Te sirve lo que ya tienes?"
           text="Cuatro preguntas y te decimos qué aprovechas y qué te falta. Con el resultado pides la propuesta y no tienes que contarlo dos veces."
         />
@@ -228,10 +219,7 @@ const install = [
 
   <section class="section">
     <div class="container">
-      <SectionHeader
-        eyebrow="Instalación y garantía"
-        title="Lo dejamos funcionando, y lo decimos por escrito"
-      />
+      <SectionHeader title="Lo dejamos funcionando, y lo decimos por escrito" />
       <ul role="list" class="hw-install">
         {install.map((it) => (
           <li class="column hw-install__item">
@@ -244,7 +232,6 @@ const install = [
             {it.link && (
               <a href={it.link.href} class="link-arrow">
                 {it.link.label}
-                <Icon name="arrow-right" size={14} />
               </a>
             )}
           </li>
@@ -253,7 +240,6 @@ const install = [
       <p class="hw-note">
         <a href="/puesta-en-marcha" class="link-arrow">
           Cómo es la puesta en marcha, paso a paso
-          <Icon name="arrow-right" size={14} />
         </a>
       </p>
     </div>

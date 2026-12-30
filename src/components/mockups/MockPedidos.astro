@@ -1,13 +1,17 @@
 ---
 /** Tienda de pedidos online en móvil: recogida con franja horaria. */
+import Foto from '@/components/ui/Foto.astro';
 ---
 
 <div class="mk mk-ped">
   <div class="mk-carta__brand mk-ped__brand">
-    <span class="mk-ped__logo">Trattoria Nico</span>
+    <span class="mk-ped__logo">Forno Lucía</span>
     <span class="mk-pill is-ok">
       <i class="mk-dot"></i> Abierto
     </span>
+  </div>
+  <div class="mk-ped__hero">
+    <Foto name="pizza-margherita" width={300} />
   </div>
   <div class="mk-ped__mode">
     <span class="mk-tab is-on">Recoger</span>
@@ -24,31 +28,42 @@
   </div>
   <div class="mk-ped__list">
     <div class="mk-row">
+      <span class="mk-ped__photo">
+        <Foto name="pizza-pepperoni" width={100} />
+      </span>
       <span class="grow mk-strong">
-        Margarita<span class="sub">Masa fina · 32 cm</span>
+        Pepperoni<span class="sub">Masa fina</span>
       </span>
       <span class="num">10,50 €</span>
-      <span class="mk-ped__qty num">1</span>
+      <span class="mk-ped__qty">1</span>
     </div>
     <div class="mk-row">
+      <span class="mk-ped__photo">
+        <Foto name="pizza-quesos" width={100} />
+      </span>
       <span class="grow mk-strong">
-        Diavola<span class="sub">Mitad sin cebolla</span>
+        Cuatro quesos<span class="sub">Sin cebolla</span>
       </span>
       <span class="num">12,00 €</span>
-      <span class="mk-ped__qty num">1</span>
+      <span class="mk-ped__qty">1</span>
     </div>
     <div class="mk-row">
-      <span class="grow mk-strong">Tiramisú</span>
-      <span class="num">5,50 €</span>
-      <span class="mk-ped__qty num">2</span>
+      <span class="mk-ped__photo">
+        <Foto name="tiramisu" width={100} />
+      </span>
+      <span class="grow mk-strong">
+        Tiramisú<span class="sub">Casero</span>
+      </span>
+      <span class="num">11,00 €</span>
+      <span class="mk-ped__qty">2</span>
     </div>
   </div>
   <div class="mk-ped__foot">
     <div class="mk-row">
-      <span class="grow mk-muted">Total · sin comisiones</span>
+      <span class="grow mk-muted">Total</span>
       <span class="num mk-strong">33,50 €</span>
     </div>
-    <span class="mk-btn is-dark is-block">Pagar y recoger a las 20:45</span>
+    <span class="mk-btn is-main is-block">Pagar 33,50 €</span>
   </div>
 </div>
 
@@ -67,9 +82,22 @@
   }
   .mk-ped__logo {
     font-family: var(--font-display);
-    font-weight: 700;
+    font-weight: 500;
     font-size: 15px;
     letter-spacing: -0.03em;
+  }
+  .mk-ped__hero {
+    height: 92px;
+    margin: 0 14px 10px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .mk-ped__photo {
+    flex: 0 0 auto;
+    width: 38px;
+    height: 34px;
+    border-radius: 7px;
+    overflow: hidden;
   }
   .mk-ped__mode {
     display: grid;

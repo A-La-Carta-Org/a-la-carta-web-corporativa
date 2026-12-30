@@ -619,7 +619,7 @@ export const sectorPresets: Record<string, Partial<QuoteConfig>> = {
   'pubs-coctelerias': { modules: ['reservas'], comanderos: 2, pantallas: 0 },
   'take-away-delivery': { modules: ['pedidos-online'], comanderos: 0 },
   'grupos-y-cadenas': {
-    modules: ['reservas', 'pedidos-online', 'clientes', 'almacen', 'rrhh'],
+    modules: ['reservas', 'pedidos-online', 'clientes', 'almacen'],
     locales: 3,
     comanderos: 3,
   },

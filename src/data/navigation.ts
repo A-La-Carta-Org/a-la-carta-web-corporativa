@@ -177,7 +177,7 @@ export const mainNav: NavGroup[] = [
 /** Acciones de la cabecera */
 export const headerActions = {
   try: { label: 'Pruébalo', href: ctaHref({ to: 'probar', origen: 'cabecera' }) },
-  demo: { label: 'Solicitar demo', href: ctaHref({ to: 'demo', origen: 'cabecera' }) },
+  demo: { label: 'Pedir una demo', href: ctaHref({ to: 'demo', origen: 'cabecera' }) },
 };
 
 /** Pie: una columna por familia + empresa y recursos */

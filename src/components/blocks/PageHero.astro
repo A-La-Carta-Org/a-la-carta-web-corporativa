@@ -2,13 +2,11 @@
 /**
  * Hero de página. Dos variantes:
  * - `split`: texto a la izquierda y maqueta (slot) a la derecha. Para producto y sectores.
- * - `compact`: una columna, antetítulo, H1 y una línea. Para precios, recursos, contacto.
+ * - `compact`: una columna, H1 y una línea. Para precios, recursos, contacto.
  *
  * Slots: el por defecto es la maqueta (solo en `split`); `after-actions` va bajo los botones
  * (la mini-tarjeta de precio de las páginas de producto).
  */
-import Icon from '@/components/ui/Icon.astro';
-import type { IconName } from '@/components/ui/icons';
 import Breadcrumbs from '@/components/ui/Breadcrumbs.astro';
 import StatusChip from '@/components/ui/StatusChip.astro';
 import type { SolutionStatus } from '@/data/solutions';
@@ -18,9 +16,6 @@ import type { SolutionStatus } from '@/data/solutions';
  * que lleven su contexto (`origen`, `modulo`, `sector`).
  */
 interface Props {
-  eyebrow?: string;
-  /** Icono de línea delante del antetítulo */
-  eyebrowIcon?: IconName;
   /** Estado del producto: el chip solo aparece si no está disponible */
   status?: SolutionStatus;
   statusNote?: string;
@@ -33,8 +28,6 @@ interface Props {
   note?: string;
 }
 const {
-  eyebrow,
-  eyebrowIcon,
   status,
   statusNote,
   title,
@@ -51,17 +44,7 @@ const {
   <div class="container page-hero__inner">
     <div class="page-hero__copy">
       {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
-      {(eyebrow || status) && (
-        <div class="page-hero__eyebrow">
-          {eyebrow && (
-            <span class:list={['eyebrow', { 'has-icon': eyebrowIcon }]}>
-              {eyebrowIcon && <Icon name={eyebrowIcon} size={16} />}
-              {eyebrow}
-            </span>
-          )}
-          <StatusChip status={status} note={statusNote} />
-        </div>
-      )}
+      {status && status !== 'disponible' && <StatusChip status={status} note={statusNote} />}
       <h1>{title}</h1>
       {text && <p class="lead">{text}</p>}
       {(primary || secondary) && (
@@ -69,7 +52,6 @@ const {
           {primary && (
             <a href={primary.href} class="btn is-primary is-lg">
               {primary.label}
-              <Icon name="arrow-right" size={16} class="btn-arrow" />
             </a>
           )}
           {secondary && (
@@ -105,6 +87,10 @@ const {
   .is-split .page-hero__inner {
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   }
+  .is-split .page-hero__copy :global(h1) {
+    font-size: clamp(2.375rem, 1.7rem + 2.7vw, 4rem);
+    line-height: 1.04;
+  }
   .page-hero__copy {
     display: flex;
     flex-direction: column;
@@ -128,18 +114,6 @@ const {
     flex-wrap: wrap;
     gap: var(--space-3);
     margin-top: var(--space-2);
-  }
-  .page-hero__eyebrow {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2) var(--space-3);
-  }
-  .is-center .page-hero__eyebrow {
-    justify-content: center;
-  }
-  .eyebrow.has-icon::before {
-    display: none;
   }
   .page-hero__note {
     font-size: var(--text-sm);

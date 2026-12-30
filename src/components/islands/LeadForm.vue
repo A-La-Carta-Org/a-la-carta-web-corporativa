@@ -918,8 +918,6 @@ legend .hint {
   font-size: var(--text-xs);
   font-family: var(--font-body);
   font-weight: var(--weight-medium);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
   color: var(--color-text-muted);
 }
 .lf-context__list {
@@ -989,7 +987,7 @@ button.lf-progress__btn:hover span:not(.lf-progress__n) {
   height: 1.375rem;
   display: grid;
   place-items: center;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: var(--color-bg-muted);
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
@@ -1030,8 +1028,6 @@ button.lf-progress__btn:hover span:not(.lf-progress__n) {
 .lf-step__count {
   font-size: var(--text-xs);
   color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
 }
 .lf-step__head h2 {
   font-size: var(--text-2xl);
@@ -1123,7 +1119,7 @@ button.lf-progress__btn:hover span:not(.lf-progress__n) {
 }
 .lf-option.is-pill {
   padding: 0.55rem 0.95rem;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
 }
 .lf-option__icon {
   flex: 0 0 auto;
@@ -1158,8 +1154,6 @@ button.lf-progress__btn:hover span:not(.lf-progress__n) {
 .lf-family__name {
   font-size: var(--text-xs);
   color: var(--color-text-muted);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
 }
 .lf-chips {
   display: flex;
@@ -1172,7 +1166,7 @@ button.lf-progress__btn:hover span:not(.lf-progress__n) {
   gap: var(--space-2);
   padding: 0.45rem 0.8rem;
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-tag);
   font-size: var(--text-sm);
   cursor: pointer;
   background: var(--white);

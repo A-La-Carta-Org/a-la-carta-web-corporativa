@@ -40,11 +40,11 @@ const gestoria = [
   },
   {
     title: 'Ventas y cierres, hoy',
-    text: 'Desde el backoffice: ventas, cierres diarios y productos en CSV o Excel. Compras, facturas de proveedor e IVA irán en el ERP, que está en camino.',
+    text: 'Desde el backoffice: ventas, cierres diarios y productos en CSV o Excel. También las compras, las facturas de proveedor y el resumen de IVA del trimestre. La contabilidad irá en el ERP, que está en camino.',
   },
   {
     title: 'El mes del equipo, cerrado',
-    text: 'Desde Equipo y RRHH: horas, extras y ausencias del mes listas para la nómina. La nómina la sigues calculando tú.',
+    text: 'El fichaje del equipo y el resumen de horas del mes están en camino. La nómina la seguirás calculando tú.',
   },
 ];
 ---
@@ -58,7 +58,6 @@ const gestoria = [
   <section class="contact" id="formulario">
     <div class="container contact__inner">
       <div class="contact__copy">
-        <span class="eyebrow">Contacto</span>
         <h1>Hablemos</h1>
         <p class="lead">
           Para soporte, gestorías, partners, prensa o cualquier otra cosa. Si lo que quieres es ver
@@ -89,7 +88,6 @@ const gestoria = [
             <strong>¿Prefieres hablar?</strong>
             <span class="muted">Déjanos tu teléfono y te llamamos.</span>
           </span>
-          <Icon name="arrow-right" size={16} />
         </a>
       </div>
       <div class="contact__form card">
@@ -102,7 +100,6 @@ const gestoria = [
     <div class="container">
       <div class="contact__band">
         <div class="section-header">
-          <span class="eyebrow">Gestorías y asesorías</span>
           <h2 id="gestorias">Si llevas restaurantes, Entremesas te ahorra papeles</h2>
           <p>
             Tus clientes de hostelería tienen las ventas, el equipo y, pronto, las compras en el
@@ -113,7 +110,6 @@ const gestoria = [
             class="link-arrow"
           >
             Escríbenos como gestoría
-            <Icon name="arrow-right" size={16} />
           </a>
         </div>
         <div class="contact__cols">
@@ -169,8 +165,6 @@ const gestoria = [
   }
   .contact__channels dt {
     font-size: var(--text-xs);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-wide);
     color: var(--color-text-muted);
   }
   .contact__channels dd {

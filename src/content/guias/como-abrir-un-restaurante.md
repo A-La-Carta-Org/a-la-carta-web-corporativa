@@ -89,11 +89,11 @@ Si ya tienes equipo, mira si te sirve con nuestro [comprobador de equipo](/hardw
 - Formación del equipo en el sistema: tomar nota, mandar a cocina, cobrar y cerrar caja.
 - Servicio de prueba con el cierre de caja incluido.
 - Ficha de Google revisada con el horario de apertura.
-- Cuadrante de la primera semana publicado y fichaje probado.
+- Turnos de la primera semana decididos y registro de jornada preparado, aunque sea en papel.
 
 ## Qué resuelve Entremesas y qué no
 
-Lo que depende del ayuntamiento, de Hacienda, de la Seguridad Social o de tu banco es tuyo y de tu gestoría. Lo que es sistema lo dejamos funcionando: el TPV y el cierre de caja, la carta montada en todos los canales, el equipo listo para enchufar o el tuyo si sirve, las placas QR, la web con la carta y el botón de reservar, la ficha de Google y el fichaje del equipo. Lo tienes todo, con lo que se ocupa cada uno, en la página [voy a abrir un local](/momentos/abrir-un-local), y cómo trabajamos, en la [puesta en marcha](/puesta-en-marcha).
+Lo que depende del ayuntamiento, de Hacienda, de la Seguridad Social o de tu banco es tuyo y de tu gestoría. Lo que es sistema lo dejamos funcionando: el TPV y el cierre de caja, la carta montada en todos los canales, el equipo listo para enchufar o el tuyo si sirve, las placas QR, la web con la carta y el botón de reservar y la ficha de Google. Lo tienes todo, con lo que se ocupa cada uno, en la página [voy a abrir un local](/momentos/abrir-un-local), y cómo trabajamos, en la [puesta en marcha](/puesta-en-marcha).
 
 ## Fuentes
 

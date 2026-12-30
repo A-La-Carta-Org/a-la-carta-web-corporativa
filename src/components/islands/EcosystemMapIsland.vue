@@ -184,7 +184,7 @@ onMounted(() => {
 
       <g class="eco__families" aria-hidden="true">
         <text v-for="f in families" :key="f.id" :x="f.lx" :y="f.ly" text-anchor="middle">
-          {{ f.short.toUpperCase() }}
+          {{ f.short }}
         </text>
       </g>
 
@@ -219,7 +219,7 @@ onMounted(() => {
             {{
               focusNode
                 ? `se conecta con ${focusNode.edges.length} piezas`
-                : 'carta · mesas · clientes · ventas · equipo'
+                : 'carta · mesas · clientes · ventas · compras'
             }}
           </text>
         </Transition>
@@ -301,7 +301,7 @@ onMounted(() => {
         <span class="eco__list-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         <span>
           <b>Un solo sistema</b>
-          <span>carta · mesas · clientes · ventas · equipo</span>
+          <span>carta · mesas · clientes · ventas · compras</span>
         </span>
       </div>
       <div v-for="f in families" :key="f.id" class="eco__list-family">
@@ -361,9 +361,7 @@ onMounted(() => {
                     <span class="eco__conn-text">{{ e.text }}</span>
                   </li>
                 </ul>
-                <a :href="selNode.path" class="link-arrow"
-                  >Ver {{ selNode.navLabel }} <span aria-hidden="true">→</span></a
-                >
+                <a :href="selNode.path" class="link-arrow">Ver {{ selNode.navLabel }}</a>
               </div>
             </div>
           </div>
@@ -387,9 +385,7 @@ onMounted(() => {
                 }}</span>
               </h3>
               <p class="eco__card-tag">{{ selNode.tagline }}</p>
-              <a :href="selNode.path" class="link-arrow"
-                >Ver {{ selNode.navLabel }} <span aria-hidden="true">→</span></a
-              >
+              <a :href="selNode.path" class="link-arrow">Ver {{ selNode.navLabel }}</a>
             </div>
             <button
               type="button"
@@ -473,7 +469,6 @@ onMounted(() => {
 .eco__families text {
   font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.08em;
   fill: var(--gray-500);
   paint-order: stroke;
   stroke: var(--white);
@@ -613,7 +608,7 @@ a.eco__node:hover .eco__label {
   height: 3rem;
   display: grid;
   place-items: center;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: var(--black);
   color: var(--white);
 }
@@ -643,7 +638,7 @@ a.eco__node:hover .eco__label {
   width: 2.25rem;
   height: 2.25rem;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: var(--color-bg-muted);
   font-size: var(--text-xl);
   line-height: 1;
@@ -652,8 +647,6 @@ a.eco__node:hover .eco__label {
 .eco__card-sub {
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
   color: var(--color-text-muted);
 }
 .eco__conns {
@@ -777,8 +770,6 @@ a.eco__node:hover .eco__label {
   .eco__list-name {
     font-size: var(--text-xs);
     font-weight: var(--weight-medium);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
     color: var(--color-text-muted);
     margin-bottom: var(--space-2);
   }

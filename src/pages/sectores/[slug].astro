@@ -65,36 +65,31 @@ const demoTry = {
 >
   <PageHero
     breadcrumbs={crumbs}
-    eyebrow={`Software para ${s.name.toLowerCase()}`}
-    eyebrowIcon={s.icon}
     title={s.title}
     text={s.intro}
     primary={{
-      label: 'Solicitar demo',
+      label: 'Pedir una demo',
       href: ctaHref({ to: 'demo', sector: s.slug, origen: `${origen}-hero` }),
     }}
     secondary={{ label: 'Ver mi configuración', href: '#configuracion' }}
     note={`Sin permanencia · ${fromLabel}`}
   >
-    <SectorHeroVisual hero={s.hero} />
+    <SectorHeroVisual hero={s.hero} sector={s.slug} />
   </PageHero>
 
   <section class="section has-rule">
     <div class="container">
-      <SectionHeader
-        eyebrow="Lo que suele fallar"
-        title={`Los problemas de ${s.name.toLowerCase()}, y cómo se resuelven`}
-      />
+      <SectionHeader title={`Los problemas de ${s.name.toLowerCase()}, y cómo se resuelven`} />
       <div class="sec-pairs">
         {s.pains.map((p, i) => (
           <div class="sec-pair">
             <div class="sec-pair__pain">
-              <span class="eyebrow">Problema</span>
+              <span class="sector-label">Problema</span>
               <h3>{p.title}</h3>
               <p class="muted">{p.text}</p>
             </div>
             <div class="sec-pair__answer">
-              <span class="eyebrow">Con Entremesas</span>
+              <span class="sector-label">Con Entremesas</span>
               <h3>{s.answers[i]!.title}</h3>
               <p class="muted">{s.answers[i]!.text}</p>
             </div>
@@ -107,7 +102,6 @@ const demoTry = {
   <section class="section is-soft" id="un-dia">
     <div class="container">
       <SectionHeader
-        eyebrow={`Un día en ${yourPlace}`}
         title="De la apertura al cierre, qué pieza trabaja en cada momento"
         text="Un día normal, contado hora a hora. Lo marcado «en camino» todavía no está disponible: te lo decimos para que sepas qué tendrás hoy y qué vendrá."
       />
@@ -118,7 +112,6 @@ const demoTry = {
   <section class="section" id="configuracion">
     <div class="container">
       <SectionHeader
-        eyebrow="Configuración recomendada"
         title={`Lo que suele llevar ${s.singular}`}
         text="Un punto de partida, no una obligación. Ábrelo en el configurador y quita o añade lo que quieras: el precio cambia al momento."
       />
@@ -139,7 +132,7 @@ const demoTry = {
 
   <section class="section is-sm has-rule">
     <div class="container">
-      <SectionHeader eyebrow="Otros sectores" title="También configuramos la plataforma para" />
+      <SectionHeader title="También configuramos la plataforma para" />
       <SectorGrid only={others} />
     </div>
   </section>
@@ -158,6 +151,10 @@ const demoTry = {
 </BaseLayout>
 
 <style>
+  .sector-label {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
   .sec-pairs {
     display: grid;
     gap: var(--space-4);

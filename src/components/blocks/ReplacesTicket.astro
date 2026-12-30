@@ -45,10 +45,8 @@ const { items, outcome } = Astro.props;
   .ticket__head {
     display: flex;
     justify-content: space-between;
-    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
     font-size: var(--text-xs);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
     color: var(--color-text-muted);
   }
   .ticket__head.is-after {
@@ -69,7 +67,7 @@ const { items, outcome } = Astro.props;
   .ticket__list li::before {
     content: '×';
     flex: 0 0 auto;
-    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
     color: var(--color-text-subtle);
   }
   .ticket__list s {

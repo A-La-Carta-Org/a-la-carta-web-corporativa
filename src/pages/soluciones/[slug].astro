@@ -24,6 +24,8 @@ import SectionHeader from '@/components/ui/SectionHeader.astro';
 import FeatureColumns from '@/components/blocks/FeatureColumns.astro';
 import FaqSection from '@/components/blocks/FaqSection.astro';
 import CtaBand from '@/components/blocks/CtaBand.astro';
+import Foto from '@/components/ui/Foto.astro';
+import { solutionFoto } from '@/data/fotos';
 import SectorGrid from '@/components/blocks/SectorGrid.astro';
 import ConnectionsDiagram from '@/components/blocks/ConnectionsDiagram.astro';
 import ReplacesTicket from '@/components/blocks/ReplacesTicket.astro';
@@ -39,13 +41,7 @@ import DemoCarta from '@/components/islands/DemoCarta.vue';
 import CallDemo from '@/components/islands/CallDemo.vue';
 import ChannelsDemo from '@/components/islands/ChannelsDemo.vue';
 import { DEMO_CARTA_URL } from '@/data/navigation';
-import {
-  solutions,
-  solutionPath,
-  getFamily,
-  type Solution,
-  type SolutionSlug,
-} from '@/data/solutions';
+import { solutions, solutionPath, type Solution, type SolutionSlug } from '@/data/solutions';
 import { sectors } from '@/data/sectors';
 import { moments, momentPath } from '@/data/moments';
 import { solutionPricing } from '@/data/pricing';
@@ -61,7 +57,8 @@ interface Props {
 }
 const { solution: s } = Astro.props;
 const path = solutionPath(s.slug);
-const family = getFamily(s.family);
+/** La foto cambia de lado de un producto a otro, para que no todas las páginas sean iguales */
+const fotoRight = solutions.findIndex((x) => x.slug === s.slug) % 2 === 1;
 const crumbs = [
   { name: 'Inicio', path: '/' },
   { name: 'Soluciones', path: '/soluciones' },
@@ -137,11 +134,9 @@ const jsonLd =
 >
   <PageHero
     breadcrumbs={crumbs}
-    eyebrow={family.name}
-    eyebrowIcon={s.icon}
     title={s.title}
     text={s.intro}
-    primary={{ label: 'Solicitar demo', href: ctaHref({ to: 'demo', modulo: s.slug, origen }) }}
+    primary={{ label: 'Pedir una demo', href: ctaHref({ to: 'demo', modulo: s.slug, origen }) }}
     secondary={heroSecondary}
   >
     <PriceMini solution={s} slot="after-actions" />
@@ -162,20 +157,21 @@ const jsonLd =
 
   {s.replaces && s.replaces.length > 0 && (
     <section class="section has-rule">
-      <div class="container sol-split">
-        <SectionHeader
-          eyebrow="Lo que dejas de hacer"
-          title="Lo de siempre, tachado"
-          text={s.tagline}
-        />
-        <ReplacesTicket items={s.replaces} outcome={s.outcome} />
+      <div class:list={['container', 'sol-before', { 'is-flipped': fotoRight }]}>
+        <div class="sol-before__foto">
+          <Foto name={solutionFoto[s.slug]} width={560} sizes="(max-width: 1024px) 100vw, 560px" />
+        </div>
+        <div class="sol-before__copy">
+          <SectionHeader title="Lo que dejas de hacer" text={s.tagline} />
+          <ReplacesTicket items={s.replaces} outcome={s.outcome} />
+        </div>
       </div>
     </section>
   )}
 
   <section class="section has-rule">
     <div class="container">
-      <SectionHeader eyebrow="Qué hace" title={`${s.name}, en concreto`} />
+      <SectionHeader title={`${s.name}, en concreto`} />
       {s.featureGroups ? (
         <div class="sol-groups">
           {s.featureGroups.map((g) => (
@@ -207,7 +203,6 @@ const jsonLd =
           </div>
           <a href={tryCta.href} class="btn is-primary">
             Abrir el simulador
-            <Icon name="arrow-right" size={16} class="btn-arrow" />
           </a>
         </div>
       </div>
@@ -219,7 +214,6 @@ const jsonLd =
       <div class="container sol-carta">
         <div class="sol-carta__copy">
           <SectionHeader
-            eyebrow="Pruébalo"
             title="Así la ve tu cliente"
             text="Es la carta de La Plaza, un restaurante de ejemplo: cambia de idioma, filtra por alérgenos, pide un plato y paga tu parte (simulado). Sin registrarte."
           />
@@ -238,7 +232,6 @@ const jsonLd =
             class="btn is-primary sol-carta__btn"
           >
             Abrir la carta de ejemplo
-            <Icon name="arrow-right" size={16} class="btn-arrow" />
           </a>
         </div>
         <div class="sol-carta__phone">
@@ -252,7 +245,6 @@ const jsonLd =
     <section class="section has-rule" id="pruebalo">
       <div class="container">
         <SectionHeader
-          eyebrow="Pruébalo"
           title="Así atiende una llamada"
           text="Tres llamadas de ejemplo a La Plaza, un restaurante ficticio. Sin audio: la conversación se escribe sola y, al colgar, ves lo que queda en tu sistema, pendiente de que tú decidas."
         />
@@ -265,7 +257,6 @@ const jsonLd =
     <section class="section has-rule" id="pruebalo">
       <div class="container">
         <SectionHeader
-          eyebrow="Pruébalo"
           title="Cambia un precio. Mira dónde cambia."
           text="Un backoffice reducido con tres platos de La Plaza, un restaurante de ejemplo. Sube un precio o marca un plato como agotado y mira el TPV, la carta QR, la tienda online y la app."
         />
@@ -277,7 +268,6 @@ const jsonLd =
   <section class="section is-soft">
     <div class="container">
       <SectionHeader
-        eyebrow="Conectado con el resto"
         title="Lo que gana al estar conectado"
         text="Nada trabaja solo: comparte la carta, las mesas, los clientes y los datos con el resto del sistema. Lo marcado «en camino» todavía no está hecho."
       />
@@ -289,7 +279,6 @@ const jsonLd =
     <section class="section has-rule">
       <div class="container">
         <SectionHeader
-          eyebrow="Datos del sector"
           title="Por qué importa"
           text="Cifras del mercado con su fuente. No son datos de clientes de Entremesas."
         />
@@ -302,7 +291,6 @@ const jsonLd =
     <section class="section has-rule">
       <div class="container">
         <SectionHeader
-          eyebrow="Equipamiento recomendado"
           title="Lo que necesitas para usarlo"
           text="Te lo enviamos configurado y listo para enchufar. Si ya tienes equipo, lo revisamos y lo aprovechamos."
         />
@@ -316,16 +304,13 @@ const jsonLd =
       <div class="container sol-for">
         {s.forWho && s.forWho.length > 0 && (
           <div>
-            <SectionHeader eyebrow="Para quién" title="Pensado para" />
+            <SectionHeader title="Pensado para" />
             <FeatureColumns items={s.forWho} columns={3} />
           </div>
         )}
         {forSectors.length > 0 && (
           <div>
-            <SectionHeader
-              eyebrow={s.forWho?.length ? 'Por tipo de local' : 'Para quién'}
-              title="Sectores donde más aporta"
-            />
+            <SectionHeader title="Sectores donde más aporta" />
             <SectorGrid only={forSectors} />
           </div>
         )}
@@ -398,6 +383,40 @@ const jsonLd =
 </BaseLayout>
 
 <style>
+  .sol-before {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-8) var(--space-16);
+    align-items: stretch;
+  }
+  .sol-before__foto {
+    position: relative;
+    min-height: 28rem;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+  }
+  .sol-before__foto :global(img) {
+    position: absolute;
+    inset: 0;
+  }
+  .sol-before__copy {
+    align-self: center;
+  }
+  .sol-before__copy :global(.section-header) {
+    margin-bottom: var(--space-6);
+  }
+  .is-flipped .sol-before__foto {
+    order: 2;
+  }
+  @media (max-width: 1024px) {
+    .sol-before {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .sol-before .sol-before__foto {
+      order: 0;
+      min-height: 15rem;
+    }
+  }
   .sol-hero-media {
     display: flex;
     justify-content: center;
@@ -452,7 +471,7 @@ const jsonLd =
     height: 3rem;
     display: grid;
     place-items: center;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-sm);
     background: var(--black);
     color: var(--white);
   }

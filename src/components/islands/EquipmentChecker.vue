@@ -250,8 +250,6 @@ function restart() {
 .eqc__progress {
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
   color: var(--color-text-muted);
 }
 .eqc__bar {
@@ -399,7 +397,7 @@ function restart() {
 .eqc__verdict {
   justify-self: start;
   padding: 0.15rem 0.55rem;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
   white-space: nowrap;

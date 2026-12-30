@@ -1,6 +1,6 @@
 ---
 /**
- * Solicitar demo (docs/auditoria/11 §3). Formulario en tres pasos (`LeadForm`) y columna con qué
+ * Pedir una demo (docs/auditoria/11 §3). Formulario en tres pasos (`LeadForm`) y columna con qué
  * pasa después. La misma página sirve para «Te llamamos» (`?modo=llamada`), la propuesta del
  * configurador (`?motivo=propuesta`) y los locales fundadores (`?motivo=fundador`): un script
  * corto elige la variante del titular antes de pintar, y el formulario avisa si se cambia de modo.
@@ -18,7 +18,7 @@ import { breadcrumbJsonLd } from '@/lib/seo';
 
 const crumbs = [
   { name: 'Inicio', path: '/' },
-  { name: 'Solicitar demo', path: '/solicitar-demo' },
+  { name: 'Pedir una demo', path: '/solicitar-demo' },
 ];
 
 /* Catálogos ligeros para la isla (no se mete solutions.ts en el cliente) */
@@ -37,25 +37,21 @@ const sectorOptions = sectors.map((s) => ({ slug: s.slug, name: s.name, icon: ic
 const heads = [
   {
     v: 'demo',
-    eyebrow: 'Solicitar demo',
     title: 'Vamos a ver tu local',
     lead: `Una videollamada de ${DEMO_MINUTES} minutos, sin guion comercial: miramos cómo trabajas y te enseñamos cómo quedaría con Entremesas.`,
   },
   {
     v: 'llamada',
-    eyebrow: 'Te llamamos',
     title: 'Te llamamos cuando te venga bien',
     lead: 'Déjanos tu teléfono y la franja que prefieras. Resolvemos tus dudas por teléfono y, si encaja, vemos la demo otro día.',
   },
   {
     v: 'propuesta',
-    eyebrow: 'Tu propuesta',
     title: 'Te preparamos la propuesta',
     lead: 'Con lo que has montado delante, repasamos tu local y te mandamos la propuesta por escrito, con el precio cerrado.',
   },
   {
     v: 'fundador',
-    eyebrow: 'Locales fundadores',
     title: 'Quieres ser local fundador',
     lead: `Cuéntanos tu local. Si encaja, te explicamos las condiciones por escrito. Son ${FOUNDER_SPOTS} plazas.`,
   },
@@ -101,7 +97,7 @@ const after = [
 ---
 
 <BaseLayout
-  title="Solicitar una demo de Entremesas"
+  title="Pedir una demo de Entremesas"
   description={`Pide una demo de Entremesas o que te llamemos: ${DEMO_MINUTES} minutos con tu caso, propuesta por escrito y ${TRIAL_DAYS} días de prueba sin tarjeta.`}
   path="/solicitar-demo"
   jsonLd={breadcrumbJsonLd(crumbs)}
@@ -136,11 +132,6 @@ const after = [
     <div class="container ld__inner">
       <header class="ld__head">
         {/* Un solo h1 en el HTML: las variantes son spans y el CSS deja visible la activa */}
-        {heads.map((h) => (
-          <span data-v={h.v} class="eyebrow">
-            {h.eyebrow}
-          </span>
-        ))}
         <h1>
           {heads.map((h) => (
             <span data-v={h.v}>{h.title}</span>
@@ -203,7 +194,6 @@ const after = [
               Toma una comanda y mira cómo llega a cocina y a caja. Sin datos ni registro.
             </span>
           </span>
-          <Icon name="arrow-right" size={16} class="ld__try-arrow" />
         </a>
       </aside>
     </div>
@@ -255,8 +245,6 @@ const after = [
     font-size: var(--text-xs);
     font-family: var(--font-body);
     font-weight: var(--weight-medium);
-    text-transform: uppercase;
-    letter-spacing: var(--tracking-wide);
     color: var(--color-text-muted);
     padding-top: var(--space-5);
     border-top: 1px solid var(--color-border);
@@ -279,7 +267,7 @@ const after = [
     height: 1.75rem;
     display: grid;
     place-items: center;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-sm);
     background: var(--color-bg-muted);
     font-size: var(--text-xs);
     font-weight: var(--weight-medium);

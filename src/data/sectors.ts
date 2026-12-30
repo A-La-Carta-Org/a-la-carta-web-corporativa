@@ -110,11 +110,11 @@ export const sectors: Sector[] = [
     singular: 'un restaurante',
     tagline: 'Sala, cocina y reservas coordinadas en cada servicio.',
     title: 'Software para restaurantes que une la sala, la cocina y la gestión',
-    seoTitle: 'Software para restaurantes: sala, cocina y equipo',
+    seoTitle: 'Software para restaurantes: sala, cocina y caja',
     description:
-      'TPV, comandero, pantalla de cocina, reservas y turnos del equipo en un solo sistema para restaurantes con servicio en mesa. Cuota fija y sin permanencia.',
+      'TPV, comandero, pantalla de cocina, reservas y almacén en un solo sistema para restaurantes con servicio en mesa. Cuota fija y sin permanencia.',
     intro:
-      'Un restaurante con servicio en mesa vive de la coordinación: que la comanda llegue bien, que los tiempos cuadren, que la reserva de las 21:30 tenga mesa y que el cuadrante cubra el turno partido. Entremesas pone todo eso en el mismo sistema.',
+      'Un restaurante con servicio en mesa vive de la coordinación: que la comanda llegue bien, que los tiempos cuadren, que la reserva de las 21:30 tenga mesa y que la caja cierre a la primera. Entremesas pone todo eso en el mismo sistema.',
     hero: {
       main: 'tpv',
       tpvMode: 'sala',
@@ -137,8 +137,8 @@ export const sectors: Sector[] = [
         text: 'El pase pregunta qué falta, la sala pregunta cuánto queda. Nadie tiene la foto completa.',
       },
       {
-        title: 'Reservas y turnos, cada uno por su lado',
-        text: 'Un cuaderno de reservas que no sabe qué mesas hay abiertas y un cuadrante en el grupo de WhatsApp que cambia cada semana.',
+        title: 'Las reservas, en un cuaderno aparte',
+        text: 'Un libro que no sabe qué mesas hay abiertas ni cuánto les queda, y un teléfono que suena en pleno servicio.',
       },
     ],
     answers: [
@@ -151,15 +151,15 @@ export const sectors: Sector[] = [
         text: 'Cocina marca lo que sale y la sala lo ve en el momento. Los retrasos se ven antes de que se quejen.',
       },
       {
-        title: 'Reservas en el plano y equipo en el móvil',
-        text: 'La reserva ocupa su mesa en el TPV. El equipo ficha y ve su turno partido en el móvil, y tú cierras el mes para la gestoría.',
+        title: 'Reservas en el plano de la sala',
+        text: 'La reserva ocupa su mesa en el TPV antes de que llegue el cliente, y la sala ve qué viene en cada turno.',
       },
     ],
     day: [
       {
         time: '10:30',
         title: 'Llega el equipo',
-        text: 'Cada uno ficha desde el móvil al entrar y ve su turno. El cuadrante de la semana, con los turnos partidos, ya está publicado.',
+        text: 'Cada uno ficha con su PIN al entrar, y las horas quedan apuntadas sin papeles.',
         piece: 'rrhh',
       },
       {
@@ -209,7 +209,7 @@ export const sectors: Sector[] = [
       },
       {
         q: '¿Puedo llevar los turnos partidos y los fichajes?',
-        a: 'Sí, con Equipo y RRHH: cuadrante semanal con turnos partidos, fichaje desde el móvil o una tablet con PIN, vacaciones y el mes cerrado para la gestoría. No calcula nóminas.',
+        a: 'Todavía no: Equipo y RRHH está en camino. Primero llegará el fichaje con PIN y su registro; después, el cuadrante con turnos partidos y las vacaciones.',
       },
       {
         q: '¿Las llamadas con IA ya funcionan?',
@@ -231,7 +231,7 @@ export const sectors: Sector[] = [
     title: 'Software para bares: rápido en barra, ordenado en terraza',
     seoTitle: 'TPV para bares: barra, terraza y cierre de caja',
     description:
-      'TPV en modo barra, comandero para la terraza, placas QR en las mesas, fichaje del equipo y cierre de caja en minutos. Para bares, sin comisiones.',
+      'TPV en modo barra, comandero para la terraza, placas QR en las mesas y cierre de caja en minutos. Para bares, sin comisiones.',
     intro:
       'En un bar el ritmo lo marca la barra. El TPV tiene que cobrar una caña en un toque y, a la vez, saber qué se ha servido en la mesa 4 de la terraza. Entremesas está hecho para las dos cosas, y para que el cierre no se alargue hasta las dos.',
     hero: {
@@ -270,8 +270,8 @@ export const sectors: Sector[] = [
         text: 'El camarero apunta en el móvil, o la mesa pide otra ronda desde su placa QR. La cuenta se acumula sola.',
       },
       {
-        title: 'Arqueo guiado y fichajes',
-        text: 'El cierre te dice qué debería haber por forma de pago y señala las diferencias. Las horas de cada uno, fichadas.',
+        title: 'Arqueo guiado',
+        text: 'El cierre te dice qué debería haber por forma de pago y señala las diferencias, con quién hizo cada movimiento.',
       },
     ],
     day: [
@@ -296,7 +296,7 @@ export const sectors: Sector[] = [
       {
         time: '16:00',
         title: 'Cambio de turno',
-        text: 'Quien sale ficha la salida y quien entra, la entrada, desde el móvil o la tablet con PIN. Las horas quedan registradas.',
+        text: 'Quien sale y quien entra fichan con su PIN en el TPV de la barra. Las horas quedan registradas.',
         piece: 'rrhh',
       },
       {
@@ -332,7 +332,7 @@ export const sectors: Sector[] = [
       },
       {
         q: '¿Tengo que llevar el registro de jornada?',
-        a: 'Sí, es obligatorio desde 2019. Con Equipo y RRHH el equipo ficha en el móvil o en una tablet con PIN, y el registro se exporta para la gestoría o una inspección.',
+        a: 'Sí, es obligatorio desde 2019. El fichaje con PIN de Entremesas está en camino; mientras tanto, puedes llevarlo en papel. Lo explicamos en la guía del registro de jornada.',
       },
     ],
   },
@@ -355,8 +355,8 @@ export const sectors: Sector[] = [
       phone: 'carta',
       card: {
         icon: 'award',
-        title: 'Ana · 9 de 10 cafés',
-        text: 'El próximo lo invita la casa',
+        title: 'Ana, 240 puntos',
+        text: 'Le faltan 60 para un desayuno',
         meta: 'Clienta desde marzo · 4 visitas esta semana',
       },
       alt: 'El TPV de mostrador con un café de avena para llevar, la carta QR de las mesas en un móvil y la ficha de puntos de una clienta habitual',
@@ -378,15 +378,15 @@ export const sectors: Sector[] = [
     answers: [
       {
         title: 'Cobro en mostrador en dos toques',
-        text: 'Productos favoritos, pago con tarjeta integrado y ticket opcional. Sin abrir mesa.',
+        text: 'Productos favoritos, cobro en efectivo o con tu datáfono y ticket opcional. Sin abrir mesa.',
       },
       {
         title: 'Modificadores claros',
-        text: 'Cada bebida con sus opciones en pantalla, impresas en la etiqueta o en la pantalla de preparación.',
+        text: 'Cada bebida con sus opciones en pantalla, impresas en el ticket o en la pantalla de preparación.',
       },
       {
         title: 'Puntos digitales y tu propia app',
-        text: 'El cliente acumula por cada compra y canjea en caja. Con la app propia, además, pide para recoger.',
+        text: 'El cliente suma por cada euro de sus pedidos y ve sus puntos en el móvil. Canjearlos en caja y la app propia están en camino.',
       },
     ],
     day: [
@@ -399,7 +399,7 @@ export const sectors: Sector[] = [
       {
         time: '08:15',
         title: 'La clienta de cada día',
-        text: 'Ana suma su noveno café en su ficha de puntos. El siguiente lo invita la casa, sin tarjeta de cartón.',
+        text: 'Ana pide desde el móvil lo de siempre y suma puntos por cada euro, sin tarjeta de cartón.',
         piece: 'clientes',
       },
       {
@@ -443,11 +443,11 @@ export const sectors: Sector[] = [
       },
       {
         q: '¿Cómo funcionan los puntos?',
-        a: 'El cliente se identifica con su móvil al pagar, con su consentimiento, y suma puntos por cada compra. Tú decides cuántos hacen falta y qué se regala.',
+        a: 'El cliente entra con su móvil, con su consentimiento, y suma puntos por cada euro de sus pedidos. Tú decides cuánto vale cada punto. Sumarlos y canjearlos al cobrar en el TPV está en camino.',
       },
       {
         q: '¿La app propia está disponible?',
-        a: 'Está en camino. Será una app web instalable con tu marca para pedir, reservar y ver los puntos. Mientras tanto, los puntos y los pedidos para recoger ya funcionan sin ella.',
+        a: 'Está en camino. Será una app web instalable con tu marca para pedir, reservar y ver los puntos. Mientras tanto, los pedidos para recoger ya funcionan sin ella.',
       },
     ],
   },
@@ -762,7 +762,7 @@ export const sectors: Sector[] = [
       {
         time: '01:00',
         title: 'Cierre por camarero',
-        text: 'Cada uno cierra su caja y ficha la salida. Ves el desglose por persona y las horas de la noche.',
+        text: 'Cada uno ficha la salida con su PIN y ves las horas de la noche por persona.',
         piece: 'rrhh',
       },
     ],
@@ -806,7 +806,7 @@ export const sectors: Sector[] = [
     title: 'Software para pubs y coctelerías: rapidez en barra, control de noche',
     seoTitle: 'TPV para pubs y coctelerías: barra de noche',
     description:
-      'TPV en modo oscuro para pubs y coctelerías: cobro rápido en barra, recetas con dosis, invitaciones con motivo, cuentas abiertas y turnos de noche.',
+      'TPV en modo oscuro para pubs y coctelerías: cobro rápido en barra, recetas con dosis, invitaciones con motivo, cuentas abiertas y cierre de madrugada.',
     intro:
       'De noche el TPV se usa con prisa, con poca luz y con la música alta. Tiene que ser directo y legible, registrar cada invitación y, al cerrar, decir qué se ha servido de cada botella.',
     hero: {
@@ -844,15 +844,15 @@ export const sectors: Sector[] = [
         text: 'Cada cóctel descuenta sus mililitros. Cada invitación queda registrada con quién la autoriza y por qué.',
       },
       {
-        title: 'Cuentas por nombre y turnos de noche',
-        text: 'Cuentas abiertas con nombre, división al pagar y propinas por camarero. Turnos de noche y fichajes, en el móvil.',
+        title: 'Cuentas por nombre',
+        text: 'Cuentas abiertas con nombre, división al pagar y propinas apuntadas en el cobro.',
       },
     ],
     day: [
       {
         time: '19:00',
         title: 'Turnos de la noche',
-        text: 'Quién abre, quién cierra y quién refuerza el sábado, publicado en el cuadrante. Cada uno ficha al entrar.',
+        text: 'Cada uno ficha con su PIN al entrar, también si la noche acaba de madrugada.',
         piece: 'rrhh',
       },
       {
@@ -906,7 +906,7 @@ export const sectors: Sector[] = [
       },
       {
         q: '¿Sirve para turnos que acaban de madrugada?',
-        a: 'Sí. Los turnos de noche se publican en el cuadrante como cualquier otro y cada uno ficha su entrada y su salida desde el móvil o la tablet de la barra.',
+        a: 'La caja y las ventas cuentan por día de negocio, así que lo de las tres de la mañana suma en la noche que toca. El fichaje de los turnos de noche está en camino.',
       },
     ],
   },
@@ -992,7 +992,7 @@ export const sectors: Sector[] = [
       {
         time: '23:30',
         title: 'Cierre por canal',
-        text: 'Cuánto vendes por cada canal y qué clientes no piden desde hace un mes, para mandarles una campaña sencilla.',
+        text: 'Cuánto vendes por cada canal y quién vuelve a pedir y cuánto gasta.',
         piece: 'clientes',
       },
     ],
@@ -1038,7 +1038,7 @@ export const sectors: Sector[] = [
     description:
       'Carta maestra con variantes por local, roles comunes, comparativas entre locales, RRHH de todos los centros y ERP multiempresa (en camino).',
     intro:
-      'Cuando hay más de un local, el problema deja de ser el servicio y pasa a ser la coherencia: mismos precios donde toca, mismos permisos, el equipo de todos los centros en un sitio y datos comparables sin pedir hojas de cálculo a cada encargado.',
+      'Cuando hay más de un local, el problema deja de ser el servicio y pasa a ser la coherencia: mismos precios donde toca, mismos permisos y datos comparables sin pedir hojas de cálculo a cada encargado.',
     hero: {
       main: 'backoffice',
       card: {
@@ -1056,7 +1056,7 @@ export const sectors: Sector[] = [
       },
       {
         title: 'Permisos y equipos imposibles de seguir',
-        text: 'Quién puede anular, quién ha fichado y quién cubre el sábado en cada local, sin un criterio común.',
+        text: 'Quién puede anular, quién puede invitar y quién cambia los precios en cada local, sin un criterio común.',
       },
       {
         title: 'Datos que llegan tarde',
@@ -1070,7 +1070,7 @@ export const sectors: Sector[] = [
       },
       {
         title: 'Roles centrales y RRHH de todos los centros',
-        text: 'Perfiles por puesto en todos los locales, y cuadrantes, fichajes y vacaciones de cada centro en el mismo sitio.',
+        text: 'Perfiles por puesto en todos los locales y un registro de quién cambió qué y cuándo.',
       },
       {
         title: 'Vista de grupo en tiempo real',
@@ -1087,7 +1087,7 @@ export const sectors: Sector[] = [
       {
         time: '10:00',
         title: 'Cuadrantes de todos los centros',
-        text: 'Cada encargado publica el suyo; tú ves horas, fichajes y vacaciones de todos los locales en el mismo sitio.',
+        text: 'Cada encargado publica el suyo y tú los ves todos en el mismo sitio.',
         piece: 'rrhh',
       },
       {

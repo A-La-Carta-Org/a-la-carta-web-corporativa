@@ -58,10 +58,9 @@ const familyMedia: Record<
   <PageHero
     variant="compact"
     breadcrumbs={crumbs}
-    eyebrow="Soluciones"
     title="Un ecosistema. Todo tu restaurante."
     text={`${solutions.length} productos y el equipo para ponerlos en marcha, sobre la misma carta, las mismas mesas, los mismos clientes y los mismos datos. Empieza por lo que necesitas; el resto se conecta cuando toque.`}
-    primary={{ label: 'Solicitar demo', href: ctaHref({ to: 'demo', origen }) }}
+    primary={{ label: 'Pedir una demo', href: ctaHref({ to: 'demo', origen }) }}
     secondary={{ label: 'Pruébalo', href: ctaHref({ to: 'probar', origen }) }}
   />
 
@@ -77,10 +76,6 @@ const familyMedia: Record<
       <section class="section has-rule" id={f.id}>
         <div class:list={['container', 'hub-family', { 'is-flipped': i % 2 === 1 }]}>
           <div class="hub-family__copy">
-            <span class="eyebrow has-icon">
-              <Icon name={f.icon} size={16} />
-              {f.name}
-            </span>
             <h2>{f.claim}</h2>
             <p class="muted hub-family__text">{f.text}</p>
             <SolutionGrid family={f.id} columns={2} />
@@ -100,7 +95,6 @@ const familyMedia: Record<
   <section class="section is-soft">
     <div class="container">
       <SectionHeader
-        eyebrow="Cómo viaja un dato"
         title="Lo apuntas una vez. Llega a todas partes."
         text="Tres historias de un día normal que cruzan de una familia a otra. Lo marcado «en camino» depende de una integración que todavía no está hecha."
       />
@@ -137,7 +131,6 @@ const familyMedia: Record<
   <section class="section" id="integraciones">
     <div class="container">
       <SectionHeader
-        eyebrow="Integraciones"
         title="Lo de dentro, conectado de serie. Lo de fuera, con su estado."
         text="Entre las piezas de Entremesas no hay integraciones que mantener: comparten los mismos datos. Con los servicios de fuera, esto es lo que conecta hoy y lo que está en camino."
       />
@@ -145,7 +138,6 @@ const familyMedia: Record<
       <p class="hub-int__more">
         <a href="/novedades" class="link-arrow">
           Todo lo que está en camino
-          <Icon name="arrow-right" size={14} />
         </a>
         <span class="muted">
           ¿Usas algo que no está en la lista? Cuéntanoslo en la demo y te decimos si encaja.
@@ -157,7 +149,6 @@ const familyMedia: Record<
   <section class="section has-rule">
     <div class="container">
       <SectionHeader
-        eyebrow="Por dónde empezar"
         title="Tres caminos. Cambias cuando quieras."
         text="Precio por local y mes, sin permanencia ni comisiones. Puedes empezar por lo justo y sumar el resto más adelante."
       />
@@ -196,7 +187,7 @@ const familyMedia: Record<
               })}
               class:list={['btn', p.featured ? 'is-primary' : 'is-secondary']}
             >
-              Solicitar demo
+              Pedir una demo
             </a>
           </li>
         ))}
@@ -207,11 +198,9 @@ const familyMedia: Record<
           class="link-arrow"
         >
           Monta tu Entremesas pieza a pieza
-          <Icon name="arrow-right" size={14} />
         </a>
         <a href="/precios" class="link-arrow">
           Ver todos los precios
-          <Icon name="arrow-right" size={14} />
         </a>
       </p>
     </div>
@@ -256,9 +245,6 @@ const familyMedia: Record<
     font-size: var(--text-md);
     max-width: 32rem;
     margin-bottom: var(--space-4);
-  }
-  .eyebrow.has-icon::before {
-    display: none;
   }
   .hub-family__media {
     display: flex;
@@ -317,7 +303,7 @@ const familyMedia: Record<
     height: 2rem;
     display: grid;
     place-items: center;
-    border-radius: var(--radius-pill);
+    border-radius: var(--radius-sm);
     background: var(--white);
     border: 1px solid var(--color-border-strong);
     color: var(--color-text-strong);
@@ -337,8 +323,6 @@ const familyMedia: Record<
   .hub-step__where {
     font-size: var(--text-xs);
     font-weight: var(--weight-medium);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
     color: var(--color-text-muted);
   }
 

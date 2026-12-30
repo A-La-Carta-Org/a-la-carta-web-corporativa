@@ -152,9 +152,9 @@ export const moments: Moment[] = [
           note: 'Con el nombre de tu local y el número de cada mesa.',
         },
         {
-          text: 'Fichaje y cuadrante del equipo',
-          covered: true,
-          note: 'El registro de jornada es obligatorio desde el primer día. Contratos y altas, con tu gestoría.',
+          text: 'Registro de jornada (en papel vale)',
+          covered: false,
+          note: 'Es obligatorio desde el primer día. Nuestro fichaje está en camino; mientras tanto, una hoja firmada sirve.',
         },
         {
           text: 'Web con la carta y el botón de reservar',
@@ -168,8 +168,8 @@ export const moments: Moment[] = [
         },
         {
           text: 'Proveedores y primeras compras',
-          covered: false,
-          note: 'Cosa tuya por ahora. El ERP de Entremesas, en camino, llevará compras y facturas de proveedor.',
+          covered: true,
+          note: 'Con Almacén: proveedores, pedidos de compra, facturas y existencias desde el primer día.',
         },
       ],
     },
@@ -303,7 +303,7 @@ export const moments: Moment[] = [
         {
           need: 'Fichajes y turnos',
           before: 'Papel, hojas de cálculo o WhatsApp',
-          after: 'Equipo y RRHH, en el móvil',
+          after: 'Equipo y RRHH, en camino',
           piece: 'rrhh',
         },
         {
@@ -383,7 +383,7 @@ export const moments: Moment[] = [
       },
       {
         title: 'Que vuelva',
-        text: 'Ficha de cliente con su consentimiento, puntos y campañas sencillas para quien no viene desde hace tiempo.',
+        text: 'Ficha de cliente con su consentimiento, y puntos por cada euro para quien vuelve.',
       },
       {
         title: 'Agregadores, sí, pero como escaparate',

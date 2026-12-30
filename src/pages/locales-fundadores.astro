@@ -96,8 +96,6 @@ const faqs = [
   <PageHero
     variant="compact"
     breadcrumbs={crumbs}
-    eyebrow="Locales fundadores"
-    eyebrowIcon="award"
     title={`Buscamos ${FOUNDER_SPOTS} locales para construir Entremesas con ellos`}
     text="Entremesas es nuevo y no tiene clientes que enseñarte todavía. Preferimos decírtelo y ofrecerte algo a cambio: condiciones de fundador para los primeros locales que lo usen en su servicio y nos ayuden a hacerlo mejor."
     primary={{
@@ -109,14 +107,14 @@ const faqs = [
 
   <section class="section has-rule">
     <div class="container">
-      <SectionHeader eyebrow="Lo que te damos" title="Condiciones de fundador" />
+      <SectionHeader title="Condiciones de fundador" />
       <FeatureColumns items={conditions} columns={3} />
     </div>
   </section>
 
   <section class="section is-soft">
     <div class="container">
-      <SectionHeader eyebrow="Lo que te pedimos" title="A cambio, poca cosa" />
+      <SectionHeader title="A cambio, poca cosa" />
       <FeatureColumns items={ask} columns={3} />
     </div>
   </section>
@@ -124,7 +122,6 @@ const faqs = [
   <section class="section has-rule" id="a-quien-buscamos">
     <div class="container">
       <SectionHeader
-        eyebrow="A quién buscamos"
         title="Locales que trabajan cada día y quieren contarnos cómo"
         text={`Buscamos variedad: un poco de cada tipo de local, para que Entremesas funcione en todos. Son ${FOUNDER_SPOTS} plazas, que es lo que podemos acompañar bien en persona.`}
       />
@@ -144,7 +141,6 @@ const faqs = [
   <section class="section has-rule">
     <div class="container">
       <SectionHeader
-        eyebrow="Cómo se entra"
         title="Cuatro pasos, sin letra pequeña"
         text="Sin formularios largos ni compromisos antes de verlo funcionando."
       />
@@ -155,7 +151,6 @@ const faqs = [
           class="link-arrow"
         >
           Calcula el precio que bloquearías
-          <Icon name="arrow-right" size={14} />
         </a>
       </p>
     </div>

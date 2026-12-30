@@ -9,7 +9,6 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import PageHero from '@/components/blocks/PageHero.astro';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
 import CtaBand from '@/components/blocks/CtaBand.astro';
-import Icon from '@/components/ui/Icon.astro';
 import CommissionCalculator from '@/components/islands/CommissionCalculator.vue';
 import { COMMISSION_RANGE, addonModules, fmtPrice, getPlan } from '@/data/pricing';
 import { breadcrumbJsonLd } from '@/lib/seo';
@@ -53,8 +52,6 @@ const steps = [
   <PageHero
     variant="compact"
     breadcrumbs={crumbs}
-    eyebrow="Herramientas"
-    eyebrowIcon="calculator"
     title="¿Cuánto pagas al año en comisiones?"
     text="La mayoría de locales sabe lo que paga al mes por su TPV, pero no lo que se le va en comisiones por pedido y por reserva. La cuenta es sencilla y conviene hacerla con tus números."
     primary={{ label: 'Hacer la cuenta', href: '#calculadora' }}
@@ -73,7 +70,6 @@ const steps = [
   <section class="section has-rule">
     <div class="container">
       <SectionHeader
-        eyebrow="Cómo se calcula"
         title="Cuatro cuentas, sin trucos"
         text="La calculadora no guarda nada ni te pide datos. Hace las mismas cuentas que harías con la factura delante."
       />
@@ -98,18 +94,15 @@ const steps = [
   <section class="section is-soft">
     <div class="container">
       <SectionHeader
-        eyebrow="Lo sensato"
         title="Agregadores para que te conozcan, tu canal para que vuelvan"
         text="No se trata de dejar los agregadores, sino de que quien ya te conoce pida y reserve directo, sin comisión."
       />
       <p class="calc-more">
         <a href="/momentos/dejar-las-comisiones" class="link-arrow">
           Cómo dejar de pagar comisiones
-          <Icon name="arrow-right" size={14} />
         </a>
         <a href="/recursos/guias/canal-propio-o-agregadores" class="link-arrow">
           Guía: canal propio o agregadores, las cuentas reales
-          <Icon name="arrow-right" size={14} />
         </a>
       </p>
     </div>
@@ -155,7 +148,7 @@ const steps = [
     color: var(--color-text-muted);
   }
   .calc-steps__n {
-    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
     font-size: var(--text-xs);
     color: var(--color-text-muted);
   }

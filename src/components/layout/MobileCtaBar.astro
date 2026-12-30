@@ -1,7 +1,7 @@
 ---
 /**
  * Barra fija de conversión en móvil (< 720 px). Aparece al pasar el primer bloque de la página
- * y ofrece las dos puertas de menor fricción en móvil: «Te llamamos» y «Solicitar demo».
+ * y ofrece las dos puertas de menor fricción en móvil: «Te llamamos» y «Pedir una demo».
  * No se pinta en el formulario, en /gracias ni en la carta de ejemplo (docs/auditoria/02 §5).
  */
 import Icon from '@/components/ui/Icon.astro';
@@ -21,8 +21,7 @@ const origen = `barra-movil${path === '/' ? '-home' : path.replace(/\//g, '-')}`
     Te llamamos
   </a>
   <a href={ctaHref({ to: 'demo', origen })} class="btn is-primary mobile-cta__demo">
-    Solicitar demo
-    <Icon name="arrow-right" size={16} class="btn-arrow" />
+    Pedir una demo
   </a>
 </div>
 

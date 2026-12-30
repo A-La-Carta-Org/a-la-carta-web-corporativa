@@ -129,8 +129,8 @@ export const addons: Addon[] = [
     includes: `Hasta ${RRHH_PEOPLE_INCLUDED} personas`,
     extra: `+${RRHH_EXTRA_PERSON} ${CURRENCY}/mes por persona más`,
     inTotal: true,
-    available: true,
-    text: 'Fichaje, turnos, vacaciones y variables para la gestoría.',
+    available: false,
+    text: 'Fichaje, turnos, vacaciones y las horas del mes para la gestoría.',
   },
   {
     module: 'erp',
@@ -141,7 +141,7 @@ export const addons: Addon[] = [
     includes: 'Una empresa o sociedad',
     inTotal: true,
     available: false,
-    text: 'Facturas, tesorería y contabilidad.',
+    text: 'Contabilidad, bancos e impuestos. Las compras y el almacén ya van en el Completo.',
   },
   {
     module: 'web-para-restaurantes',
@@ -228,7 +228,7 @@ export const plans: Plan[] = [
     monthly: 99,
     includes: [
       'Todo lo del plan Completo',
-      `Equipo y RRHH: hasta ${RRHH_PEOPLE_INCLUDED} personas`,
+      `Equipo y RRHH: hasta ${RRHH_PEOPLE_INCLUDED} personas (en camino)`,
       'App propia con tu marca (en camino)',
       `Llamadas con IA: ${IA_MINUTES_INCLUDED} minutos al mes (en camino)`,
       'ERP para 1 empresa (en camino)',
@@ -248,13 +248,12 @@ export const plans: Plan[] = [
     monthly: null,
     includes: [
       'Todo lo del plan Completo en cada local',
-      'Equipo y RRHH',
       'Carta maestra con variantes por local',
       'Roles y permisos centralizados',
       'Informes comparativos entre locales',
       'Gestor de cuenta y acuerdo de servicio',
     ],
-    modules: [...completoModules, 'rrhh'],
+    modules: completoModules,
     devices: null,
     available: true,
     cta: {
@@ -512,8 +511,8 @@ export const startingPaths = (): StartingPath[] => {
       amount: fmtPrice(totalPlan.monthly as number),
       includes: [
         `Todo lo del ${completo.name}`,
-        'Equipo y RRHH',
-        'App propia, llamadas con IA y ERP',
+        'App propia y llamadas con IA',
+        'Equipo y RRHH, y ERP',
       ],
       plan: totalPlan.id,
       soon: !totalPlan.available,
@@ -584,7 +583,7 @@ export const comparisonRows: ComparisonRow[] = [
     piece: 'Fichaje y turnos',
     market: '1,99–4,75 €/mes por persona',
     source: 'Tarifas públicas de Turnozo y Sesame',
-    entremesas: `${fmtPrice(getAddon('rrhh')!.monthly)}/mes por local hasta ${RRHH_PEOPLE_INCLUDED} personas`,
+    entremesas: `${fmtPrice(getAddon('rrhh')!.monthly)}/mes por local hasta ${RRHH_PEOPLE_INCLUDED} personas. En camino: precio previsto`,
   },
   {
     piece: 'Instalación y puesta en marcha',
