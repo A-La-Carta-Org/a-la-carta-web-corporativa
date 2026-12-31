@@ -1,7 +1,7 @@
 /**
  * Fotos de comida de la web. Vienen de Unsplash, con su licencia (https://unsplash.com/license:
  * uso gratuito, también comercial, sin obligación de citar). La procedencia de cada una está en
- * `alacarta-api/src/db/demo/CREDITOS.md`, apartados «Empresa demo» y «Café Magnolia y Forno
+ * `entremesas/api/src/db/demo/CREDITOS.md`, apartados «Empresa demo» y «Café Magnolia y Forno
  * Lucía». Las de Wikimedia de ese mismo archivo no se usan aquí: exigen citar la autoría.
  */
 import type { ImageMetadata } from 'astro';

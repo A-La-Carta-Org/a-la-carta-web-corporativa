@@ -1,13 +1,13 @@
 # Diseño de la web
 
 **La guía es común a toda la plataforma y manda sobre este documento:**
-[`alacarta-docs/DISENO.md`](https://github.com/A-La-Carta-Org/a-la-carta-docs/blob/main/DISENO.md)
+[`docs/DISENO.md` de `entremesas`](https://github.com/A-La-Carta-Org/entremesas/blob/main/docs/DISENO.md)
 (versión 3.0.0): colores, letra, radios, tono y marca. Aquí solo está lo propio de la web.
 `docs/auditoria/14-identidad-visual.md` queda como historia: describe la identidad anterior.
 
 ## 1. De dónde sale cada cosa
 
-- `src/styles/tokens.css` repite los valores de `alacarta-docs/diseno/tokens.css`. Si la guía
+- `src/styles/tokens.css` repite los valores de `entremesas/docs/diseno/tokens.css`. Si la guía
   cambia, se cambia allí primero.
 - Letra: Funnel Display en titulares (peso 500) y Funnel Sans en el resto, en `public/fonts`, sin
   peticiones a terceros.

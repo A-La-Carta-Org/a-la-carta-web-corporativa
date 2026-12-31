@@ -47,7 +47,7 @@ Con el CI de `main` en verde sobre el commit que se va a publicar:
 git fetch origin
 git tag -a v1.1 origin/main -m "Entremesas · Web corporativa v1.1: INF-64, INF-162…"
 # Opcional: la misma comprobación que hará el workflow, antes de empujar.
-GITHUB_TOKEN=$(gh auth token) GITHUB_REPOSITORY=A-La-Carta-Org/a-la-carta-web-corporativa \
+GITHUB_TOKEN=$(gh auth token) GITHUB_REPOSITORY=A-La-Carta-Org/entremesas-web \
   VERCEL_RAMA=produccion node scripts/publicar.mjs comprobar v1.1
 git push origin v1.1
 gh run watch "$(gh run list -w publicar -L 1 --json databaseId -q '.[0].databaseId')"
@@ -105,7 +105,7 @@ primera madrugada (o el coordinador con «Publicar»), y `publicar.yml` solo com
    ```
 2. Vercel → `a-la-carta-web-corporativa` → **Settings → Environments → Production → Branch
    Tracking** = `produccion`. Guardar, sin redesplegar.
-3. `gh variable set VERCEL_RAMA --body produccion -R A-La-Carta-Org/a-la-carta-web-corporativa`.
+3. `gh variable set VERCEL_RAMA --body produccion -R A-La-Carta-Org/entremesas-web`.
 
 Desde ahí, subir a `main` ya no publica (solo da una previsualización) y la rama no se toca a mano:
 la mueve `publicar.yml`. `despliega.py` (infraestructura, `servidor/loop-backlog/`) mira la

@@ -1,7 +1,7 @@
 # Despliegue
 
 Pasos para publicar `entremesas.app`. **Hoy** (08/12/2026) la web está en GitHub
-(`A-La-Carta-Org/a-la-carta-web-corporativa`) y se publica en **Vercel**
+(`A-La-Carta-Org/entremesas-web`) y se publica en **Vercel**
 (`a-la-carta-web-corporativa.vercel.app`), sin dominio propio. Se publica **con un tag**:
 [PUBLICAR.md](PUBLICAR.md) (cómo publicar y cómo volver atrás). Lo de Coolify, el dominio y el DNS
 de abajo sigue sin hacer: queda como plan si se sale de Vercel.
@@ -9,10 +9,10 @@ de abajo sigue sin hacer: queda como plan si se sale de Vercel.
 ## 1. Repositorio en GitHub
 
 1. Crear la organización `A-La-Carta-Org` (o usar la cuenta existente) y el repositorio privado
-   `alacarta-web-corporativa`.
+   `entremesas-web`.
 2. En local:
    ```bash
-   git remote add origin git@github.com:<org>/alacarta-web-corporativa.git
+   git remote add origin git@github.com:<org>/entremesas-web.git
    git push -u origin main
    ```
 3. Proteger `main`: PR obligatoria, CI en verde, sin force-push.

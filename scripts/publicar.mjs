@@ -9,7 +9,7 @@
 // de empujar el tag (con `GITHUB_TOKEN`, o `gh auth token`, para preguntar por el CI):
 //
 //   git tag -a v1.1 origin/main -m "…" && GITHUB_TOKEN=$(gh auth token) \
-//     GITHUB_REPOSITORY=A-La-Carta-Org/a-la-carta-web-corporativa node scripts/publicar.mjs comprobar v1.1
+//     GITHUB_REPOSITORY=A-La-Carta-Org/entremesas-web node scripts/publicar.mjs comprobar v1.1
 //
 // Qué exige `comprobar`, y por qué:
 // 1. El tag es un número de versión: vMAYOR.MENOR por subida (v1.0 → v1.1), o

@@ -3,7 +3,7 @@
 **Estado**: tarifa cerrada el 29-12-2026 (INF-1308). Sustituye a la oferta del piloto (49/99/159 €,
 INF-969). Las cifras viven en `src/data/pricing.ts`, la cuenta del configurador en
 `src/lib/quote.ts`, y la API factura lo mismo con la tarifa `lanzamiento`
-(`alacarta-api/src/comun/licencias/modulos.ts`).
+(`entremesas/api/src/comun/licencias/modulos.ts`).
 
 ## 1. La tarifa (sin IVA, por local y mes)
 
