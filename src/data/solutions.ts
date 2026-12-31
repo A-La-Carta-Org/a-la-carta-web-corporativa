@@ -1142,7 +1142,7 @@ export const solutions: Solution[] = [
       },
       {
         title: 'Programa de puntos',
-        text: 'Puntos por cada euro gastado, con las reglas que tú pongas. El cliente ve los suyos en su cuenta. Verlos y canjearlos al cobrar en el TPV está en camino.',
+        text: 'Puntos por cada euro gastado, con las reglas que tú pongas. El cliente ve los suyos en su cuenta y se canjean al cobrar en el TPV.',
       },
       {
         title: 'Etiquetas',
@@ -1171,8 +1171,7 @@ export const solutions: Solution[] = [
       {
         to: 'tpv',
         title: 'Con el TPV',
-        text: 'Poner el cliente en la mesa y canjear sus puntos al cobrar.',
-        status: 'en-camino',
+        text: 'Pones el cliente en la mesa, suma puntos al pagar y canjea los que tenga.',
       },
       {
         to: 'app-propia',

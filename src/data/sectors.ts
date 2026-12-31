@@ -386,7 +386,7 @@ export const sectors: Sector[] = [
       },
       {
         title: 'Puntos digitales y tu propia app',
-        text: 'El cliente suma por cada euro de sus pedidos y ve sus puntos en el móvil. Canjearlos en caja y la app propia están en camino.',
+        text: 'El cliente suma por cada euro de sus pedidos y ve sus puntos en el móvil. Se canjean al cobrar en caja. La app propia está en camino.',
       },
     ],
     day: [
@@ -443,7 +443,7 @@ export const sectors: Sector[] = [
       },
       {
         q: '¿Cómo funcionan los puntos?',
-        a: 'El cliente entra con su móvil, con su consentimiento, y suma puntos por cada euro de sus pedidos. Tú decides cuánto vale cada punto. Sumarlos y canjearlos al cobrar en el TPV está en camino.',
+        a: 'El cliente entra con su móvil, con su consentimiento, y suma puntos por cada euro. Tú decides cuánto vale cada punto, y se canjean al cobrar en el TPV.',
       },
       {
         q: '¿La app propia está disponible?',
